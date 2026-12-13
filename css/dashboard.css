@@ -1,0 +1,40 @@
+/* =====================================================
+   foodo - Dashboard page only (shared styles are in base.css)
+   ===================================================== */
+
+.row--a {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+.row--b {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.12fr);
+}
+
+.card--customers {
+    grid-column: span 2;
+}
+
+@media (max-width: 1280px) {
+    .row--a,
+    .row--b {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .row--a > :first-child,
+    .row--b > :nth-child(3),
+    .card--customers,
+    .row--b > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .row--a,
+    .row--b {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card--customers {
+        grid-column: auto;
+    }
+}

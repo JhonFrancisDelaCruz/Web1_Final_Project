@@ -1,0 +1,235 @@
+/* =====================================================
+   foodo - Customers page only (shared styles are in base.css)
+   ===================================================== */
+
+/* ================= LAYOUT ================= */
+
+.cust-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+.cust-side {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-width: 0;
+}
+
+/* ================= ALL CUSTOMERS TABLE ================= */
+
+.cust-table-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.cust-table-card .table-scroll {
+    flex: 1;
+}
+
+.ctable {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ctable th,
+.ctable td {
+    padding: 10px 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ctable .ctable__left,
+.ctable td.ctable__left {
+    text-align: left;
+}
+
+.ctable th {
+    background: #d9d9d9;
+    font-weight: 700;
+}
+
+.ctable td {
+    border-bottom: 1px solid #8a8a8a;
+}
+
+.ctable tbody tr:hover {
+    background: #f6f3ff;
+}
+
+.ctable .person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.ctable .badge {
+    min-width: 50px;
+    padding: 3px 8px;
+}
+
+.avatar--sm {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+}
+
+/* ----- footer: "Showing 1 to 10 ..." + page buttons ----- */
+
+.cust-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding-top: 16px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.pager button {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+    background: #efe9fb;
+}
+
+.pager button.is-active {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    font-weight: 700;
+}
+
+.pager button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.pager__dots {
+    padding: 0 2px;
+}
+
+/* ================= CHARTS (right column) ================= */
+
+.cust-side .donut {
+    width: 120px;
+    height: 120px;
+}
+
+.cust-side .legend li {
+    gap: 8px;
+}
+
+.cust-side .legend li span:last-child {
+    margin-left: auto;
+    padding-left: 12px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.growth-grid {
+    stroke: #bdbdbd;
+    stroke-width: 1;
+}
+
+.growth-line {
+    fill: none;
+    stroke: #4b3be8;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+/* ================= TOP CUSTOMER BY SPENDING ================= */
+
+.btn-sm {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.btn-sm:hover {
+    background: #efefef;
+}
+
+.spend-list {
+    display: grid;
+    gap: 10px;
+}
+
+.spend-list li {
+    display: grid;
+    grid-template-columns: 30px minmax(70px, 96px) minmax(0, 1fr) 54px;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.spend-name {
+    white-space: nowrap;
+}
+
+.spend-bar {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    background: #e5e5e5;
+    overflow: hidden;
+}
+
+.spend-bar span {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    border-radius: 3px;
+    background: #1fb34a;
+}
+
+.spend-amount {
+    font-weight: 700;
+    text-align: right;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1180px) {
+    .cust-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 440px) {
+    .spend-list li {
+        grid-template-columns: 30px minmax(0, 1fr) 54px;
+    }
+
+    .spend-bar {
+        display: none;
+    }
+}

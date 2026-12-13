@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | foodo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">foodo</a>
+
+        <!-- Replace the "#" links with your real pages once they exist (categories.html, ...) -->
+        <nav class="nav" aria-label="Main">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="products.html" aria-current="page">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="messages.html">Messages</a>
+        </nav>
+
+        <nav class="nav nav--bottom" aria-label="Account">
+            <a href="settings.html">Settings</a>
+            <a href="#">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Products</h1>
+            <button class="btn-primary" type="button">+ Add Product</button>
+        </header>
+
+        <!-- ============ STAT CARDS ============ -->
+        <section class="pstats" aria-label="Product numbers">
+            <article class="pstat" style="--bg:#ddd1ff;--edge:#a58be8;--accent:#6b4fd1">
+                <span class="pstat__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </span>
+                <div>
+                    <p class="pstat__label">Total Products</p>
+                    <p class="pstat__value">42</p>
+                    <p class="pstat__delta"><b class="up">&uarr; 8.3%</b> vs last month</p>
+                </div>
+            </article>
+
+            <article class="pstat" style="--bg:#c8ffd5;--edge:#5fd47b;--accent:#1f9d3a">
+                <span class="pstat__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/><path d="m16 17 2 2 4-4"/></svg>
+                </span>
+                <div>
+                    <p class="pstat__label">Active Products</p>
+                    <p class="pstat__value">38</p>
+                    <p class="pstat__delta"><b class="up">&uarr; 7.1%</b> vs last month</p>
+                </div>
+            </article>
+
+            <article class="pstat" style="--bg:#fff7c7;--edge:#e6d56a;--accent:#8a6d00">
+                <span class="pstat__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </span>
+                <div>
+                    <p class="pstat__label">Inactive Products</p>
+                    <p class="pstat__value">4</p>
+                    <p class="pstat__delta"><b class="down">&darr; 2.4%</b> vs last month</p>
+                </div>
+            </article>
+
+            <article class="pstat" style="--bg:#ffcbd1;--edge:#f08c98;--accent:#c22b2b">
+                <span class="pstat__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/><path d="m17 13 5 5m-5 0 5-5"/></svg>
+                </span>
+                <div>
+                    <p class="pstat__label">Out of Stock</p>
+                    <p class="pstat__value">3</p>
+                    <p class="pstat__delta"><b class="down">&darr; 1.29%</b> vs last month</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ============ FILTER TABS ============ -->
+        <div class="tabs" role="group" aria-label="Filter products">
+            <button class="tab is-active" type="button" data-filter="all" data-total="42" aria-pressed="true">All Products (42)</button>
+            <button class="tab" type="button" data-filter="active" data-total="38" aria-pressed="false">Active (38)</button>
+            <button class="tab" type="button" data-filter="inactive" data-total="4" aria-pressed="false">Inactive (4)</button>
+            <button class="tab" type="button" data-filter="out-of-stock" data-total="3" aria-pressed="false">Out of Stock (3)</button>
+        </div>
+
+        <!-- ============ PRODUCT TABLE ============ -->
+        <section class="table-card" aria-label="Product list">
+            <div class="table-scroll">
+                <table class="ptable">
+                    <thead>
+                        <tr>
+                            <th class="col-check" scope="col"><input type="checkbox" id="selectAll" aria-label="Select all products"></th>
+                            <th scope="col">Product</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Sales</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productRows">
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Takoyaki"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#fbe0c0" aria-hidden="true">🐙</span>
+                                    <div><strong>Takoyaki</strong><small>Japanese octopus balls</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Takoyaki</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Cheeseburger"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#f7d4b0" aria-hidden="true">🍔</span>
+                                    <div><strong>Cheeseburger</strong><small>Beef patty with melted cheese</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Burgers</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Chocolate Donut"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#f3d9e4" aria-hidden="true">🍩</span>
+                                    <div><strong>Chocolate Donut</strong><small>Soft donut with chocolate glaze</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Donuts</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Iced Coffee"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#d9d2cb" aria-hidden="true">🥤</span>
+                                    <div><strong>Iced Coffee</strong><small>Cold coffee served over ice</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Drinks</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Milk Tea"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#fde7b8" aria-hidden="true">🧋</span>
+                                    <div><strong>Milk Tea</strong><small>Classic milk tea with pearls</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Drinks</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Strawberry Drink"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#fbd3d8" aria-hidden="true">🍓</span>
+                                    <div><strong>Strawberry Drink</strong><small>Fresh strawberry fruit drink</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Drinks</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-status="active">
+                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select French Fries"></td>
+                            <td>
+                                <div class="product">
+                                    <span class="thumb thumb--lg" style="--tint:#fdeab0" aria-hidden="true">🍟</span>
+                                    <div><strong>French Fries</strong><small>Crispy golden fries</small></div>
+                                </div>
+                            </td>
+                            <td><span class="chip">Sides</span></td>
+                            <td>$6.50</td>
+                            <td class="stock">35</td>
+                            <td><span class="badge badge--active">Active</span></td>
+                            <td>320</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="icon-action" type="button" aria-label="Edit French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="Delete French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
+                                    <button class="icon-action" type="button" aria-label="More options for French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr id="emptyRow" hidden>
+                            <td colspan="8" class="empty">No products in this view yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-foot" id="showingText" aria-live="polite">Showing 1 to 7 of 42 products</p>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/logout.js"></script>
+</body>
+</html>

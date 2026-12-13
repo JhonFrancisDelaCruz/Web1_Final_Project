@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | foodo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">foodo</a>
+
+        <nav class="nav" aria-label="Main">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="products.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="messages.html">Messages</a>
+        </nav>
+
+        <nav class="nav nav--bottom" aria-label="Account">
+            <a href="settings.html" aria-current="page">Settings</a>
+            <a href="#">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Settings</h1>
+        </header>
+
+        <h2 class="section-title">Profile Settings</h2>
+
+        <div class="set-grid">
+
+            <!-- ============ LEFT COLUMN ============ -->
+            <div class="set-col">
+
+                <!-- Profile -->
+                <section class="set-card" aria-label="Profile settings">
+                    <div class="profile-top">
+                        <span class="profile-avatar" aria-hidden="true">FD</span>
+                        <div>
+                            <strong class="profile-name" id="profileName">Francis Dela Cruz</strong>
+                            <a class="profile-add" href="#" id="addProfile">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                                Add Profile
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="profile-form" id="profileForm" autocomplete="off">
+                        <label class="field"><span>Full Name</span><input type="text" name="name" value="Francis Dela Cruz"></label>
+                        <label class="field"><span>Email</span><input type="email" name="email" value="francis@foodo.com"></label>
+                        <label class="field"><span>Business Name</span><input type="text" name="business" value="Foodo Kitchen"></label>
+                        <label class="field"><span>Phone Number</span><input type="tel" name="phone" value="+63 917 000 1234"></label>
+                        <div class="profile-actions">
+                            <span class="saved-msg" id="savedMsg" role="status"></span>
+                            <button class="btn-primary btn-sm" type="submit">Save Changes</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Preferences -->
+                <section class="set-card set-card--head" aria-label="Preferences">
+                    <h3 class="set-head">Preferences</h3>
+
+                    <div class="row-line">
+                        <span id="darkLabel">Dark Mood</span>
+                        <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="darkLabel" data-key="dark"></button>
+                    </div>
+
+                    <div class="row-line">
+                        <span id="langLabel">Language</span>
+
+                        <div class="lang" id="lang">
+                            <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="langLabel langValue">
+                                <span id="langValue">English</span>
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+
+                            <div class="lang__menu" id="langMenu" hidden>
+                                <div class="lang__top" aria-hidden="true">
+                                    <svg class="icon" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></svg>
+                                </div>
+                                <ul class="lang__list" id="langList" role="listbox" aria-labelledby="langLabel" tabindex="-1"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-line">
+                        <span id="layoutLabel">Dashboard Layout</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="layoutLabel" id="layoutSeg">
+                            <button class="seg__btn is-active" type="button" role="radio" aria-checked="true" data-value="default">Default</button>
+                            <button class="seg__btn" type="button" role="radio" aria-checked="false" data-value="compact">Compact</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ============ RIGHT COLUMN ============ -->
+            <div class="set-col">
+
+                <section class="set-card set-card--head" aria-label="Security">
+                    <h3 class="set-head">Security</h3>
+                    <button class="row-line row-line--btn" type="button">
+                        <span>Change Password</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                    <div class="row-line">
+                        <span id="twoLabel">Two-Factor Authentication</span>
+                        <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="twoLabel" data-key="twofactor"></button>
+                    </div>
+                    <button class="row-line row-line--btn row-line--danger" type="button" id="logoutAll">
+                        <span>Logout from All Devices</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    </button>
+                </section>
+
+                <section class="set-card set-card--head" aria-label="Notifications">
+                    <h3 class="set-head">Notifications</h3>
+                    <div class="row-line">
+                        <span id="n1">Email Notifications</span>
+                        <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="n1" data-key="notifEmail"></button>
+                    </div>
+                    <div class="row-line">
+                        <span id="n2">App Notifications</span>
+                        <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="n2" data-key="notifApp"></button>
+                    </div>
+                    <div class="row-line">
+                        <span id="n3">Marketing Emails</span>
+                        <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="n3" data-key="notifMarketing"></button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ============ BILLING ============ -->
+        <section class="billing" aria-label="Billing">
+            <h2 class="billing__title">Billing</h2>
+            <div class="billing__row">
+                <span>Current Plan:</span>
+                <strong>Pro Plan</strong>
+                <button class="btn-primary btn-sm" type="button">Upgrade Plan</button>
+            </div>
+            <div class="billing__row billing__row--last">
+                <span>Payment Method:</span>
+                <strong>Visa &bull;&bull;&bull;&bull; 4242</strong>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/settings.js"></script>
+<script src="../js/logout.js"></script>
+</body>
+</html>
