@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | foodo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/orders.css">
+</head>
+<body>
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <a class="brand" href="dashboard.html">foodo</a>
+
+        <!-- Replace the "#" links with your real pages once they exist (customers.html, ...) -->
+        <nav class="nav" aria-label="Main">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="products.html">Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="orders.html" aria-current="page">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="messages.html">Messages</a>
+        </nav>
+
+        <nav class="nav nav--bottom" aria-label="Account">
+            <a href="settings.html">Settings</a>
+            <a href="#">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Orders</h1>
+
+            <div class="topbar__actions">
+                <div class="search search--top">
+                    <input type="search" id="orderSearch" placeholder="Search" aria-label="Search orders">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============ TABS + DATE RANGE ============ -->
+        <div class="toolbar">
+            <div class="tabs" role="group" aria-label="Filter orders by status">
+                <button class="tab is-active" type="button" data-filter="all" aria-pressed="true">All orders</button>
+                <button class="tab" type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+                <button class="tab" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+                <button class="tab" type="button" data-filter="canceled" aria-pressed="false">Canceled</button>
+            </div>
+
+            <div class="date-range" aria-label="Date range: 1 May 2026 to 25 May 2026">
+                <span class="date-pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><time datetime="2026-05-01">1 May 2026</time></span>
+                <span>To</span>
+                <span class="date-pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><time datetime="2026-05-25">25 May 2026</time></span>
+            </div>
+        </div>
+
+        <!-- ============ ORDERS TABLE (scrolls) ============ -->
+        <section class="table-card" aria-label="Orders list">
+            <div class="orders-scroll" tabindex="0" role="region" aria-label="Orders table, scrollable">
+                <table class="otable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Order ID</th>
+                            <th scope="col">Customer</th>
+                            <th scope="col">Products</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Payment</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderRows">
+                            <tr data-status="delivered">
+                                <td>#1051</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1051"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1052</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1052"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1053</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1053"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1054</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1054"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1055</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1055"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1056</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1056"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1057</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1057"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1058</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1058"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1059</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1059"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1060</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1060"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1061</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1061"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1062</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1062"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1063</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1063"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1064</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1064"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1065</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1065"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1066</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1066"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1067</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1067"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1068</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1068"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1069</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1069"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1070</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1070"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1071</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1071"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1072</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1072"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="delivered">
+                                <td>#1073</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--delivered">Delivered</span></td>
+                                <td>Paid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1073"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1074</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1074"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1075</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1075"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1076</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1076"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1077</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1077"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1078</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1078"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="pending">
+                                <td>#1079</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--pending">Pending</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1079"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                            <tr data-status="canceled">
+                                <td>#1080</td>
+                                <td>Sarah Lee</td>
+                                <td>Takoyaki</td>
+                                <td>$42</td>
+                                <td><span class="badge badge--canceled">Canceled</span></td>
+                                <td>Unpaid</td>
+                                <td><button class="icon-action" type="button" aria-label="More options for order #1080"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>
+                            </tr>
+                        <tr id="orderEmpty" hidden>
+                            <td colspan="7" class="empty">No orders found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-foot" id="orderCount" aria-live="polite">Showing 30 of 30 orders</p>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/orders.js"></script>
+<script src="../js/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+/* =====================================================
+   foodo - Orders page only (shared styles are in base.css)
+   ===================================================== */
+
+/* ================= TOP BAR ================= */
+
+.search--top {
+    width: 260px;
+}
+
+/* ================= TABS + DATE RANGE ================= */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.toolbar .tabs {
+    margin: 0;
+    padding: 0 6px;
+}
+
+/* the active tab's underline sits on top of the toolbar line */
+.toolbar .tab {
+    margin-bottom: -1px;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    font-size: 11px;
+}
+
+.date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #d3d3d3;
+    font-size: 11px;
+}
+
+.date-pill .icon {
+    width: 13px;
+    height: 13px;
+}
+
+/* ================= ORDERS TABLE ================= */
+
+/* The table scrolls inside this box, so every order can be reached.
+   The header row stays visible while you scroll. */
+.orders-scroll {
+    max-height: clamp(360px, 68vh, 640px);
+    overflow: auto;
+}
+
+.otable {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.otable th,
+.otable td {
+    padding: 13px 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.otable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 16px 12px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.otable tbody td {
+    border-top: 1px solid #cfcfcf;
+}
+
+.otable tbody tr:first-child td {
+    border-top: 0;
+}
+
+.otable tbody tr:hover {
+    background: #f6f3ff;
+}
+
+/* Status badges (colours as in the Figma design) */
+.otable .badge {
+    min-width: 62px;
+    padding: 3px 8px;
+}
+
+.otable .badge--delivered {
+    background: #22e03a;
+    color: #053b0e;
+}
+
+.otable .badge--pending {
+    background: #d92d20;
+    color: #fff;
+}
+
+.otable .badge--canceled {
+    background: #5b7cfa;
+    color: #0b1a5c;
+}
+
+.otable .empty {
+    padding: 40px 12px;
+    color: var(--muted);
+}
+
+.otable .icon-action {
+    margin: 0 auto;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 700px) {
+    .search--top,
+    .topbar__actions {
+        width: 100%;
+    }
+
+    .date-range {
+        padding-bottom: 12px;
+    }
+}
