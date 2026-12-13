@@ -1,0 +1,178 @@
+/* =====================================================
+   foodo - Products page only (shared styles are in base.css)
+   ===================================================== */
+
+/* ================= TOP BAR BUTTON ================= */
+
+/* ================= STAT CARDS ================= */
+
+.pstats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.pstat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.pstat__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: var(--accent);
+}
+
+.pstat__icon .icon {
+    width: 46px;
+    height: 46px;
+    stroke-width: 1.5;
+}
+
+.pstat__label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pstat__value {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.pstat__delta {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.pstat__delta b {
+    font-weight: 600;
+}
+
+.pstat__delta .up {
+    color: #11691f;
+}
+
+.pstat__delta .down {
+    color: #b3201a;
+}
+
+/* ================= PRODUCT TABLE ================= */
+
+.ptable {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ptable th,
+.ptable td {
+    padding: 12px 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ptable th {
+    background: #d9d9d9;
+    font-weight: 500;
+}
+
+.ptable td {
+    border-top: 1px solid #666;
+}
+
+.ptable tbody tr:first-child td {
+    border-top: 0;
+}
+
+.ptable th:nth-child(2),
+.ptable td:nth-child(2) {
+    text-align: left;
+}
+
+.col-check {
+    width: 56px;
+    padding-left: 22px;
+}
+
+.ptable input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+/* Product cell */
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.thumb--lg {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    font-size: 26px;
+}
+
+.product strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product small {
+    display: block;
+    font-size: 12px;
+    color: #444;
+}
+
+/* Category chip, stock, status */
+
+.chip {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 4px;
+    background: #dcdcdc;
+    font-size: 10px;
+}
+
+.stock {
+    font-weight: 500;
+    color: #14802b;
+}
+
+/* Row actions */
+
+.empty {
+    padding: 36px 10px;
+    color: var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1180px) {
+    .pstats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 440px) {
+    .pstats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
