@@ -226,13 +226,13 @@
         if (!firstMessage || !firstMessage.trim()) return;
         var cleanName = name.trim();
         var id = Date.now();
-        var emailName = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\\.|\\.$/g, '');
+        var emailName = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '');
         var conversation = {
             id: id,
             name: cleanName,
             color: '#4778c8',
             status: 'inbox',
-            email: emailName + '@example.local',
+            email: 'Not provided',
             phone: 'Not provided',
             city: 'Not provided',
             orders: 0,
