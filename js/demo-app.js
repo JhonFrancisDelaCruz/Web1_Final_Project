@@ -245,7 +245,7 @@
         persistTable("catRows");
         toast("Category deleted.");
       } else if (action === "edit") {
-        const nameCell = selectedCategoryRow.querySelector("[data-name], td:nth-child(2), td:first-child");
+        const nameCell = selectedCategoryRow.querySelector(".cat-name span:last-child") || selectedCategoryRow.querySelector("td:first-child");
         const oldName = selectedCategoryRow.dataset.name || nameCell?.textContent.trim() || "";
         const name = prompt("Category name:", oldName);
         if (name && name.trim()) {
