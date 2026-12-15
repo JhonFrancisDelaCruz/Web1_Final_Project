@@ -104,7 +104,7 @@
     });
   }
 
-  document.querySelectorAll(".google-btn").forEach((button) => {
+  document.querySelectorAll(".google-btn:not(#demoLogin)").forEach((button) => {
     button.addEventListener("click", () => {
       showMessage("Google sign-in needs a backend and is disabled in this static demo. Use your local account instead.", true);
     });
