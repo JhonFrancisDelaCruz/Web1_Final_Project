@@ -49,4 +49,5 @@
     });
 
     searchBox.addEventListener('input', update);
+    document.addEventListener('adili:orders-changed', update);
 })();
