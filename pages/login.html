@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Open the Adili System interactive demonstration. No account or personal information is required.">
+  <meta name="description" content="Preview the Adili System sign-in page. Account authentication is not available in this static demo.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Open Demo | Adili System</title>
+  <title>Sign In | Adili System</title>
   <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
@@ -13,23 +13,43 @@
     <aside class="visual">
       <a class="brand" href="landingpage.html"><b>A</b> ADILI SYSTEM</a>
       <div>
-        <small>INTERACTIVE WEBSITE DEMO</small>
-        <h1>Welcome to Adili.<br><span>Explore the demo.</span></h1>
-        <p>This demonstration lets you explore the dashboard interface without creating an account.</p>
+        <small>WELCOME BACK</small>
+        <h1>Welcome to Adili.<br><span>Build your future.</span></h1>
+        <p>Connect with business owners, organize your work, and explore tools designed to support your growth.</p>
       </div>
       <small>YOUR FUTURE, OUR MISSION.</small>
     </aside>
+
     <section class="panel">
       <a class="back" href="landingpage.html">← Back to home</a>
       <div class="card">
-        <small class="eyebrow">DEMO ACCESS</small>
-        <h2>Explore Adili System</h2>
-        <p class="sub">No sign-in details are needed.</p>
-        <div role="note" style="padding:16px;border:1px solid #cbd5ce;border-radius:12px;background:#f4f7f4;color:#26352c;line-height:1.6;margin:20px 0">
-          <strong>Demonstration only</strong><br>
-          This is a static website preview. Do not enter or share passwords, payment details, or personal information. Demo changes may be stored only in this browser.
+        <small class="eyebrow">MEMBER ACCESS</small>
+        <h2>Sign In</h2>
+        <p class="sub">Welcome back. This form is shown as a design preview.</p>
+
+        <div class="notice" role="note">
+          <strong>Static demo:</strong> These fields are inactive. Do not enter personal information or passwords. Account authentication is not connected.
         </div>
-        <button class="submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
+
+        <form aria-label="Sign-in form preview">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email address" disabled>
+
+          <label for="loginPassword">Password</label>
+          <div class="pass">
+            <input id="loginPassword" type="password" placeholder="Enter your password" disabled>
+            <button type="button" disabled>Show</button>
+          </div>
+
+          <div class="remember">
+            <label><input type="checkbox" disabled> Remember me</label>
+            <a href="#" aria-disabled="true" tabindex="-1">Forgot password?</a>
+          </div>
+          <button class="submit" type="button" disabled>Sign In <span>→</span></button>
+        </form>
+
+        <p class="switch">New to Adili? <a href="signup.html">Create an account</a></p>
+        <button class="submit demo-submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
         <p id="formMessage" role="status" aria-live="polite"></p>
         <p class="switch"><a href="privacy.html">Privacy information</a> · <a href="terms.html">Terms</a></p>
       </div>
