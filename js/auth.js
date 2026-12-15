@@ -1,0 +1,6 @@
+// Shared password visibility and client-side form validation.
+document.querySelectorAll("[data-toggle]").forEach(button=>button.addEventListener("click",()=>{const field=document.getElementById(button.dataset.toggle);field.type=field.type==="password"?"text":"password";button.textContent=field.type==="password"?"Show":"Hide";}));
+const message=(text)=>{const output=document.getElementById("formMessage");output.textContent=text;};
+document.getElementById("loginForm")?.addEventListener("submit",event=>{event.preventDefault();if(!event.currentTarget.reportValidity())return;message("Form validated. Connect a secure backend to verify your account.");});
+document.getElementById("signupForm")?.addEventListener("submit",event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;if(form.password.value!==form.confirmPassword.value){message("Passwords do not match. Please try again.");form.confirmPassword.focus();return;}message("Details validated. Connect a secure backend to create your account.");});
+document.getElementById("forgotLink")?.addEventListener("click",event=>{event.preventDefault();message("Password recovery requires a connected authentication service.");});
