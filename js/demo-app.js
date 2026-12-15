@@ -199,12 +199,14 @@
       const row = button.closest("tr");
       if (!row) return;
       const label = button.getAttribute("aria-label") || "";
-      const action = button.dataset.localAction ||
+      let action = button.dataset.localAction ||
         (label.startsWith("Edit ") ? "edit" : label.startsWith("Delete ") ? "delete" : "");
-      if (action === "edit") productDialog(row);
       if (!action && /more options/i.test(label)) {
-        toast(label.replace(/^More options for /i, "") + " — use Edit or Delete to manage this product.");
+        const choice = prompt(label.replace(/^More options for /i, "") + " actions:\\n1. Edit product\\n2. Delete product", "1");
+        if (choice === "1") action = "edit";
+        else if (choice === "2") action = "delete";
       }
+      if (action === "edit") productDialog(row);
       if (action === "delete" && confirm("Delete this product from this browser?")) {
         row.remove();
         persistTable("productRows");
@@ -420,6 +422,7 @@
   document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();
+      if (link.closest(".nav--bottom") && link.textContent.trim().toLowerCase() === "logout") return;
       const label = link.textContent.trim() || link.getAttribute("aria-label") || "This action";
       toast(label + " is a visual demo control and is not connected.");
     });
