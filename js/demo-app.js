@@ -229,7 +229,16 @@
       const action = event.target.closest("[data-action]")?.dataset.action;
       if (!action || !selectedCategoryRow) return;
       if (action === "delete" && confirm("Delete this category from this browser?")) {
+        const deletedName = selectedCategoryRow.dataset.name;
         selectedCategoryRow.remove();
+        const cards = document.getElementById("catTrack");
+        if (cards) {
+          cards.querySelectorAll(".cat-card").forEach(card => {
+            const cardName = card.querySelector(".cat-card__name")?.textContent.trim() || card.dataset.name;
+            if (cardName === deletedName) card.remove();
+          });
+          write("categoryCards", cards.innerHTML);
+        }
         persistTable("catRows");
         toast("Category deleted.");
       } else if (action === "edit") {
