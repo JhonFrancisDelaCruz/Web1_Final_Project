@@ -1,14 +1,20 @@
-/* Apply predictable sizing to every element. */
-* {
+/* =====================================================
+   Adili System – Auth Pages
+   Strict design match + improved responsiveness
+   ===================================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-/* Base page styles. */
 body {
   margin: 0;
   font-family: Inter, Arial, sans-serif;
   color: #191922;
   background: #f6f6f9;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -21,14 +27,14 @@ input {
   font: inherit;
 }
 
-/* Main two-column authentication layout. */
+/* ---------- Layout ---------- */
 .auth-shell {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
-/* Left-side visual panel. */
+/* ---------- Left Visual Panel ---------- */
 .visual {
   padding: 42px clamp(30px, 6vw, 90px);
   background:
@@ -59,6 +65,7 @@ input {
   border-radius: 12px;
   background: #0d00fe;
   font-size: 23px;
+  color: #fff;
 }
 
 .visual h1 {
@@ -66,6 +73,7 @@ input {
   font-size: clamp(42px, 5vw, 70px);
   line-height: 1.08;
   letter-spacing: -0.06em;
+  font-weight: 800;
 }
 
 .visual h1 span {
@@ -77,6 +85,7 @@ input {
   color: #b9b9c8;
   font-size: 15px;
   line-height: 1.8;
+  margin: 0;
 }
 
 .visual small,
@@ -85,13 +94,14 @@ input {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 .visual > small:last-child {
   color: #8d8d9d;
 }
 
-/* Right-side form panel. */
+/* ---------- Right Form Panel ---------- */
 .panel {
   min-height: 100vh;
   padding: 70px 34px 45px;
@@ -110,6 +120,11 @@ input {
   color: #777;
   font-size: 12px;
   font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back:hover {
+  color: #0d00fe;
 }
 
 .card {
@@ -120,6 +135,8 @@ h2 {
   margin: 10px 0 5px;
   font-size: 30px;
   letter-spacing: -0.045em;
+  font-weight: 800;
+  color: #191922;
 }
 
 .sub {
@@ -128,13 +145,14 @@ h2 {
   font-size: 13px;
 }
 
-/* Form labels and input fields. */
+/* ---------- Form Elements ---------- */
 form > label,
 .grid label {
   display: block;
   margin: 14px 0 7px;
   font-size: 11px;
   font-weight: 700;
+  color: #191922;
 }
 
 input:not([type="checkbox"]) {
@@ -144,15 +162,22 @@ input:not([type="checkbox"]) {
   border: 1px solid #dedee6;
   border-radius: 8px;
   outline: none;
-  font-size: 12px;
+  font-size: 13px;
+  background: #fff;
+  color: #191922;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:not([type="checkbox"])::placeholder {
+  color: #a0a0b0;
 }
 
 input:focus {
   border-color: #0d00fe;
-  box-shadow: 0 0 0 3px #0d00fe12;
+  box-shadow: 0 0 0 3px rgba(13, 0, 254, 0.08);
 }
 
-/* Password field and visibility control. */
+/* Password field */
 .pass {
   position: relative;
 }
@@ -172,9 +197,15 @@ input:focus {
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
+  padding: 4px 6px;
+  transition: opacity 0.2s ease;
 }
 
-/* Remember-me and terms controls. */
+.pass button:hover {
+  opacity: 0.75;
+}
+
+/* Remember / Terms */
 .remember {
   margin: 16px 0;
   display: flex;
@@ -189,11 +220,15 @@ input:focus {
   display: flex;
   align-items: center;
   gap: 7px;
+  cursor: pointer;
 }
 
 .remember input,
 .terms input {
   accent-color: #0d00fe;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .remember a,
@@ -206,9 +241,10 @@ input:focus {
   margin: 16px 0 !important;
   font-size: 10px;
   line-height: 1.5;
+  color: #555;
 }
 
-/* Main form action. */
+/* Submit button */
 .submit {
   width: 100%;
   height: 48px;
@@ -223,16 +259,26 @@ input:focus {
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .submit:hover {
   background: #0900c9;
 }
 
-/* Form feedback and account links. */
+.submit:active {
+  transform: scale(0.98);
+}
+
+.submit span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Feedback & links */
 #formMessage {
   min-height: 18px;
-  margin: 10px 0;
+  margin: 10px 0 0;
   color: #a33;
   font-size: 11px;
   line-height: 1.5;
@@ -267,7 +313,7 @@ input:focus {
   font-size: 9px;
 }
 
-/* Two-column name fields on the signup page. */
+/* Two-column name fields */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -278,7 +324,16 @@ input:focus {
   margin-top: 0;
 }
 
-/* Tablet and mobile layout. */
+/* =====================================================
+   Responsive
+   ===================================================== */
+
+@media (max-width: 900px) {
+  .visual h1 {
+    font-size: clamp(36px, 4.5vw, 52px);
+  }
+}
+
 @media (max-width: 800px) {
   .auth-shell {
     grid-template-columns: 1fr;
@@ -289,16 +344,21 @@ input:focus {
   }
 
   .panel {
-    padding: 82px 23px 55px;
+    padding: 82px 24px 55px;
   }
 
   .back {
     top: 25px;
-    left: 23px;
+    left: 24px;
   }
 
   h2 {
     font-size: 27px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 430px;
   }
 }
 
@@ -310,14 +370,22 @@ input:focus {
 
   .panel {
     justify-content: flex-start;
+    padding-top: 70px;
   }
 
   .card {
-    margin: auto 0;
+    margin: 0 auto;
   }
 
   .panel footer {
     position: static;
-    margin-top: 25px;
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  .remember {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }

@@ -1,87 +1,71 @@
-// Handle password visibility controls on both authentication pages.
+// Password visibility toggle
 document.querySelectorAll("[data-toggle]").forEach((button) => {
   button.addEventListener("click", () => {
     const fieldId = button.dataset.toggle;
     const passwordField = document.getElementById(fieldId);
 
-    if (!passwordField) {
-      return;
-    }
+    if (!passwordField) return;
 
-    const isPasswordHidden = passwordField.type === "password";
-
-    passwordField.type = isPasswordHidden ? "text" : "password";
-    button.textContent = isPasswordHidden ? "Hide" : "Show";
-    button.setAttribute(
-      "aria-label",
-      isPasswordHidden ? "Hide password" : "Show password"
-    );
+    const isHidden = passwordField.type === "password";
+    passwordField.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "Hide" : "Show";
+    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
   });
 });
 
-// Display form feedback without submitting demo credentials anywhere.
-function showFormMessage(messageText) {
+// Form feedback helper
+function showFormMessage(messageText, isError = true) {
   const messageElement = document.getElementById("formMessage");
-
   if (messageElement) {
     messageElement.textContent = messageText;
+    messageElement.style.color = isError ? "#a33" : "#0a7a3e";
   }
 }
 
-// Validate the login form in the browser.
-// A real login still requires a secure authentication backend.
+// Login form
 const loginForm = document.getElementById("loginForm");
-
 if (loginForm) {
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!loginForm.reportValidity()) {
-      return;
-    }
+    if (!loginForm.reportValidity()) return;
 
     showFormMessage(
-      "Form validated. Connect a secure backend to verify your account."
+      "Form validated. Connect a secure backend to verify your account.",
+      false
     );
   });
 }
 
-// Validate signup fields and make sure both passwords match.
-// Do not store passwords in browser storage or plain text.
+// Signup form
 const signupForm = document.getElementById("signupForm");
-
 if (signupForm) {
   signupForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!signupForm.reportValidity()) {
-      return;
-    }
+    if (!signupForm.reportValidity()) return;
 
-    const passwordField = document.getElementById("password");
-    const confirmPasswordField = document.getElementById("confirmPassword");
+    const password = document.getElementById("password");
+    const confirm = document.getElementById("confirmPassword");
 
-    if (passwordField.value !== confirmPasswordField.value) {
+    if (password.value !== confirm.value) {
       showFormMessage("Passwords do not match. Please try again.");
-      confirmPasswordField.focus();
+      confirm.focus();
       return;
     }
 
     showFormMessage(
-      "Details validated. Connect a secure backend to create your account."
+      "Details validated. Connect a secure backend to create your account.",
+      false
     );
   });
 }
 
-// Password recovery is a placeholder until a backend is connected.
-const forgotPasswordLink = document.getElementById("forgotLink");
-
-if (forgotPasswordLink) {
-  forgotPasswordLink.addEventListener("click", (event) => {
+// Forgot password placeholder
+const forgotLink = document.getElementById("forgotLink");
+if (forgotLink) {
+  forgotLink.addEventListener("click", (event) => {
     event.preventDefault();
-
-    showFormMessage(
-      "Password recovery requires a connected authentication service."
-    );
+    showFormMessage("Password recovery requires a connected authentication service.");
   });
 }
