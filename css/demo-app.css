@@ -712,3 +712,237 @@ body.theme-dark .main .table-scroll,
 body.theme-dark .main .orders-scroll { background: #222731 !important; }
 body.theme-dark .main .saved-msg { color: #8ee0a1 !important; }
 body.theme-dark .main .row-line--danger { color: #ffaaa5 !important; }
+
+
+/* =========================================================
+   Site-wide dark theme completion.
+   Keep the original layout and status colors; replace legacy
+   light surfaces and low-contrast text on every dashboard page.
+   ========================================================= */
+html:has(body.theme-dark) {
+  color-scheme: dark;
+  background: #171a20;
+}
+body.theme-dark {
+  --bg: #171a20;
+  --surface: #222731;
+  --surface-2: #292f3a;
+  --surface-3: #303744;
+  --ink: #edf0f5;
+  --muted: #aab3c0;
+  --border: #3a4350;
+  --edge: #3a4350;
+  --line: #3a4350;
+  --purple-soft: #40366e;
+  background: #171a20 !important;
+  color: #edf0f5 !important;
+}
+body.theme-dark .layout,
+body.theme-dark .main,
+body.theme-dark .page,
+body.theme-dark .page-content,
+body.theme-dark .content,
+body.theme-dark .dashboard-content,
+body.theme-dark .main-content,
+body.theme-dark .container,
+body.theme-dark .section,
+body.theme-dark .page-section {
+  background-color: #171a20 !important;
+  color: #edf0f5 !important;
+}
+body.theme-dark .topbar,
+body.theme-dark .card,
+body.theme-dark .card--customers,
+body.theme-dark .stat-card,
+body.theme-dark .kpi,
+body.theme-dark .kpis > *,
+body.theme-dark .pstats > *,
+body.theme-dark .pstat,
+body.theme-dark .panel,
+body.theme-dark .table-card,
+body.theme-dark .cust-table-card,
+body.theme-dark .cust-side > *,
+body.theme-dark .chart-card,
+body.theme-dark .insight,
+body.theme-dark .status,
+body.theme-dark .notes,
+body.theme-dark .msg-list,
+body.theme-dark .msg-chat,
+body.theme-dark .msg-side,
+body.theme-dark .set-card,
+body.theme-dark .billing,
+body.theme-dark .row-card,
+body.theme-dark .summary-card,
+body.theme-dark .overview-card,
+body.theme-dark .analytics-card {
+  background-color: #222731 !important;
+  color: #edf0f5 !important;
+  border-color: #3a4350 !important;
+}
+body.theme-dark .card__head,
+body.theme-dark .section-head,
+body.theme-dark .section-title,
+body.theme-dark .table-head,
+body.theme-dark .table-foot,
+body.theme-dark .cust-foot,
+body.theme-dark .set-head,
+body.theme-dark .table thead th,
+body.theme-dark .ctable thead th,
+body.theme-dark .ctable th,
+body.theme-dark .ptable thead th,
+body.theme-dark .otable thead th,
+body.theme-dark .table th {
+  background-color: #303744 !important;
+  color: #f1f3f7 !important;
+  border-color: #465160 !important;
+}
+body.theme-dark .ctable td,
+body.theme-dark .ptable td,
+body.theme-dark .otable td,
+body.theme-dark .table td,
+body.theme-dark .table tbody tr,
+body.theme-dark .activity li,
+body.theme-dark .viewed li,
+body.theme-dark .rank-list li,
+body.theme-dark .stock-list li,
+body.theme-dark .spend-list li,
+body.theme-dark .notes__list li,
+body.theme-dark .chat-head,
+body.theme-dark .cust__top,
+body.theme-dark .billing__row,
+body.theme-dark .field,
+body.theme-dark .profile-actions {
+  border-color: #3a4350 !important;
+}
+body.theme-dark .ctable tbody tr:hover,
+body.theme-dark .ptable tbody tr:hover,
+body.theme-dark .otable tbody tr:hover,
+body.theme-dark .table tbody tr:hover,
+body.theme-dark .viewed li:hover,
+body.theme-dark .activity li:hover {
+  background-color: #2b323e !important;
+}
+body.theme-dark .main :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,strong,b,th,td,time,
+  .section-title,.card__head,.profile-name,.field span,.billing__title,
+  .row-line,.person,.customer,.customer strong,.rank-info,.rank-info strong,
+  .insight__value,.status__name,.status__row strong,.activity strong,
+  .viewed__rank,.spend-name,.spend-amount,.cat-name,.product strong,
+  .chat-head__name,.cust__meta strong,.cust__stats strong,.mini-orders__info b) {
+  color: #edf0f5 !important;
+}
+body.theme-dark .main :is(small,.muted,.customer small,.product small,
+  .rank-info small,.kpi__label,.kpi__delta,.insight__label,.status__row small,
+  .activity small,.activity time,.viewed__views,.cust__meta,.cust__stats small,
+  .mini-orders__info small,.notes__empty,.msg-list__foot p,.conv__preview,
+  .conv-empty,.table-foot,.empty,.pstat__delta) {
+  color: #aab3c0 !important;
+}
+body.theme-dark .main :is(input,textarea,select,.search input,.tool,.date-pill,
+  .pill-select,.pill-static,.lang__btn,.seg__btn:not(.is-active),
+  .notes__form input,.chat-form textarea,.field input) {
+  background-color: #191e26 !important;
+  color: #edf0f5 !important;
+  border-color: #566171 !important;
+}
+body.theme-dark .main :is(input,textarea,select)::placeholder {
+  color: #aab3c0 !important;
+  opacity: 1;
+}
+body.theme-dark .main :is(.tool,.date-pill,.btn--static,.btn-sm,.pager button,
+  .chip,.cust__stats div,.thumb,.thumb--xs,.thumb--tbl,.thumb--lg,
+  .avatar,.avatar--sm,.pstat__icon,.insight__icon,.status__icon,
+  .activity__icon,.icon-action--box) {
+  background-color: #303744 !important;
+  color: #edf0f5 !important;
+  border-color: #4a5565 !important;
+}
+body.theme-dark .main :is(.btn,.btn-primary,.btn-sm,.compose-btn,.chat-send) {
+  color: #fff !important;
+}
+body.theme-dark .main :is(.icon-action,.icon-btn,.row-menu__item,.tab,
+  .view-all,.profile-add,.notes__add) {
+  color: #d8d0ff !important;
+}
+body.theme-dark .main :is(.icon-action:hover,.icon-btn:hover,.row-menu__item:hover,
+  .pager button:hover:not(:disabled),.btn-sm:hover) {
+  background-color: #3a4350 !important;
+}
+body.theme-dark .main .row-menu {
+  background: #222731 !important;
+  color: #edf0f5 !important;
+  border-color: #566171 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4) !important;
+}
+body.theme-dark .main .row-menu__title,
+body.theme-dark .main .lang__top,
+body.theme-dark .main .lang__opt {
+  background: #292f3a !important;
+  color: #edf0f5 !important;
+  border-color: #465160 !important;
+}
+body.theme-dark .main .lang__menu {
+  background: #222731 !important;
+  border-color: #465160 !important;
+}
+body.theme-dark .main .lang__opt:hover,
+body.theme-dark .main .lang__opt.is-focus {
+  background: #3a4350 !important;
+}
+body.theme-dark .main .lang__opt[aria-selected="true"],
+body.theme-dark .main .pager button.is-active,
+body.theme-dark .main .conv.is-active {
+  background: #51418a !important;
+  color: #fff !important;
+}
+body.theme-dark .main .bubble--them {
+  background: #344354 !important;
+  color: #edf3fa !important;
+}
+body.theme-dark .main .bubble--me {
+  background: #51418a !important;
+  color: #fff !important;
+}
+body.theme-dark .main :is(.bar,.spend-bar) {
+  background-color: #3b4553 !important;
+}
+body.theme-dark .main :is(.growth-grid) {
+  stroke: #465160 !important;
+}
+body.theme-dark .main :is(.growth-line) {
+  stroke: #a78bfa !important;
+}
+body.theme-dark .main .chart svg text {
+  fill: #b9c3d1 !important;
+}
+body.theme-dark .main .donut-center-value {
+  fill: #edf0f5 !important;
+}
+body.theme-dark .main .donut-center-label,
+body.theme-dark .main .axis-label {
+  fill: #b9c3d1 !important;
+}
+body.theme-dark .main .donut circle[fill="none"] {
+  stroke: #3b4553;
+}
+body.theme-dark .main .saved-msg { color: #8ee0a1 !important; }
+body.theme-dark .main .row-line--danger { color: #ffaaa5 !important; }
+body.theme-dark .main .profile-demo-note {
+  background: #29382f !important;
+  color: #e1f0e5 !important;
+  border-color: #496451 !important;
+}
+body.theme-dark .main .table-scroll,
+body.theme-dark .main .orders-scroll,
+body.theme-dark .main .table-wrap {
+  background: #222731 !important;
+}
+body.theme-dark .main svg.icon {
+  color: currentColor;
+}
+body.theme-dark .main :is(.bell,.me,.topbar__actions button) {
+  color: #dce3ed !important;
+}
+body.theme-dark .main :is(button:focus-visible,a:focus-visible,input:focus-visible,
+  select:focus-visible,textarea:focus-visible) {
+  outline-color: #a78bfa !important;
+}
