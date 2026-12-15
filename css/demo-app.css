@@ -485,3 +485,135 @@ body.theme-dark .main .lang__opt[aria-selected="true"] {
     min-width: 0;
   }
 }
+
+
+/* Chart and circular indicator refinements for both themes. */
+:root {
+  --chart-grid: #e4e7ec;
+  --chart-axis: #9299a4;
+  --chart-series: #7655d9;
+  --chart-track: #edf0f4;
+  --chart-label: #687383;
+}
+body.theme-dark {
+  --chart-grid: #394352;
+  --chart-axis: #687486;
+  --chart-series: #a78bfa;
+  --chart-track: #3b4553;
+  --chart-label: #b9c3d1;
+}
+
+/* Give chart areas room and keep SVGs crisp inside dashboard cards. */
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart .axis-label,
+.chart svg text {
+  fill: var(--chart-label);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 10px;
+}
+.chart-tip {
+  z-index: 2;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: var(--surface);
+  color: var(--text-main);
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+  font-size: 11px;
+  pointer-events: none;
+}
+.chart-tip span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* Donut charts: consistent sizing, readable center labels, and a visible track. */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+.donut {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(104px, 38%, 148px);
+  height: auto;
+  overflow: visible;
+}
+.donut circle {
+  transition: stroke .2s ease, opacity .2s ease;
+}
+.donut-center-label {
+  fill: var(--chart-label);
+  font-size: 10px;
+  font-weight: 500;
+}
+.donut-center-value {
+  fill: var(--text-main);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  min-width: 0;
+}
+.legend li {
+  color: var(--text-main);
+}
+.legend li > span:last-child {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+body.theme-dark .legend__name,
+body.theme-dark .legend li {
+  color: #e4e9f0 !important;
+}
+body.theme-dark .insight__label,
+body.theme-dark .status__name,
+body.theme-dark .status__row small {
+  color: #b9c3d1 !important;
+}
+body.theme-dark .bar,
+body.theme-dark .spend-bar {
+  background: #3b4553;
+}
+body.theme-dark .growth-grid {
+  stroke: #465160;
+}
+body.theme-dark .growth-line {
+  stroke: #a78bfa;
+}
+body.theme-dark .insight__icon,
+body.theme-dark .status__icon,
+body.theme-dark .activity__icon {
+  background: #343d4b;
+  color: #e5eaf2;
+}
+@media (max-width: 560px) {
+  .donut-wrap {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .donut {
+    width: 116px;
+  }
+  .legend {
+    flex: 1 1 130px;
+  }
+}
