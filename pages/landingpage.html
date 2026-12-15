@@ -3,82 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A smart platform to track business growth, connect with entrepreneurs, and make better decisions.">
+  <meta name="description" content="Adili helps business owners connect, collaborate, and track business growth.">
+  <meta name="theme-color" content="#c9cfca">
   <title>Adili System | Your Future, Our Mission</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/landingpage.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Adili System home"><span class="brand-mark">A</span><span>ADILI<span class="brand-light">SYSTEM</span></span></a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="brand" href="#home" aria-label="Adili home">Adili</a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#pricing">Pricing</a>
+      <a class="active" href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About Us</a>
     </nav>
-    <div class="header-actions"><a class="sign-in" href="login.html">Sign In</a><a class="button button-dark button-small" href="signup.html">Get Started</a></div>
+
+    <div class="header-actions">
+      <a class="search-button" href="#features" aria-label="Explore features">⌕</a>
+      <a class="sign-in" href="login.html">Sign In</a>
+      <a class="button button-dark button-small" href="signup.html">Get Started</a>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
       <div class="hero-content">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR BUSINESS, CONNECTED</span>
-        <h1>YOUR FUTURE,<br><span>OUR MISSION.</span></h1>
-        <p>A smart platform where you can track your business growth, connect, and collaborate with fellow business owners to achieve success together.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#features">Explore Platform <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#how-it-works">Learn More</a></div>
-        <div class="hero-note"><span class="note-avatars"><i>J</i><i>M</i><i>A</i></span><span>Build connections. Grow together.</span></div>
-      </div>
-      <div class="hero-visual" aria-label="Business analytics dashboard preview">
-        <div class="visual-glow"></div>
-        <div class="dashboard-window">
-          <div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>Business overview</span><span class="window-status">● Live insights</span></div>
-          <div class="window-body">
-            <div class="mini-sidebar"><b>A</b><span class="mini-active">▦</span><span>◷</span><span>♧</span><span>⚙</span></div>
-            <div class="mini-content"><div class="mini-heading"><div><small>WELCOME BACK</small><strong>Your business at a glance</strong></div><span class="mini-date">This month⌄</span></div>
-              <div class="mini-stats"><div><small>Total revenue</small><b>₱48,290</b><em>↗ 12.8%</em></div><div><small>Customers</small><b>1,284</b><em>↗ 8.4%</em></div><div><small>Orders</small><b>368</b><em>↗ 6.2%</em></div></div>
-              <div class="mini-chart"><div class="chart-heading"><b>Performance overview</b><small>Revenue growth</small></div><div class="chart-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:76%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:87%"></i><i style="height:96%"></i></div><div class="chart-labels"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>
-              <div class="mini-bottom"><div><small>Recent activity</small><b>New customer joined</b><span>Just now</span></div><div><small>Growth score</small><b>+24.6%</b><span>This quarter</span></div></div>
-            </div>
-          </div>
+        <h1>YOUR FUTURE, OUR MISSION</h1>
+        <p>A smart platform where you can track your<br class="desktop-break">
+          business growth, connect, and collaborate<br class="desktop-break">
+          with fellow business owners to achieve<br class="desktop-break">
+          success together.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#features">Learn More</a>
+          <a class="button button-dark" href="signup.html">Get Started Free</a>
         </div>
-        <div class="floating-card floating-growth"><span class="float-icon">↗</span><div><small>Business growth</small><b>+24.6%</b></div><span class="float-spark">⌁</span></div>
-        <div class="floating-card floating-community"><span class="community-icon">✦</span><div><small>Community</small><b>Grow together</b></div></div>
       </div>
-      <a class="scroll-cue" href="#features"><span></span> SCROLL TO EXPLORE</a>
-    </section>
-
-    <section class="intro section-wrap">
-      <div class="section-kicker">A BETTER WAY TO GROW</div>
-      <div class="intro-grid"><h2>Everything your business needs, <span>in one place.</span></h2><p>Discover tools and connections designed to help you succeed. From tracking performance to finding your next opportunity, Adili brings your business journey together.</p></div>
     </section>
 
     <section class="features section-wrap" id="features">
-      <div class="section-heading"><div><div class="section-kicker">BUILT FOR YOUR SUCCESS</div><h2>Explore Our Platform <span>Features</span></h2></div><p>Simple tools. Clear insights. Stronger connections.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card feature-dark"><div class="feature-copy"><span class="feature-number">01 / INSIGHTS</span><h3>Track Your<br>Business Growth</h3><p>See your performance clearly with organized dashboards and useful reports.</p><a href="#how-it-works" class="text-link">View insights <span>↗</span></a></div><div class="feature-art art-chart"><div class="art-card"><div class="art-line"><i></i><i></i><i></i></div><div class="art-graph"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div></article>
-        <article class="feature-card feature-blue"><div class="feature-copy"><span class="feature-number">02 / COMMUNITY</span><h3>Build Your<br>Network</h3><p>Expand your connections with like-minded entrepreneurs and industry leaders.</p><a href="#how-it-works" class="text-link">Explore community <span>↗</span></a></div><div class="feature-art art-network"><i class="person p-one">J</i><i class="person p-two">M</i><i class="person p-three">A</i><i class="person p-four">R</i><span class="network-ring"></span><span class="network-line line-one"></span><span class="network-line line-two"></span></div></article>
-        <article class="feature-card feature-photo"><div class="feature-copy"><span class="feature-number">03 / COLLABORATION</span><h3>Collaborate with<br>Business Owners</h3><p>Share ideas, discover opportunities, and move forward together.</p><a href="#how-it-works" class="text-link">Start collaborating <span>↗</span></a></div><div class="feature-art art-collab"><div class="collab-orbit orbit-one"></div><div class="collab-orbit orbit-two"></div><div class="collab-center">✦</div><span class="collab-tag tag-one">Ideas</span><span class="collab-tag tag-two">People</span><span class="collab-tag tag-three">Growth</span></div></article>
+      <div class="section-heading">
+        <h2>Explore Our Platform Features</h2>
+        <p>Discover tools and connections designed to help you succeed.</p>
+      </div>
+
+      <div class="feature-layout">
+        <article class="feature-card feature-collaboration">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <h3>Collaborate with other<br>business owners</h3>
+            <a class="button button-light" href="#about">Learn More</a>
+          </div>
+        </article>
+
+        <div class="feature-stack">
+          <article class="feature-card feature-network">
+            <div class="network-copy">
+              <p>Expand your connections with like-minded<br class="desktop-break">
+                entrepreneurs and industry leaders.</p>
+              <h3>Build Your Network</h3>
+              <a class="button button-dark" href="signup.html">Explore</a>
+            </div>
+            <div class="network-symbol" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </article>
+
+          <article class="feature-card feature-growth">
+            <div class="feature-overlay"></div>
+            <div class="feature-copy">
+              <h3>Track Your<br>Business Growth</h3>
+              <a class="button button-light" href="#how-it-works">View Insight</a>
+            </div>
+            <span class="growth-symbol" aria-hidden="true">▮▮▮</span>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="how-section" id="how-it-works"><div class="section-wrap how-wrap"><div class="section-heading"><div><div class="section-kicker">YOUR JOURNEY STARTS HERE</div><h2>How It <span>Works</span></h2></div><p>Get set up and start making smarter business moves in a few simple steps.</p></div>
-      <div class="steps-grid"><article class="step"><span class="step-no">01</span><div class="step-icon">↗</div><h3>Create Your Account</h3><p>Sign up quickly and set up your business profile in just a few steps.</p></article><article class="step"><span class="step-no">02</span><div class="step-icon">▤</div><h3>Add Your Products &amp; Data</h3><p>Upload your products and organize your business information in one place.</p></article><article class="step"><span class="step-no">03</span><div class="step-icon">⌁</div><h3>Track Your Performance</h3><p>Use the dashboard to monitor sales, customer activity, and performance in real time.</p></article><article class="step"><span class="step-no">04</span><div class="step-icon">✦</div><h3>Grow with Smart Insights</h3><p>Apply insights to improve decisions and scale your business effectively.</p></article></div>
-      <div class="how-cta"><div><span class="section-kicker">READY TO MOVE FORWARD?</span><h3>Start growing your business today.</h3></div><a class="button button-primary" href="#pricing">Get Started Now <span>↗</span></a></div>
-    </div></section>
-
-    <section class="pricing section-wrap" id="pricing"><div class="section-heading"><div><div class="section-kicker">PLANS THAT GROW WITH YOU</div><h2>Choose Your <span>Plan</span></h2></div><p>Start with what you need today. Upgrade as your business grows.</p></div>
-      <div class="pricing-grid">
-        <article class="price-card"><span class="plan-label">STARTER</span><h3>Free</h3><p class="plan-desc">Everything you need to get started.</p><div class="price-value">₱0 <small>/ month</small></div><a class="button button-light" href="signup.html">Get Started Free</a><ul><li>Full dashboard access</li><li>Advanced analytics (charts &amp; reports)</li><li>Unlimited messaging</li><li>Collaboration tools</li><li>Marketplace access</li><li>Notifications &amp; alerts</li></ul></article>
-        <article class="price-card price-featured"><span class="popular-tag">MOST POPULAR</span><span class="plan-label">GROWTH</span><h3>Pro Plan</h3><p class="plan-desc">For businesses ready to scale.</p><div class="price-value">₱499 <small>/ month</small></div><a class="button button-primary" href="signup.html">Choose Pro</a><ul><li>Everything in Free</li><li>Up to 3 business profiles</li><li>Export reports (PDF/CSV)</li><li>Team management</li><li>Advanced security settings</li><li>Priority support</li></ul></article>
-        <article class="price-card"><span class="plan-label">ADVANCED</span><h3>Premium Plan</h3><p class="plan-desc">More control for growing teams.</p><div class="price-value">₱999 <small>/ month</small></div><a class="button button-light" href="signup.html">Choose Premium</a><ul><li>Everything in Pro</li><li>Unlimited business profiles</li><li>Custom branding (logo, theme)</li><li>API access (advanced users)</li><li>Early access to new features</li><li>Advanced analytics (AI insights)</li></ul></article>
+    <section class="community section-wrap" id="about">
+      <h2>Join our business community to network,<br class="desktop-break">
+        collaborate, and grow together.</h2>
+      <div class="community-note">
+        <a class="button button-dark button-small" href="signup.html">Learn More</a>
+        <p>Thank you for your continued support of Adili. Your<br class="desktop-break">
+          trust is valuable to us, and we hope that we have<br class="desktop-break">
+          succeeded in offering exceptional service.</p>
       </div>
-      <p class="pricing-note">Plan details are presented as a design preview. Confirm current plan availability before purchase.</p>
+    </section>
+
+    <section class="journey section-wrap" id="how-it-works">
+      <div class="how-block">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+          <article class="step">
+            <span class="step-number">1</span>
+            <div class="step-icon">♧</div>
+            <h3>Create Your Account</h3>
+            <p>Sign up quickly and set up your business profile in just a few steps.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <div class="step-icon">◇</div>
+            <h3>Add Your Products &amp; Data</h3>
+            <p>Upload your products and organize your business information in one place.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <div class="step-icon">⌕</div>
+            <h3>Track Your Performance</h3>
+            <p>Use the dashboard to monitor sales, customer activity, and performance in real time.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">4</span>
+            <div class="step-icon">▤</div>
+            <h3>Grow with Smart Insights</h3>
+            <p>Apply insights to improve decisions and scale your business effectively.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pricing" id="pricing">
+        <div class="pricing-heading">
+          <h2>Pricing</h2>
+          <a class="button button-dark button-small" href="signup.html">See More</a>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="plan-label plan-green">Pro Plan</span>
+            <div class="price-value">₱5,988 <small>/ month</small></div>
+            <ul>
+              <li>Full dashboard access</li>
+              <li>Advanced analytics (charts &amp; reports)</li>
+              <li>Unlimited messaging</li>
+              <li>Collaboration tools</li>
+              <li>Marketplace access</li>
+              <li>Notifications &amp; alerts</li>
+              <li>Up to 3 business profiles</li>
+              <li>Export reports (PDF/CSV)</li>
+            </ul>
+          </article>
+
+          <article class="price-card price-featured">
+            <span class="plan-label plan-gray">Premium Plan</span>
+            <div class="price-value">₱999 <small>/ month</small></div>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Unlimited business profiles</li>
+              <li>Custom branding (logo, theme)</li>
+              <li>Team management</li>
+              <li>API access (advanced users)</li>
+              <li>Priority support</li>
+              <li>Early access to new features</li>
+              <li>Advanced security settings</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <span class="plan-label plan-gold">Gold Plan</span>
+            <div class="price-value">₱15,588 <small>/ month</small></div>
+            <ul>
+              <li>Everything in Premium</li>
+              <li>Enterprise-grade security</li>
+              <li>Advanced analytics &amp; insights</li>
+              <li>Dedicated account manager</li>
+              <li>AI business insights</li>
+              <li>Custom integrations</li>
+              <li>Priority support</li>
+              <li>Onboarding &amp; training</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <h2>Start Growing Your Business Today</h2>
+      <p>Take control of your data, track performance, and make smarter decisions all in one powerful dashboard.</p>
+      <a class="button button-dark" href="signup.html">Get Started Now</a>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-main section-wrap"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark">A</span><span>ADILI<span class="brand-light">SYSTEM</span></span></a><p>Your future, our mission. Build connections, make smarter decisions, and grow your business with confidence.</p><div class="socials"><a href="#home" aria-label="Facebook">f</a><a href="#home" aria-label="Instagram">◎</a><a href="#home" aria-label="LinkedIn">in</a></div></div><div class="footer-links"><div><b>Explore</b><a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#pricing">Pricing</a></div><div><b>Support</b><a href="#how-it-works">Help Center</a><a href="#home">Contact Us</a><a href="#home">Privacy Policy</a><a href="#home">Terms of Service</a></div><div><b>Stay Connected</b><p>Get updates and helpful business insights.</p><form class="subscribe-form"><label class="sr-only" for="email">Email address</label><input id="email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button></form><small class="subscribe-message" aria-live="polite"></small></div></div></div><div class="footer-bottom section-wrap"><span>© 2026 Adili System. All rights reserved.</span><span>Made for business owners who keep growing.</span></div></footer>
+  <footer class="site-footer">
+    <div class="footer-main section-wrap">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#home"><span class="footer-mark">◐</span> Dela Cruz</a>
+        <form class="subscribe-form">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" placeholder="Email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <small class="subscribe-message" aria-live="polite"></small>
+        <p class="follow-label">Follow Us</p>
+        <div class="socials">
+          <a href="#home" aria-label="Facebook">f</a>
+          <a href="#home" aria-label="Instagram">◎</a>
+          <a href="#home" aria-label="LinkedIn">in</a>
+          <a href="#home" aria-label="TikTok">♪</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div><a href="#about">About Us</a><a href="#about">Privacy Policy</a><a href="#about">About Us</a><a href="#about">About Us</a></div>
+        <div><a href="#about">Contact Us</a><a href="#about">About Us</a><a href="#about">Terms of Service</a></div>
+      </div>
+    </div>
+    <div class="alphabet-bar" aria-label="Alphabet navigation">
+      <span>#</span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span>
+    </div>
+  </footer>
+
   <script src="../js/landingpage.js" defer></script>
 </body>
 </html>
