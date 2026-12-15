@@ -31,11 +31,13 @@
     var savedState = null;
     try { savedState = JSON.parse(localStorage.getItem('adili.messages') || 'null'); } catch (error) {}
     if (savedState && Array.isArray(savedState.conversations)) {
-        conversations.forEach(function (conversation) {
-            var saved = savedState.conversations.find(function (item) { return item.id === conversation.id; });
-            if (saved) {
-                if (Array.isArray(saved.thread)) conversation.thread = saved.thread;
-                if (saved.status) conversation.status = saved.status;
+        savedState.conversations.forEach(function (saved) {
+            var existing = conversations.find(function (conversation) { return conversation.id === saved.id; });
+            if (existing) {
+                if (Array.isArray(saved.thread)) existing.thread = saved.thread;
+                if (saved.status) existing.status = saved.status;
+            } else if (saved && saved.id && saved.name && Array.isArray(saved.thread)) {
+                conversations.push(saved);
             }
         });
     }
@@ -48,7 +50,12 @@
         try {
             localStorage.setItem('adili.messages', JSON.stringify({
                 conversations: conversations.map(function (conversation) {
-                    return { id: conversation.id, status: conversation.status, thread: conversation.thread };
+                    return {
+                        id: conversation.id, name: conversation.name, color: conversation.color,
+                        status: conversation.status, email: conversation.email, phone: conversation.phone,
+                        city: conversation.city, orders: conversation.orders, spent: conversation.spent,
+                        last: conversation.last, thread: conversation.thread
+                    };
                 }),
                 notes: notes,
                 starred: starred
@@ -140,7 +147,7 @@
         } else {
             // 24 conversations in total on the shop; this page shows the first few
             countEl.textContent = state.tab === 'all'
-                ? 'Showing 1 to ' + items.length + ' of 24 conversations.'
+                ? 'Showing ' + items.length + ' of ' + conversations.length + ' conversations.'
                 : 'Showing ' + items.length + ' conversation' + (items.length > 1 ? 's' : '') + '.';
         }
     }
@@ -212,7 +219,41 @@
         }
     });
 
-    el('composeBtn').addEventListener('click', function () { inputEl.focus(); });
+    el('composeBtn').addEventListener('click', function () {
+        var name = prompt('New conversation - customer name:');
+        if (!name || !name.trim()) return;
+        var firstMessage = prompt('Write the first message:');
+        if (!firstMessage || !firstMessage.trim()) return;
+        var cleanName = name.trim();
+        var id = Date.now();
+        var emailName = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\\.|\\.$/g, '');
+        var conversation = {
+            id: id,
+            name: cleanName,
+            color: '#4778c8',
+            status: 'inbox',
+            email: emailName + '@example.local',
+            phone: 'Not provided',
+            city: 'Not provided',
+            orders: 0,
+            spent: '$0.00',
+            last: new Date().toLocaleDateString(),
+            thread: [{ from: 'me', text: firstMessage.trim() }]
+        };
+        conversations.unshift(conversation);
+        state.activeId = id;
+        state.tab = 'all';
+        document.querySelectorAll('.msg-tab').forEach(function (tab) {
+            var active = tab.getAttribute('data-tab') === 'all';
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderList();
+        renderChat();
+        renderCustomer();
+        saveMessages();
+        inputEl.focus();
+    });
 
     el('starBtn').addEventListener('click', function () {
         starred[state.activeId] = !starred[state.activeId];
