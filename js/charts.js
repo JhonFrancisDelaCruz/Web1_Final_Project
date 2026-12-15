@@ -136,7 +136,7 @@
                 var ty = y(tickValue);
                 svg.appendChild(svgEl('line', {
                     x1: m.left, x2: W - m.right, y1: ty, y2: ty,
-                    stroke: t === 0 ? '#9a9a9a' : '#e4e4e4', 'stroke-width': 1
+                    stroke: t === 0 ? 'var(--chart-axis, #9a9a9a)' : 'var(--chart-grid, #e4e4e4)', 'stroke-width': 1
                 }));
                 var label = svgEl('text', { x: m.left - 8, y: ty + 3, 'text-anchor': 'end', 'class': 'axis-label' });
                 label.textContent = formatMoneyShort(tickValue);
@@ -154,17 +154,17 @@
             // The line
             var linePoints = points.map(function (p, i) { return x(i) + ',' + y(p.value); }).join(' ');
             svg.appendChild(svgEl('polyline', {
-                points: linePoints, fill: 'none', stroke: '#7b2fd9',
+                points: linePoints, fill: 'none', stroke: 'var(--chart-series, #7b2fd9)',
                 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
             }));
 
             // Small dots on each point
             points.forEach(function (p, i) {
-                svg.appendChild(svgEl('circle', { cx: x(i), cy: y(p.value), r: 2.5, fill: '#7b2fd9' }));
+                svg.appendChild(svgEl('circle', { cx: x(i), cy: y(p.value), r: 2.5, fill: 'var(--chart-series, #7b2fd9)' }));
             });
 
             // Highlight marker + tooltip
-            var marker = svgEl('circle', { r: 5, fill: '#fff', stroke: '#7b2fd9', 'stroke-width': 2 });
+            var marker = svgEl('circle', { r: 5, fill: 'var(--surface, #fff)', stroke: 'var(--chart-series, #7b2fd9)', 'stroke-width': 2 });
             svg.appendChild(marker);
 
             var tip = document.createElement('div');
@@ -231,7 +231,7 @@
         var offset = 0;
 
         // Start drawing at 12 o'clock
-        var group = svgEl('g', { transform: 'rotate(-90 70 70)' });
+        var track = svgEl('circle', { cx: 70, cy: 70, r: r, fill: 'none', stroke: 'var(--chart-track, #edf0f4)', 'stroke-width': 26 });\n        svg.appendChild(track);\n        var group = svgEl('g', { transform: 'rotate(-90 70 70)' });
 
         drawOrder.forEach(function (li) {
             var length = (Number(li.dataset.value) / total) * circumference;
@@ -301,7 +301,7 @@
                 var v = t * scale.step;
                 svg.appendChild(svgEl('line', {
                     x1: m.left, x2: W - m.right, y1: y(v), y2: y(v),
-                    stroke: t === 0 ? '#9a9a9a' : '#e4e4e4', 'stroke-width': 1
+                    stroke: t === 0 ? 'var(--chart-axis, #9a9a9a)' : 'var(--chart-grid, #e4e4e4)', 'stroke-width': 1
                 }));
                 var yl = svgEl('text', { x: m.left - 8, y: y(v) + 3, 'text-anchor': 'end', 'class': 'axis-label' });
                 yl.textContent = isMoney ? formatMoneyShort(v) : v;
