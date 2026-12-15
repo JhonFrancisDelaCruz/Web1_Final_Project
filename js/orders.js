@@ -9,7 +9,7 @@
 
     var tabs = document.querySelectorAll('.tab');
     var searchBox = document.getElementById('orderSearch');
-    var rows = document.querySelectorAll('#orderRows tr[data-status]');
+    function getRows() { return document.querySelectorAll('#orderRows tr[data-status]'); }
     var emptyRow = document.getElementById('orderEmpty');
     var countText = document.getElementById('orderCount');
     var scrollBox = document.querySelector('.orders-scroll');
@@ -21,6 +21,7 @@
         var query = searchBox.value.trim().toLowerCase();
         var shown = 0;
 
+        var rows = getRows();
         rows.forEach(function (row) {
             var matchStatus = currentFilter === 'all' || row.getAttribute('data-status') === currentFilter;
             var matchSearch = row.textContent.toLowerCase().indexOf(query) !== -1;
