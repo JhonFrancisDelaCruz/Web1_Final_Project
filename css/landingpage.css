@@ -1106,3 +1106,24 @@ input {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Clear notice that this page is a front-end demonstration. */
+.demo-disclosure {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  background: rgba(0,0,0,.28);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.footer-demo-note {
+  max-width: 340px;
+  color: #d6d6d6;
+  font-size: 13px;
+  line-height: 1.6;
+}
