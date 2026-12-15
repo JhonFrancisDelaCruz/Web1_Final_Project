@@ -1,78 +1,55 @@
-/* =====================================================
-   foodo - Products page
-   1. Filter tabs (All / Active / Inactive / Out of Stock)
-   2. "Select all" checkbox
-   ===================================================== */
+/* Product list filters and selection, including rows added during this demo. */
+(() => {
+  "use strict";
+  const body = document.getElementById("productRows");
+  const tabs = [...document.querySelectorAll(".tab[data-filter]")];
+  const empty = document.getElementById("emptyRow");
+  const showing = document.getElementById("showingText");
+  const selectAll = document.getElementById("selectAll");
+  const search = document.querySelector(".adili-table-tools input");
+  if (!body || !selectAll) return;
 
-(function () {
-    'use strict';
+  let filter = "all";
+  const rows = () => [...body.querySelectorAll("tr[data-status]")];
+  const checks = () => rows().filter(row => !row.hidden)
+    .map(row => row.querySelector(".row-check")).filter(Boolean);
 
-    var tabs = document.querySelectorAll('.tab');
-    var rows = document.querySelectorAll('#productRows tr[data-status]');
-    var emptyRow = document.getElementById('emptyRow');
-    var showingText = document.getElementById('showingText');
-    var selectAll = document.getElementById('selectAll');
-
-    /* ---------- 1. FILTER TABS ---------- */
-
-    // Each row has data-status="active" (or "inactive" / "out-of-stock")
-    function applyFilter(tab) {
-        var filter = tab.getAttribute('data-filter');
-        var total = tab.getAttribute('data-total');
-        var visible = 0;
-
-        rows.forEach(function (row) {
-            var show = filter === 'all' || row.getAttribute('data-status') === filter;
-            row.hidden = !show;
-            if (show) {
-                visible++;
-            } else {
-                row.querySelector('.row-check').checked = false; // un-select rows that disappear
-            }
-        });
-
-        emptyRow.hidden = visible > 0;
-        showingText.textContent = visible > 0
-            ? 'Showing 1 to ' + visible + ' of ' + total + ' products'
-            : 'Showing 0 of ' + total + ' products';
-
-        tabs.forEach(function (t) {
-            var isThis = t === tab;
-            t.classList.toggle('is-active', isThis);
-            t.setAttribute('aria-pressed', isThis ? 'true' : 'false');
-        });
-
-        updateSelectAll();
-    }
-
-    tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () { applyFilter(tab); });
+  function update() {
+    const query = search ? search.value.trim().toLowerCase() : "";
+    let visible = 0;
+    rows().forEach(row => {
+      const matchesFilter = filter === "all" || row.dataset.status === filter;
+      const matchesSearch = row.textContent.toLowerCase().includes(query);
+      row.hidden = !(matchesFilter && matchesSearch);
+      if (!row.hidden) visible++;
+      const check = row.querySelector(".row-check");
+      if (check && row.hidden) check.checked = false;
     });
-
-    /* ---------- 2. SELECT ALL ---------- */
-
-    function visibleChecks() {
-        var list = [];
-        rows.forEach(function (row) {
-            if (!row.hidden) { list.push(row.querySelector('.row-check')); }
-        });
-        return list;
-    }
-
-    // Keep the header checkbox in sync with the row checkboxes
-    function updateSelectAll() {
-        var checks = visibleChecks();
-        var checked = checks.filter(function (c) { return c.checked; }).length;
-        selectAll.checked = checks.length > 0 && checked === checks.length;
-        selectAll.indeterminate = checked > 0 && checked < checks.length;
-    }
-
-    selectAll.addEventListener('change', function () {
-        visibleChecks().forEach(function (c) { c.checked = selectAll.checked; });
-        updateSelectAll();
+    if (empty) empty.hidden = visible > 0;
+    if (showing) showing.textContent = "Showing " + visible + " products";
+    const selected = checks();
+    const count = selected.filter(check => check.checked).length;
+    selectAll.checked = selected.length > 0 && count === selected.length;
+    selectAll.indeterminate = count > 0 && count < selected.length;
+    tabs.forEach(tab => {
+      const active = tab.dataset.filter === filter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
     });
+  }
 
-    rows.forEach(function (row) {
-        row.querySelector('.row-check').addEventListener('change', updateSelectAll);
-    });
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    filter = tab.dataset.filter;
+    update();
+  }));
+  if (search) search.addEventListener("input", update);
+  selectAll.addEventListener("change", () => {
+    checks().forEach(check => { check.checked = selectAll.checked; });
+    update();
+  });
+  body.addEventListener("change", event => {
+    if (event.target.matches(".row-check")) update();
+  });
+  new MutationObserver(update).observe(body, { childList: true, subtree: true });
+  update();
 })();
