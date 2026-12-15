@@ -1,1 +1,104 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign In | Adili System</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/auth.css"></head><body><main class="auth-shell"><aside class="visual"><a class="brand" href="landingpage.html"><b>A</b> ADILI SYSTEM</a><div><small>YOUR BUSINESS, CONNECTED</small><h1>Welcome back.<br><span>Your growth continues here.</span></h1><p>Bring your business insights, connections, and opportunities together in one place.</p></div><small>YOUR FUTURE, OUR MISSION.</small></aside><section class="panel"><a class="back" href="landingpage.html">← Back to home</a><div class="card"><small class="eyebrow">WELCOME BACK</small><h2>Sign in to your account</h2><p class="sub">Enter your details to continue.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required><label for="password">Password</label><div class="pass"><input id="password" type="password" placeholder="Enter your password" minlength="8" autocomplete="current-password" required><button type="button" data-toggle="password">Show</button></div><div class="remember"><label><input type="checkbox"> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div><button class="submit">Sign In <span>→</span></button><p id="formMessage" role="status"></p></form><p class="switch">Don't have an account? <a href="signup.html">Create an account</a></p><p class="notice">Demo interface only. Secure sign-in requires a backend authentication service.</p></div><footer>© 2026 Adili System. All rights reserved.</footer></section></main><script src="../js/auth.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Adili System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+  <main class="auth-shell">
+    <aside class="visual">
+      <a class="brand" href="landingpage.html">
+        <b>A</b>
+        ADILI SYSTEM
+      </a>
+
+      <div>
+        <small>YOUR BUSINESS, CONNECTED</small>
+        <h1>
+          Welcome back.<br>
+          <span>Your growth continues here.</span>
+        </h1>
+        <p>
+          Bring your business insights, connections, and opportunities
+          together in one place.
+        </p>
+      </div>
+
+      <small>YOUR FUTURE, OUR MISSION.</small>
+    </aside>
+
+    <section class="panel">
+      <a class="back" href="landingpage.html">← Back to home</a>
+
+      <div class="card">
+        <small class="eyebrow">WELCOME BACK</small>
+        <h2>Sign in to your account</h2>
+        <p class="sub">Enter your details to continue.</p>
+
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="password">Password</label>
+          <div class="pass">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              minlength="8"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" data-toggle="password">Show</button>
+          </div>
+
+          <div class="remember">
+            <label>
+              <input type="checkbox" name="remember">
+              Remember me
+            </label>
+            <a href="#" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button class="submit" type="submit">
+            Sign In <span>→</span>
+          </button>
+
+          <p id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="switch">
+          Don't have an account?
+          <a href="signup.html">Create an account</a>
+        </p>
+
+        <p class="notice">
+          Demo interface only. Secure sign-in requires a backend
+          authentication service.
+        </p>
+      </div>
+
+      <footer>© 2026 Adili System. All rights reserved.</footer>
+    </section>
+  </main>
+
+  <script src="../js/auth.js" defer></script>
+</body>
+</html>
