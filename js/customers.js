@@ -121,7 +121,7 @@
         rowsBody.innerHTML = pageItems.map(function (c, index) {
             var badge = c.status === 'Active' ? 'badge--active' : 'badge--inactive';
             return '<tr data-customer-index="' + (start + index) + '">' +
-                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">' + initials(c.name) + '</span>' + escapeHTML(c.name) + '</span></td>' +
+                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'  + escapeHTML(initials(c.name)) + '</span>' + escapeHTML(c.name) + '</span></td>' +
                 '<td class="ctable__left">' + escapeHTML(c.email) + '</td>' +
                 '<td class="ctable__left">' + escapeHTML(c.phone) + '</td>' +
                 '<td>' + c.orders + '</td>' +
