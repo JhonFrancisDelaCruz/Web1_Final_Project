@@ -128,7 +128,9 @@
                 '<td>$' + c.spent.toFixed(2) + '</td>' +
                 '<td><span class="badge ' + badge + '">' + c.status + '</span></td>' +
                 '<td>' + c.joined + '</td>' +
-                '<td><button class="icon-action" type="button" aria-label="Manage customer ' + escapeHTML(c.name) + '">Manage</button></td>' +
+                '<td><button class="icon-action" type="button" aria-label="Manage customer ' + escapeHTML(c.name) + '">' +
+                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>' +
+                '</button></td>' +
                 '</tr>';
         }).join('');
 
