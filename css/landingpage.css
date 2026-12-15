@@ -1127,3 +1127,108 @@ input {
   font-size: 13px;
   line-height: 1.6;
 }
+
+
+/* Small interaction and layout refinements that preserve the Figma styling. */
+:focus-visible {
+  outline: 3px solid #258b20;
+  outline-offset: 3px;
+}
+
+.site-nav a,
+.sign-in,
+.footer-links a,
+.socials a {
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.feature-card {
+  will-change: transform;
+}
+
+.price-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px #0003;
+}
+
+.button:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid #258b20;
+  outline-offset: 3px;
+}
+
+.demo-disclosure {
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .community {
+    align-items: flex-start;
+  }
+
+  .community-note {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    flex-wrap: nowrap;
+  }
+
+  .community-note {
+    max-width: none;
+  }
+
+  .pricing-heading .footer-demo-note {
+    max-width: 100%;
+    padding-right: 82px;
+    font-size: 11px;
+  }
+
+  .feature-card:hover {
+    transform: none;
+  }
+
+  .price-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .search-button {
+    display: none;
+  }
+
+  .header-actions .button {
+    padding-inline: 8px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Inactive preview fields are intentionally not interactive or submittable. */
+input:disabled,
+button:disabled {
+  cursor: not-allowed;
+  opacity: .72;
+}
+
+.demo-submit {
+  margin-top: 12px;
+  background: #171717;
+}
+
+.demo-submit:hover {
+  background: #333;
+}
