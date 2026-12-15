@@ -337,3 +337,151 @@ body.theme-dark .avatar { background: #454e5c; color: #fff; }
     font-size: 12px;
   }
 }
+
+
+/* Dark-mode contrast fixes for text that uses legacy hard-coded colors. */
+body.theme-dark {
+  --ink: #edf0f5;
+  --muted: #aab3c0;
+  --border: #46505e;
+  --sidebar: #1d222b;
+  --sidebar-line: #3a4350;
+  color: #edf0f5 !important;
+}
+
+body.theme-dark .main {
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+  background: #171a20 !important;
+}
+
+body.theme-dark .main h1,
+body.theme-dark .main h2,
+body.theme-dark .main h3,
+body.theme-dark .main h4,
+body.theme-dark .main p,
+body.theme-dark .main li,
+body.theme-dark .main dt,
+body.theme-dark .main dd,
+body.theme-dark .main label,
+body.theme-dark .main th,
+body.theme-dark .main td,
+body.theme-dark .main .section-title,
+body.theme-dark .main .profile-name,
+body.theme-dark .main .field span,
+body.theme-dark .main .billing__title,
+body.theme-dark .main .billing__row,
+body.theme-dark .main .row-line {
+  color: #edf0f5 !important;
+}
+
+body.theme-dark .main .muted,
+body.theme-dark .main small,
+body.theme-dark .main .order-info small,
+body.theme-dark .main .rank-info small,
+body.theme-dark .main .customer small,
+body.theme-dark .main .kpi__label,
+body.theme-dark .main .kpi__delta,
+body.theme-dark .main .table-foot {
+  color: #b4bdca !important;
+}
+
+body.theme-dark .main .set-card,
+body.theme-dark .main .billing,
+body.theme-dark .main .table-card,
+body.theme-dark .main .card {
+  background: #222731 !important;
+  border-color: #3a4350 !important;
+}
+
+body.theme-dark .main .set-head,
+body.theme-dark .main .table-head,
+body.theme-dark .main .table-foot {
+  background: #292f3a !important;
+}
+
+body.theme-dark .main .row-line,
+body.theme-dark .main .field,
+body.theme-dark .main .profile-actions,
+body.theme-dark .main .billing__row {
+  border-color: #46505e !important;
+}
+
+body.theme-dark .main .field input,
+body.theme-dark .main .search input,
+body.theme-dark .main input,
+body.theme-dark .main textarea,
+body.theme-dark .main select,
+body.theme-dark .main .pill-select,
+body.theme-dark .main .pill-static,
+body.theme-dark .main .lang__btn,
+body.theme-dark .main .seg__btn:not(.is-active) {
+  background: #191e26 !important;
+  color: #f1f3f7 !important;
+  border-color: #566171 !important;
+}
+
+body.theme-dark .main input::placeholder,
+body.theme-dark .main textarea::placeholder {
+  color: #aab3c0 !important;
+  opacity: 1;
+}
+
+body.theme-dark .main .profile-add,
+body.theme-dark .main .view-all {
+  color: #c5b5ff !important;
+}
+
+body.theme-dark .main .saved-msg {
+  color: #8ee0a1 !important;
+}
+
+body.theme-dark .main .row-line--danger {
+  color: #ffaaa5 !important;
+}
+
+body.theme-dark .main .lang__menu,
+body.theme-dark .main .lang__top,
+body.theme-dark .main .lang__opt {
+  background: #222731 !important;
+  color: #edf0f5 !important;
+  border-color: #46505e !important;
+}
+
+body.theme-dark .main .lang__opt:hover,
+body.theme-dark .main .lang__opt.is-focus {
+  background: #343d4b !important;
+}
+
+body.theme-dark .main .lang__opt[aria-selected="true"] {
+  background: #40366e !important;
+  color: #fff !important;
+}
+
+/* Keep the page fitted to the viewport instead of creating a wider canvas. */
+.layout,
+.main,
+.main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-scroll,
+.chart,
+.donut-wrap {
+  max-width: 100%;
+}
+
+@media (max-width: 860px) {
+  .main {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .set-grid,
+  .kpis,
+  .row {
+    min-width: 0;
+  }
+}
