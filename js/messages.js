@@ -27,9 +27,36 @@
         { id: 8, name: 'Olivia Garcia',   color: '#d4572b', status: 'archive', email: 'olivia.garcia@email.com',   phone: '+63 956 118 4433', city: 'Bacolod City, Philippines', orders: 4, spent: '$96.00',  last: 'May 9, 2024',  thread: [{ from: 'them', text: 'Thanks, everything was great!' }] }
     ];
 
+    // Restore conversations, notes, and starred state from this browser only.
+    var savedState = null;
+    try { savedState = JSON.parse(localStorage.getItem('adili.messages') || 'null'); } catch (error) {}
+    if (savedState && Array.isArray(savedState.conversations)) {
+        conversations.forEach(function (conversation) {
+            var saved = savedState.conversations.find(function (item) { return item.id === conversation.id; });
+            if (saved) {
+                if (Array.isArray(saved.thread)) conversation.thread = saved.thread;
+                if (saved.status) conversation.status = saved.status;
+            }
+        });
+    }
+
     var state = { tab: 'all', activeId: 1 };
-    var notes = {};      // id -> [text, ...]
-    var starred = {};    // id -> true
+    var notes = savedState && savedState.notes || {}; // id -> [text, ...]
+    var starred = savedState && savedState.starred || {}; // id -> true
+
+    function saveMessages() {
+        try {
+            localStorage.setItem('adili.messages', JSON.stringify({
+                conversations: conversations.map(function (conversation) {
+                    return { id: conversation.id, status: conversation.status, thread: conversation.thread };
+                }),
+                notes: notes,
+                starred: starred
+            }));
+        } catch (error) {
+            // Keep the inbox usable even when browser storage is unavailable.
+        }
+    }
 
     var el = function (id) { return document.getElementById(id); };
     var listEl = el('convList');
@@ -174,6 +201,7 @@
         inputEl.value = '';
         renderChat();
         renderList();
+        saveMessages();
     });
 
     // Enter sends, Shift+Enter makes a new line
@@ -189,6 +217,7 @@
     el('starBtn').addEventListener('click', function () {
         starred[state.activeId] = !starred[state.activeId];
         this.setAttribute('aria-pressed', starred[state.activeId] ? 'true' : 'false');
+        saveMessages();
     });
 
     el('archiveBtn').addEventListener('click', function () {
@@ -200,6 +229,7 @@
         renderList();
         renderChat();
         renderCustomer();
+        saveMessages();
     });
 
     /* ---------- 3. CUSTOMER INFO + NOTES ---------- */
@@ -247,6 +277,7 @@
         (notes[state.activeId] = notes[state.activeId] || []).unshift(t);
         noteInput.value = '';
         renderNotes();
+        saveMessages();
     });
 
     /* ---------- START ---------- */
@@ -254,4 +285,5 @@
     renderList();
     renderChat();
     renderCustomer();
+    saveMessages();
 })();
