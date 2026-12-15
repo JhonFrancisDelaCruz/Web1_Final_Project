@@ -264,11 +264,20 @@
     if (addCategory) addCategory.addEventListener("click", () => {
       const name = prompt("New category name:");
       if (!name || !name.trim()) return;
+      const cleanName = name.trim();
+      if ([...categoryBody.querySelectorAll("tr[data-name]")].some(row => row.dataset.name.toLowerCase() === cleanName.toLowerCase())) {
+        toast("That category already exists.");
+        return;
+      }
       const row = categoryBody.querySelector("tr[data-name]")?.cloneNode(true);
       if (!row) { toast("Category template is unavailable."); return; }
-      row.dataset.name = name.trim();
-      const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
-      if (nameCell) nameCell.textContent = name.trim();
+      row.dataset.name = cleanName;
+      row.dataset.index = String(categoryBody.querySelectorAll("tr[data-name]").length);
+      const nameCell = row.querySelector(".cat-name span:last-child") || row.querySelector("[data-name]") || row.querySelector("td:first-child");
+      if (nameCell) nameCell.textContent = cleanName;
+      row.querySelectorAll("button").forEach(button => {
+        button.setAttribute("aria-label", (button.classList.contains("js-more") ? "More options for " : "Edit ") + cleanName);
+      });
       categoryBody.appendChild(row);
       persistTable("catRows");
       toast("Category added in this browser.");
