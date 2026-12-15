@@ -1,10 +1,11 @@
-// Redirect visitors without a local demo session to sign in.
+// Restrict dashboard pages to the local, non-identifying demo session.
 (() => {
   try {
     const session = JSON.parse(localStorage.getItem("adili_demo_session") || "null");
-    if (!session || !session.email) throw new Error("No active session");
+    if (!session || session.mode !== "demo") {
+      window.location.replace("login.html");
+    }
   } catch {
-    localStorage.removeItem("adili_demo_session");
     window.location.replace("login.html");
   }
 })();
