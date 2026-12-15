@@ -83,6 +83,24 @@
     }
 
     var customers = buildCustomers();
+    try {
+        var savedCustomers = JSON.parse(localStorage.getItem('adili.customers') || 'null');
+        if (Array.isArray(savedCustomers)) customers = savedCustomers;
+    } catch (error) {}
+
+    function saveCustomers() {
+        try {
+            localStorage.setItem('adili.customers', JSON.stringify(customers));
+        } catch (error) {
+            alert('Browser storage is unavailable. Customer changes may not be saved.');
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        });
+    }
 
     /* ---------- 2. TABLE + PAGE BUTTONS ---------- */
 
@@ -100,19 +118,17 @@
         var start = (currentPage - 1) * PER_PAGE;
         var pageItems = customers.slice(start, start + PER_PAGE);
 
-        rowsBody.innerHTML = pageItems.map(function (c) {
+        rowsBody.innerHTML = pageItems.map(function (c, index) {
             var badge = c.status === 'Active' ? 'badge--active' : 'badge--inactive';
-            return '<tr>' +
-                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">' + initials(c.name) + '</span>' + c.name + '</span></td>' +
-                '<td class="ctable__left">' + c.email + '</td>' +
-                '<td class="ctable__left">' + c.phone + '</td>' +
+            return '<tr data-customer-index="' + (start + index) + '">' +
+                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">' + initials(c.name) + '</span>' + escapeHTML(c.name) + '</span></td>' +
+                '<td class="ctable__left">' + escapeHTML(c.email) + '</td>' +
+                '<td class="ctable__left">' + escapeHTML(c.phone) + '</td>' +
                 '<td>' + c.orders + '</td>' +
                 '<td>$' + c.spent.toFixed(2) + '</td>' +
                 '<td><span class="badge ' + badge + '">' + c.status + '</span></td>' +
                 '<td>' + c.joined + '</td>' +
-                '<td><button class="icon-action" type="button" aria-label="More options for ' + c.name + '">' +
-                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>' +
-                '</button></td>' +
+                '<td><button class="icon-action" type="button" aria-label="Manage customer ' + escapeHTML(c.name) + '">Manage</button></td>' +
                 '</tr>';
         }).join('');
 
@@ -180,6 +196,175 @@
     }
 
     document.getElementById('customerTotal').textContent = customers.length;
+
+    rowsBody.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (!button) return;
+        var row = button.closest('tr[data-customer-index]');
+        if (!row) return;
+        var index = Number(row.getAttribute('data-customer-index'));
+        var customer = customers[index];
+        if (!customer) return;
+
+        var action = prompt(
+            'Manage ' + customer.name + ':\n1. View details\n2. Edit customer\n3. Delete customer\n\nEnter 1, 2, or 3:',
+            '1'
+        );
+        if (action === null) return;
+
+        if (action.trim() === '1') {
+            alert([
+                'Name: ' + customer.name,
+                'Email: ' + customer.email,
+                'Phone: ' + customer.phone,
+                'Orders: ' + customer.orders,
+                'Total spent: 
+
+    /* ---------- 3. CUSTOMER GROWTH LINE CHART ---------- */
+
+    // Each set: x labels, the numbers, how many dots per label, and the y-axis (max + step)
+    var growthSets = {
+        monthly: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            values: [250, 370, 420, 500, 590, 620, 690, 770, 830, 930, 975, 1000],
+            perLabel: 2, max: 1000, step: 250
+        },
+        weekly: {
+            labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8'],
+            values: [60, 85, 110, 95, 140, 170, 160, 210],
+            perLabel: 1, max: 250, step: 50
+        }
+    };
+
+    var growthBox = document.getElementById('growthChart');
+    var growthSelect = document.getElementById('growthPeriod');
+
+    function svgEl(name, attrs) {
+        var el = document.createElementNS(SVG_NS, name);
+        for (var key in attrs) { el.setAttribute(key, attrs[key]); }
+        return el;
+    }
+
+    function formatTick(n) {
+        return n >= 1000 ? (n / 1000) + 'k' : String(n);
+    }
+
+    function drawGrowth() {
+        var set = growthSets[growthSelect.value];
+        var W = Math.max(growthBox.clientWidth, 220);
+        var H = 170;
+        var padL = 34, padR = 10, padT = 8, padB = 24;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+
+        function xAt(i) { return padL + (i + 0.5) * (plotW / set.values.length); }
+        function yAt(v) { return padT + plotH - (v / set.max) * plotH; }
+
+        var svg = svgEl('svg', {
+            viewBox: '0 0 ' + W + ' ' + H, width: W, height: H,
+            role: 'img', 'aria-label': 'Line chart of customer growth'
+        });
+
+        // grid lines + y labels
+        for (var v = 0; v <= set.max; v += set.step) {
+            svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: yAt(v), y2: yAt(v), 'class': 'growth-grid' }));
+            var yText = svgEl('text', { x: padL - 8, y: yAt(v) + 3, 'text-anchor': 'end', 'class': 'axis-label' });
+            yText.textContent = formatTick(v);
+            svg.appendChild(yText);
+        }
+
+        // x labels (centered under their dots)
+        set.labels.forEach(function (label, j) {
+            var firstDot = j * set.perLabel;
+            var center = (xAt(firstDot) + xAt(firstDot + set.perLabel - 1)) / 2;
+            var xText = svgEl('text', { x: center, y: H - 6, 'text-anchor': 'middle', 'class': 'axis-label' });
+            xText.textContent = label;
+            svg.appendChild(xText);
+        });
+
+        // line
+        var points = set.values.map(function (value, i) { return xAt(i) + ',' + yAt(value); }).join(' ');
+        svg.appendChild(svgEl('polyline', { points: points, 'class': 'growth-line' }));
+
+        // dots (hover to see the number)
+        set.values.forEach(function (value, i) {
+            var dot = svgEl('circle', { cx: xAt(i), cy: yAt(value), r: 3, fill: '#fff', stroke: '#4b3be8', 'stroke-width': 1.5 });
+            var tip = svgEl('title', {});
+            tip.textContent = value + ' customers';
+            dot.appendChild(tip);
+            svg.appendChild(dot);
+        });
+
+        growthBox.innerHTML = '';
+        growthBox.appendChild(svg);
+    }
+
+    growthSelect.addEventListener('change', drawGrowth);
+
+    var lastWidth = 0;
+    window.addEventListener('resize', function () {
+        if (growthBox.clientWidth !== lastWidth) {
+            lastWidth = growthBox.clientWidth;
+            drawGrowth();
+        }
+    });
+    lastWidth = growthBox.clientWidth;
+    drawGrowth();
+
+    /* ---------- 4. EXPORT REPORT (downloads a CSV file) ---------- */
+
+    document.getElementById('exportCustomers').addEventListener('click', function () {
+        var rows = ['Customer,Email,Phone,Total Orders,Total Spent (USD),Status,Joined Date'];
+        function csv(value) {
+            return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+        }
+
+        customers.forEach(function (c) {
+            rows.push([c.name, c.email, c.phone, c.orders, Number(c.spent).toFixed(2), c.status, c.joined].map(csv).join(','));
+        });
+
+        var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'adili-customers.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    });
+})();
+ + Number(customer.spent).toFixed(2),
+                'Status: ' + customer.status,
+                'Joined: ' + customer.joined
+            ].join('\n'));
+        } else if (action.trim() === '2') {
+            var name = prompt('Customer name:', customer.name);
+            if (name === null || !name.trim()) return;
+            var email = prompt('Customer email:', customer.email);
+            if (email === null || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+                alert('Enter a valid email address.');
+                return;
+            }
+            var phone = prompt('Customer phone:', customer.phone);
+            if (phone === null || !phone.trim()) return;
+            customer.name = name.trim();
+            customer.email = email.trim();
+            customer.phone = phone.trim();
+            saveCustomers();
+            renderRows();
+        } else if (action.trim() === '3' && confirm('Delete ' + customer.name + ' from this browser?')) {
+            customers.splice(index, 1);
+            totalPages = Math.max(1, Math.ceil(customers.length / PER_PAGE));
+            currentPage = Math.min(currentPage, totalPages);
+            document.getElementById('customerTotal').textContent = customers.length;
+            saveCustomers();
+            goToPage(currentPage);
+        } else if (!['1', '2', '3'].includes(action.trim())) {
+            alert('Choose 1, 2, or 3.');
+        }
+    });
+
     goToPage(1);
 
     /* ---------- 3. CUSTOMER GROWTH LINE CHART ---------- */
