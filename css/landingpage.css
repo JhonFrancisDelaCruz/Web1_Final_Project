@@ -169,7 +169,7 @@ input {
 }
 
 .hero-image {
-  background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88");
+  background-image: url("../components/hero.avif");
   background-position: center 55%;
   background-size: cover;
   transform: scale(1.01);
@@ -286,13 +286,13 @@ input {
   min-height: 500px;
   display: flex;
   align-items: end;
-  background: #292724 url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85") center / cover;
+  background: #292724 url("../components/colab.avif") center / cover;
 }
 
 .feature-growth {
   display: flex;
   align-items: end;
-  background: #222 url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85") center / cover;
+  background: #222 url("../components/growth.avif") center / cover;
 }
 
 .feature-overlay {
@@ -1231,4 +1231,30 @@ button:disabled {
 
 .demo-submit:hover {
   background: #333;
+}
+
+
+/* Use the project's supplied Adili logo asset in the header and footer. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.brand img {
+  display: block;
+  width: 88px;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.footer-logo {
+  min-height: 42px;
+}
+
+.footer-logo img {
+  display: block;
+  width: 112px;
+  max-height: 48px;
+  object-fit: contain;
 }
