@@ -261,7 +261,113 @@
     });
   }
 
-  // Order action buttons cycle through local statuses; no real orders are transmitted.
+
+  // Category cards and table actions stay in sync and persist together.
+  const categoryTrack = document.getElementById("catTrack");
+  if (categoryBody && categoryTrack) {
+    const savedCards = read("categoryCards", null);
+    if (typeof savedCards === "string") categoryTrack.innerHTML = savedCards;
+
+    const categoryName = card => card.querySelector(".cat-card__name")?.textContent.trim() || card.dataset.name || "";
+    function persistCategories() {
+      persistTable("catRows");
+      write("categoryCards", categoryTrack.innerHTML);
+    }
+    function renameCategoryEverywhere(oldName, newName) {
+      [...categoryTrack.querySelectorAll(".cat-card")].forEach(card => {
+        if (categoryName(card) !== oldName) return;
+        card.dataset.name = newName;
+        const label = card.querySelector(".cat-card__name");
+        if (label) label.textContent = newName;
+        card.querySelectorAll("button").forEach(button => {
+          const action = button.classList.contains("btn-sm") ? "Edit" : "Delete";
+          button.setAttribute("aria-label", action + " " + newName);
+        });
+      });
+      [...categoryBody.querySelectorAll("tr[data-name]")].forEach(row => {
+        if (row.dataset.name !== oldName) return;
+        row.dataset.name = newName;
+        const cell = row.querySelector(".cat-name span:last-child") || row.querySelector("td:first-child");
+        if (cell) cell.textContent = newName;
+        row.querySelectorAll("button").forEach(button => {
+          const action = button.classList.contains("js-more") ? "More options for " : "Edit ";
+          button.setAttribute("aria-label", action + newName);
+        });
+      });
+      persistCategories();
+    }
+
+    categoryTrack.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const card = button.closest(".cat-card");
+      if (!card) return;
+      const oldName = categoryName(card);
+      if (button.classList.contains("btn-sm")) {
+        const nextName = prompt("Category name:", oldName);
+        if (nextName && nextName.trim()) {
+          renameCategoryEverywhere(oldName, nextName.trim());
+          toast("Category updated in this browser.");
+        }
+      } else if (button.classList.contains("btn-sq") && confirm("Delete " + oldName + " from this browser?")) {
+        card.remove();
+        const row = [...categoryBody.querySelectorAll("tr[data-name]")].find(item => item.dataset.name === oldName);
+        if (row) row.remove();
+        persistCategories();
+        toast("Category deleted.");
+      }
+    });
+
+    categoryBody.addEventListener("click", event => {
+      const button = event.target.closest(".icon-action--box");
+      if (!button) return;
+      const row = button.closest("tr[data-name]");
+      if (!row) return;
+      const oldName = row.dataset.name;
+      const nextName = prompt("Category name:", oldName);
+      if (nextName && nextName.trim()) {
+        renameCategoryEverywhere(oldName, nextName.trim());
+        toast("Category updated in this browser.");
+      }
+    });
+
+    const addCategoryButton = [...document.querySelectorAll(".btn-primary")].find(button => button.textContent.includes("Add Category"));
+    if (addCategoryButton) {
+      addCategoryButton.addEventListener("click", () => {
+        const name = prompt("New category name:");
+        if (!name || !name.trim()) return;
+        const cleanName = name.trim();
+        if ([...categoryTrack.querySelectorAll(".cat-card")].some(card => categoryName(card).toLowerCase() === cleanName.toLowerCase())) {
+          toast("That category already exists.");
+          return;
+        }
+        const card = categoryTrack.querySelector(".cat-card")?.cloneNode(true);
+        if (card) {
+          card.dataset.name = cleanName;
+          card.querySelector(".cat-card__name").textContent = cleanName;
+          card.querySelectorAll("button").forEach(button => {
+            button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + cleanName);
+          });
+          categoryTrack.appendChild(card);
+        }
+        const row = categoryBody.querySelector("tr[data-name]")?.cloneNode(true);
+        if (row) {
+          row.dataset.name = cleanName;
+          row.dataset.index = String(categoryBody.querySelectorAll("tr[data-name]").length);
+          const cell = row.querySelector(".cat-name span:last-child") || row.querySelector("td:first-child");
+          if (cell) cell.textContent = cleanName;
+          row.querySelectorAll("button").forEach(button => {
+            button.setAttribute("aria-label", (button.classList.contains("js-more") ? "More options for " : "Edit ") + cleanName);
+          });
+          categoryBody.appendChild(row);
+        }
+        persistCategories();
+        toast("Category added in this browser.");
+      }, { once: true });
+    }
+  }
+
+  // Order row menus now offer explicit actions instead of silently cycling status.
   const orderBody = document.getElementById("orderRows");
   if (orderBody) {
     const statuses = ["pending", "preparing", "delivered", "canceled"];
@@ -270,16 +376,41 @@
       if (!button) return;
       const row = button.closest("tr[data-status]");
       if (!row) return;
-      const current = statuses.indexOf(row.dataset.status);
-      const next = statuses[(current + 1 + statuses.length) % statuses.length];
-      row.dataset.status = next;
-      const badge = row.querySelector(".badge");
-      if (badge) {
-        badge.textContent = next.charAt(0).toUpperCase() + next.slice(1);
-        badge.className = "badge badge--" + next;
+      const orderId = row.cells[0]?.textContent.trim() || "Order";
+      const choice = prompt(
+        orderId + " actions:\n1. View details\n2. Change status\n3. Delete order\n\nEnter 1, 2, or 3:",
+        "1"
+      );
+      if (choice === null) return;
+      if (choice.trim() === "1") {
+        const details = [...row.cells].slice(0, 6).map(cell => cell.textContent.trim());
+        alert(details.join("\n"));
+        return;
       }
-      persistTable("orderRows");
-      toast("Order status updated locally to " + next + ".");
+      if (choice.trim() === "2") {
+        const next = prompt("Set status: pending, preparing, delivered, or canceled", row.dataset.status);
+        if (!next || !statuses.includes(next.trim().toLowerCase())) {
+          toast("Choose a valid order status.");
+          return;
+        }
+        const status = next.trim().toLowerCase();
+        row.dataset.status = status;
+        const badge = row.querySelector(".badge");
+        if (badge) {
+          badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+          badge.className = "badge badge--" + status;
+        }
+        persistTable("orderRows");
+        toast(orderId + " updated locally.");
+        return;
+      }
+      if (choice.trim() === "3" && confirm("Delete " + orderId + " from this browser?")) {
+        row.remove();
+        persistTable("orderRows");
+        toast(orderId + " deleted locally.");
+      } else if (!["1", "2", "3"].includes(choice.trim())) {
+        toast("Choose 1, 2, or 3.");
+      }
     });
   }
 
