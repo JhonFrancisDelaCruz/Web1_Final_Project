@@ -357,3 +357,24 @@ input:focus {
     gap: 12px;
   }
 }
+
+/* Feedback for browser-local demo authentication. */
+.form-message {
+  min-height: 18px;
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+.form-message.is-error { color: #b42318; }
+.form-message.is-success { color: #167647; }
+.demo-btn {
+  margin-top: 12px;
+  border-color: #222;
+  background: #111;
+  color: #fff;
+}
+.demo-btn:hover {
+  border-color: #333;
+  background: #333;
+}
