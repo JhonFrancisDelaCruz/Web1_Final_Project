@@ -112,9 +112,14 @@
 
     /* ---------- 2. SWITCHES + LAYOUT ---------- */
 
+    var sharedPreferences = {};
+    try { sharedPreferences = JSON.parse(window.localStorage.getItem('adili.demo.settings') || '{}'); } catch (e) { sharedPreferences = {}; }
+
     document.querySelectorAll('.switch').forEach(function (sw) {
         var key = sw.getAttribute('data-key');
-        var saved = load(key, null);
+        var saved = key === 'dark' && typeof sharedPreferences.dark === 'boolean'
+            ? (sharedPreferences.dark ? 'true' : 'false')
+            : load(key, null);
         if (saved !== null) { sw.setAttribute('aria-checked', saved); }
 
         sw.addEventListener('click', function () {
