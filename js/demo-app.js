@@ -235,9 +235,7 @@
         const oldName = selectedCategoryRow.dataset.name || nameCell?.textContent.trim() || "";
         const name = prompt("Category name:", oldName);
         if (name && name.trim()) {
-          selectedCategoryRow.dataset.name = name.trim();
-          if (nameCell) nameCell.textContent = name.trim();
-          persistTable("catRows");
+          renameCategoryEverywhere(oldName, name.trim());
           toast("Category updated.");
         }
       } else if (action === "view") {
@@ -331,40 +329,24 @@
       }
     });
 
-    const addCategoryButton = [...document.querySelectorAll(".btn-primary")].find(button => button.textContent.includes("Add Category"));
-    if (addCategoryButton) {
-      addCategoryButton.addEventListener("click", () => {
-        const name = prompt("New category name:");
-        if (!name || !name.trim()) return;
-        const cleanName = name.trim();
-        if ([...categoryTrack.querySelectorAll(".cat-card")].some(card => categoryName(card).toLowerCase() === cleanName.toLowerCase())) {
-          toast("That category already exists.");
-          return;
-        }
+    // The existing Add Category control inserts a table row. Mirror newly added rows in the cards.
+    const categoryObserver = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (!(node instanceof HTMLElement) || !node.matches("tr[data-name]")) return;
+        const name = node.dataset.name;
+        if (!name || [...categoryTrack.querySelectorAll(".cat-card")].some(card => categoryName(card) === name)) return;
         const card = categoryTrack.querySelector(".cat-card")?.cloneNode(true);
-        if (card) {
-          card.dataset.name = cleanName;
-          card.querySelector(".cat-card__name").textContent = cleanName;
-          card.querySelectorAll("button").forEach(button => {
-            button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + cleanName);
-          });
-          categoryTrack.appendChild(card);
-        }
-        const row = categoryBody.querySelector("tr[data-name]")?.cloneNode(true);
-        if (row) {
-          row.dataset.name = cleanName;
-          row.dataset.index = String(categoryBody.querySelectorAll("tr[data-name]").length);
-          const cell = row.querySelector(".cat-name span:last-child") || row.querySelector("td:first-child");
-          if (cell) cell.textContent = cleanName;
-          row.querySelectorAll("button").forEach(button => {
-            button.setAttribute("aria-label", (button.classList.contains("js-more") ? "More options for " : "Edit ") + cleanName);
-          });
-          categoryBody.appendChild(row);
-        }
-        persistCategories();
-        toast("Category added in this browser.");
-      }, { once: true });
-    }
+        if (!card) return;
+        card.dataset.name = name;
+        card.querySelector(".cat-card__name").textContent = name;
+        card.querySelectorAll("button").forEach(button => {
+          button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + name);
+        });
+        categoryTrack.appendChild(card);
+        write("categoryCards", categoryTrack.innerHTML);
+      }));
+    });
+    categoryObserver.observe(categoryBody, { childList: true });
   }
 
   // Order row menus now offer explicit actions instead of silently cycling status.
