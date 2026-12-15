@@ -617,3 +617,191 @@ body.theme-dark .activity__icon {
     flex: 1 1 130px;
   }
 }
+
+
+/* Complete dark palette for legacy page-specific components. */
+body.theme-dark {
+  color-scheme: dark;
+  --ink: #edf0f5;
+  --muted: #aab3c0;
+  --border: #46505e;
+  --sidebar: #1d222b;
+  --sidebar-line: #3a4350;
+}
+body.theme-dark .main,
+body.theme-dark .main * {
+  border-color: var(--line-soft);
+}
+body.theme-dark .main .card,
+body.theme-dark .main .set-card,
+body.theme-dark .main .billing,
+body.theme-dark .main .table-card,
+body.theme-dark .main .pstat,
+body.theme-dark .main .msg-list,
+body.theme-dark .main .msg-chat,
+body.theme-dark .main .msg-side,
+body.theme-dark .main .notes,
+body.theme-dark .main .cust-side > section,
+body.theme-dark .main .cust-table-card {
+  background-color: var(--surface) !important;
+  color: var(--text-main) !important;
+}
+body.theme-dark .main .ptable thead th,
+body.theme-dark .main .otable thead th,
+body.theme-dark .main .ctable thead th,
+body.theme-dark .main .table th,
+body.theme-dark .main .set-head,
+body.theme-dark .main .table-foot,
+body.theme-dark .main .cust-foot {
+  background: var(--surface-soft) !important;
+  color: var(--text-main) !important;
+}
+body.theme-dark .main .ptable td,
+body.theme-dark .main .otable td,
+body.theme-dark .main .ctable td,
+body.theme-dark .main .table td,
+body.theme-dark .main .row-line,
+body.theme-dark .main .billing__row,
+body.theme-dark .main .cust__top,
+body.theme-dark .main .notes__list li,
+body.theme-dark .main .chat-head,
+body.theme-dark .main .msg-tabs,
+body.theme-dark .main .conv-list li {
+  border-color: var(--line-soft) !important;
+}
+body.theme-dark .main .ptable tbody tr:hover,
+body.theme-dark .main .otable tbody tr:hover,
+body.theme-dark .main .ctable tbody tr:hover,
+body.theme-dark .main .table tbody tr:hover,
+body.theme-dark .main .conv:hover,
+body.theme-dark .main .msg-tab:hover {
+  background: #2b323e !important;
+}
+body.theme-dark .main .pager button,
+body.theme-dark .main .btn-sm,
+body.theme-dark .main .date-pill,
+body.theme-dark .main .chip,
+body.theme-dark .main .cust__stats div {
+  background: #292f3a !important;
+  color: #edf0f5 !important;
+  border-color: #4a5565 !important;
+}
+body.theme-dark .main .pager button.is-active {
+  background: #51418a !important;
+  color: #fff !important;
+  border-color: #9b85e8 !important;
+}
+body.theme-dark .main .conv.is-active {
+  background: #40366e !important;
+  color: #fff !important;
+  border-left-color: #a78bfa !important;
+}
+body.theme-dark .main .msg-tab {
+  color: #d5dce6 !important;
+}
+body.theme-dark .main .msg-list__foot p,
+body.theme-dark .main .cust__stats small,
+body.theme-dark .main .mini-orders__info small,
+body.theme-dark .main .notes__empty,
+body.theme-dark .main .conv__preview,
+body.theme-dark .main .conv-empty,
+body.theme-dark .main .cust__meta,
+body.theme-dark .main .cust__meta span,
+body.theme-dark .main .customer small,
+body.theme-dark .main .product small,
+body.theme-dark .main .table-foot {
+  color: var(--text-muted) !important;
+}
+body.theme-dark .main .bubble--them {
+  background: #344354 !important;
+  color: #edf3fa !important;
+}
+body.theme-dark .main .bubble--me {
+  background: #51418a !important;
+  color: #fff !important;
+}
+body.theme-dark .main .chat-form textarea,
+body.theme-dark .main .notes__form input {
+  background: #191e26 !important;
+  color: #edf0f5 !important;
+  border-color: #566171 !important;
+}
+body.theme-dark .main .chat-form textarea::placeholder,
+body.theme-dark .main .notes__form input::placeholder {
+  color: #aab3c0 !important;
+}
+body.theme-dark .main .icon-btn,
+body.theme-dark .main .tab,
+body.theme-dark .main .icon-action,
+body.theme-dark .main .row-menu__item {
+  color: #dce3ed !important;
+}
+body.theme-dark .main .icon-btn:hover,
+body.theme-dark .main .tab:hover,
+body.theme-dark .main .icon-action:hover,
+body.theme-dark .main .row-menu__item:hover {
+  background: #343d4b !important;
+}
+body.theme-dark .main .row-menu {
+  background: #222731 !important;
+  color: #edf0f5 !important;
+  border: 1px solid #46505e !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+body.theme-dark .main .row-menu__title {
+  color: #aab3c0 !important;
+  border-color: #46505e !important;
+}
+body.theme-dark .main .kpi__icon,
+body.theme-dark .main .insight__icon,
+body.theme-dark .main .status__icon,
+body.theme-dark .main .activity__icon {
+  background: #343d4b !important;
+  color: #e5eaf2 !important;
+}
+body.theme-dark .main .thumb {
+  background: #343d4b !important;
+}
+body.theme-dark .main .bar,
+body.theme-dark .main .spend-bar {
+  background: #3b4553 !important;
+}
+body.theme-dark .main .axis-label,
+body.theme-dark .main .chart svg text,
+body.theme-dark .main .donut-center-label {
+  fill: #b9c3d1 !important;
+}
+body.theme-dark .main .donut-center-value {
+  fill: #edf0f5 !important;
+}
+body.theme-dark .main .btn:not(.btn-primary),
+body.theme-dark .main button:not(.btn-primary):not(.compose-btn):not(.chat-send):not(.switch):not(.seg__btn.is-active) {
+  color: #edf0f5;
+}
+body.theme-dark .main .btn:not(.btn-primary):hover,
+body.theme-dark .main button:not(.btn-primary):not(.compose-btn):not(.chat-send):not(.switch):hover {
+  background-color: #343d4b;
+}
+body.theme-dark .main .btn-primary,
+body.theme-dark .main .compose-btn,
+body.theme-dark .main .chat-send {
+  background: #6750d8 !important;
+  color: #fff !important;
+}
+body.theme-dark .main .badge {
+  color: #18202b;
+}
+body.theme-dark .main .low,
+body.theme-dark .main .row-line--danger {
+  color: #ffaaa5 !important;
+}
+body.theme-dark .main .saved-msg {
+  color: #8ee0a1 !important;
+}
+body.theme-dark .main .table-scroll,
+body.theme-dark .main .orders-scroll {
+  background: var(--surface);
+}
+body.theme-dark .main .empty {
+  color: var(--text-muted) !important;
+}
