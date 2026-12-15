@@ -6,17 +6,13 @@
   <title>Create Account | Adili System</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-  <link rel="stylesheet" href="../css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-
 <body>
   <main class="auth-shell">
     <aside class="visual">
-      <a class="brand" href="landingpage.html">
+      <a class="brand" href="#">
         <b>A</b>
         ADILI SYSTEM
       </a>
@@ -37,16 +33,14 @@
     </aside>
 
     <section class="panel">
-      <a class="back" href="landingpage.html">← Back to home</a>
+      <a class="back" href="#">← Back to home</a>
 
       <div class="card">
         <small class="eyebrow">GET STARTED FOR FREE</small>
         <h2>Create your account</h2>
-        <p class="sub">
-          Join the community and start growing your business.
-        </p>
+        <p class="sub">Join the community and start growing your business.</p>
 
-        <form id="signupForm">
+        <form id="signupForm" novalidate>
           <div class="grid">
             <div>
               <label for="fullName">Full name</label>
@@ -94,7 +88,7 @@
               autocomplete="new-password"
               required
             >
-            <button type="button" data-toggle="password">Show</button>
+            <button type="button" data-toggle="password" aria-label="Show password">Show</button>
           </div>
 
           <label for="confirmPassword">Confirm password</label>
@@ -108,7 +102,7 @@
               autocomplete="new-password"
               required
             >
-            <button type="button" data-toggle="confirmPassword">Show</button>
+            <button type="button" data-toggle="confirmPassword" aria-label="Show password">Show</button>
           </div>
 
           <label class="terms" for="terms">
@@ -143,6 +137,6 @@
     </section>
   </main>
 
-  <script src="../js/auth.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </body>
 </html>

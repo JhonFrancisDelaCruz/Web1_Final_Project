@@ -6,17 +6,13 @@
   <title>Sign In | Adili System</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-  <link rel="stylesheet" href="../css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-
 <body>
   <main class="auth-shell">
     <aside class="visual">
-      <a class="brand" href="landingpage.html">
+      <a class="brand" href="#">
         <b>A</b>
         ADILI SYSTEM
       </a>
@@ -37,14 +33,14 @@
     </aside>
 
     <section class="panel">
-      <a class="back" href="landingpage.html">← Back to home</a>
+      <a class="back" href="#">← Back to home</a>
 
       <div class="card">
         <small class="eyebrow">WELCOME BACK</small>
         <h2>Sign in to your account</h2>
         <p class="sub">Enter your details to continue.</p>
 
-        <form id="loginForm">
+        <form id="loginForm" novalidate>
           <label for="email">Email address</label>
           <input
             id="email"
@@ -66,7 +62,7 @@
               autocomplete="current-password"
               required
             >
-            <button type="button" data-toggle="password">Show</button>
+            <button type="button" data-toggle="password" aria-label="Show password">Show</button>
           </div>
 
           <div class="remember">
@@ -99,6 +95,6 @@
     </section>
   </main>
 
-  <script src="../js/auth.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </body>
 </html>
