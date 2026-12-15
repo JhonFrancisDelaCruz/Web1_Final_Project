@@ -420,12 +420,14 @@
           badge.className = "badge badge--" + status;
         }
         persistTable("orderRows");
+        document.dispatchEvent(new Event("adili:orders-changed"));
         toast(orderId + " updated locally.");
         return;
       }
       if (choice.trim() === "3" && confirm("Delete " + orderId + " from this browser?")) {
         row.remove();
         persistTable("orderRows");
+        document.dispatchEvent(new Event("adili:orders-changed"));
         toast(orderId + " deleted locally.");
       } else if (!["1", "2", "3"].includes(choice.trim())) {
         toast("Choose 1, 2, or 3.");
