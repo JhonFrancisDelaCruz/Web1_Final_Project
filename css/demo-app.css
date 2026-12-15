@@ -1,0 +1,59 @@
+/* Shared styling for browser-only demo controls and preferences. */
+.adili-toast {
+  position: fixed;
+  z-index: 9999;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(360px, calc(100vw - 40px));
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+  box-shadow: 0 8px 28px #0003;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  font: 500 13px/1.5 Inter, Arial, sans-serif;
+}
+.adili-toast.is-visible { opacity: 1; transform: translateY(0); }
+.adili-table-tools { display: flex; justify-content: flex-end; padding: 10px 14px; }
+.adili-table-tools input {
+  width: min(280px, 100%);
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #d7dce2;
+  border-radius: 8px;
+  background: #fff;
+  color: #20242a;
+  font: inherit;
+}
+body.layout-compact .main { gap: 12px; }
+body.layout-compact .card,
+body.layout-compact .set-card { padding-top: 14px; padding-bottom: 14px; }
+body.theme-dark { background: #171a1f; color: #edf0f4; }
+body.theme-dark .main,
+body.theme-dark .layout { background: #171a1f; color: #edf0f4; }
+body.theme-dark .card,
+body.theme-dark .set-card,
+body.theme-dark .table-card,
+body.theme-dark .billing,
+body.theme-dark .topbar,
+body.theme-dark .msg-side,
+body.theme-dark .msg-main { background: #222831; color: #edf0f4; border-color: #39414c; }
+body.theme-dark .sidebar { background: #1d232b; color: #edf0f4; border-color: #39414c; }
+body.theme-dark .nav a { color: #cbd3dd; }
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select { background: #171c23; color: #edf0f4; border-color: #48515e; }
+body.theme-dark td,
+body.theme-dark th,
+body.theme-dark .row-line,
+body.theme-dark .section-title { color: #e6ebf2; border-color: #39414c; }
+body.theme-dark .adili-table-tools input { background: #171c23; color: #edf0f4; border-color: #48515e; }
+body.theme-dark .profile-demo-note { background: #27342d !important; color: #e0eee4 !important; border-color: #496451 !important; }
+@media (max-width: 640px) {
+  .adili-table-tools { justify-content: stretch; }
+  .adili-table-tools input { width: 100%; }
+  .adili-toast { right: 12px; bottom: 12px; }
+}
