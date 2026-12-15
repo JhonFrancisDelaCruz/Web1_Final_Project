@@ -200,7 +200,7 @@
       let action = button.dataset.localAction ||
         (label.startsWith("Edit ") ? "edit" : label.startsWith("Delete ") ? "delete" : "");
       if (!action && /more options/i.test(label)) {
-        const choice = prompt(label.replace(/^More options for /i, "") + " actions:\\n1. Edit product\\n2. Delete product", "1");
+        const choice = prompt(label.replace(/^More options for /i, "") + " actions:\n1. Edit product\n2. Delete product", "1");
         if (choice === "1") action = "edit";
         else if (choice === "2") action = "delete";
       }
