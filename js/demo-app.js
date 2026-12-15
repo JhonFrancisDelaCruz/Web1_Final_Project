@@ -60,11 +60,12 @@
 
   document.querySelectorAll('.switch[data-key="dark"]').forEach(button => {
     button.setAttribute("aria-checked", settings.dark === true ? "true" : "false");
-    new MutationObserver(() => {
-      settings.dark = button.getAttribute("aria-checked") === "true";
+    button.addEventListener("click", () => {
+      settings.dark = button.getAttribute("aria-checked") !== "true";
+      button.setAttribute("aria-checked", String(settings.dark));
       write("settings", settings);
       applyPreferences();
-    }).observe(button, { attributes: true, attributeFilter: ["aria-checked"] });
+    });
   });
 
   const layout = document.getElementById("layoutSeg");
@@ -217,7 +218,23 @@
   if (categoryBody) {
     let selectedCategoryRow = null;
     categoryBody.addEventListener("click", event => {
-      if (event.target.closest(".js-more")) selectedCategoryRow = event.target.closest("tr");
+      const row = event.target.closest("tr");
+      if (!row) return;
+      if (event.target.closest(".js-more")) {
+        selectedCategoryRow = row;
+        return;
+      }
+      if (event.target.closest(".icon-action--box")) {
+        const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
+        const oldName = row.dataset.name || nameCell?.textContent.trim() || "";
+        const name = prompt("Category name:", oldName);
+        if (name && name.trim()) {
+          row.dataset.name = name.trim();
+          if (nameCell) nameCell.textContent = name.trim();
+          persistTable("catRows");
+          toast("Category updated in this browser.");
+        }
+      }
     });
     const menu = document.getElementById("rowMenu");
     if (menu) menu.addEventListener("click", event => {
@@ -267,6 +284,11 @@
       if (!button) return;
       const row = button.closest("tr[data-status]");
       if (!row) return;
+      const label = button.getAttribute("aria-label") || "";
+      if (/more options/i.test(label)) {
+        toast(label.replace(/^More options for /i, "") + " — use the status control to update this demo order.");
+        return;
+      }
       const current = statuses.indexOf(row.dataset.status);
       const next = statuses[(current + 1 + statuses.length) % statuses.length];
       row.dataset.status = next;
@@ -283,6 +305,13 @@
   // Customer search remains effective after the customer list re-renders.
   const customerBody = document.getElementById("customerRows");
   if (customerBody) {
+    customerBody.addEventListener("click", event => {
+      const button = event.target.closest("button[aria-label^='More options for']");
+      if (!button) return;
+      const row = button.closest("tr");
+      const name = row?.querySelector(".person")?.textContent.trim() || "Customer";
+      toast(name + " selected. Customer records are sample data in this static demo.");
+    });
     const search = document.querySelector(".adili-table-tools input");
     if (search) {
       const filter = () => customerBody.querySelectorAll("tr").forEach(row => {
