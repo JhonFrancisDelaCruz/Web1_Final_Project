@@ -144,29 +144,12 @@
         save('layout', b.getAttribute('data-value'));
     });
 
-    /* ---------- 3. PROFILE FORM ---------- */
-
-    var form = document.getElementById('profileForm');
-    var msg = document.getElementById('savedMsg');
-    var nameEl = document.getElementById('profileName');
-    var timer;
-
-    ['name', 'email', 'business', 'phone'].forEach(function (k) {
-        var v = load('profile.' + k, null);
-        if (v !== null) { form.elements[k].value = v; }
-    });
-    nameEl.textContent = form.elements.name.value;
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        ['name', 'email', 'business', 'phone'].forEach(function (k) {
-            save('profile.' + k, form.elements[k].value.trim());
+    /* ---------- 3. PROFILE DEMO ---------- */
+    // Profile editing is intentionally disabled in this static demonstration.
+    var addProfile = document.getElementById('addProfile');
+    if (addProfile) {
+        addProfile.addEventListener('click', function (event) {
+            event.preventDefault();
         });
-        nameEl.textContent = form.elements.name.value.trim();
-        msg.textContent = 'Changes saved';
-        clearTimeout(timer);
-        timer = setTimeout(function () { msg.textContent = ''; }, 2500);
-    });
-
-    document.getElementById('addProfile').addEventListener('click', function (e) { e.preventDefault(); });
+    }
 })();
