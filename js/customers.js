@@ -218,7 +218,39 @@
                 'Email: ' + customer.email,
                 'Phone: ' + customer.phone,
                 'Orders: ' + customer.orders,
-                'Total spent: 
+                'Total spent: ' + '$' + Number(customer.spent).toFixed(2),
+                'Status: ' + customer.status,
+                'Joined: ' + customer.joined
+            ].join('\n'));
+        } else if (action.trim() === '2') {
+            var name = prompt('Customer name:', customer.name);
+            if (name === null || !name.trim()) return;
+            var email = prompt('Customer email:', customer.email);
+            if (email === null || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+                alert('Enter a valid email address.');
+                return;
+            }
+            var phone = prompt('Customer phone:', customer.phone);
+            if (phone === null || !phone.trim()) return;
+            customer.name = name.trim();
+            customer.email = email.trim();
+            customer.phone = phone.trim();
+            saveCustomers();
+            renderRows();
+        } else if (action.trim() === '3') {
+            if (!confirm('Delete ' + customer.name + ' from this browser?')) return;
+            customers.splice(index, 1);
+            totalPages = Math.max(1, Math.ceil(customers.length / PER_PAGE));
+            currentPage = Math.min(currentPage, totalPages);
+            document.getElementById('customerTotal').textContent = customers.length;
+            saveCustomers();
+            goToPage(currentPage);
+        } else {
+            alert('Choose 1, 2, or 3.');
+        }
+    });
+
+    goToPage(1);
 
     /* ---------- 3. CUSTOMER GROWTH LINE CHART ---------- */
 
