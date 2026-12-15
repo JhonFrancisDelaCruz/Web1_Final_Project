@@ -239,6 +239,8 @@
         }
       } else if (action === "view") {
         toast(selectedCategoryRow.dataset.name || selectedCategoryRow.textContent.trim());
+      } else if (action === "add") {
+        window.location.href = "products.html";
       }
     });
     const addCategory = [...document.querySelectorAll(".btn-primary")].find(button => button.textContent.includes("Add Category"));
