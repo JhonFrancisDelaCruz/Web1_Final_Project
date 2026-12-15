@@ -590,3 +590,290 @@
         flex: 1;
     }
 }
+
+
+/* =====================================================
+   Categories page: complete dark surfaces + compact sizing
+   These selectors are intentionally scoped to this page's
+   unique category components to avoid changing other pages.
+   ===================================================== */
+
+/* Dark theme: category carousel cards and food thumbnails */
+body.theme-dark .main .cat-card,
+body.theme-dark .main .cards-empty {
+    background: #232a34 !important;
+    color: #edf1f6 !important;
+    border-color: #3c4655 !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .16);
+}
+
+body.theme-dark .main .cat-card :is(p, span, strong, small) {
+    color: #edf1f6 !important;
+}
+
+body.theme-dark .main .cat-card .cat-card__count {
+    color: #b0bac8 !important;
+}
+
+body.theme-dark .main .cat-card .cat-growth {
+    color: #8ee0a1 !important;
+}
+
+body.theme-dark .main .cat-card__img,
+body.theme-dark .main .thumb--xs,
+body.theme-dark .main .thumb--tbl {
+    background: #303b49 !important;
+    border-color: #465365 !important;
+    color: #f1f4f8 !important;
+}
+
+body.theme-dark .main .cat-card .btn-sm,
+body.theme-dark .main .cat-card .btn-sq,
+body.theme-dark .main .carousel-bar .round-btn,
+body.theme-dark .main .carousel-bar .btn-sm--link {
+    background: #303744 !important;
+    color: #edf1f6 !important;
+    border-color: #4a5667 !important;
+}
+
+body.theme-dark .main .cat-card .btn-sm:hover,
+body.theme-dark .main .cat-card .btn-sq:hover,
+body.theme-dark .main .carousel-bar .round-btn:hover:not(:disabled) {
+    background: #3b4655 !important;
+}
+
+/* Dark theme: complete all-categories table, including body rows
+   and the sticky header that previously retained light surfaces. */
+body.theme-dark .main .table-card,
+body.theme-dark .main .table-scroll--tall,
+body.theme-dark .main .ctable,
+body.theme-dark .main .ctable tbody,
+body.theme-dark .main .ctable tr,
+body.theme-dark .main .ctable td {
+    background-color: #232a34 !important;
+    color: #edf1f6 !important;
+    border-color: #3c4655 !important;
+}
+
+body.theme-dark .main .ctable thead,
+body.theme-dark .main .ctable th,
+body.theme-dark .main .table-scroll--tall .ctable th {
+    background: #303b49 !important;
+    color: #f1f4f8 !important;
+    border-color: #465365 !important;
+    box-shadow: 0 1px 0 #465365 !important;
+}
+
+body.theme-dark .main .ctable tbody tr:nth-child(even) {
+    background: #272f3a !important;
+}
+
+body.theme-dark .main .ctable tbody tr:hover {
+    background: #303b49 !important;
+}
+
+body.theme-dark .main .ctable .cat-name,
+body.theme-dark .main .ctable .cat-name strong,
+body.theme-dark .main .ctable .cat-name span {
+    color: #edf1f6 !important;
+}
+
+body.theme-dark .main .ctable .empty {
+    background: #232a34 !important;
+    color: #b0bac8 !important;
+}
+
+body.theme-dark .main .ctable .icon-action {
+    background: #303744 !important;
+    color: #e1e7ef !important;
+    border-color: #536072 !important;
+}
+
+body.theme-dark .main .ctable .icon-action:hover {
+    background: #3b4655 !important;
+}
+
+/* Dark theme: filters, menus, and category-page top controls */
+body.theme-dark .main .tools .tool,
+body.theme-dark .main .tools .tool select,
+body.theme-dark .main .tools .search,
+body.theme-dark .main .tools .search input,
+body.theme-dark .main .search--header,
+body.theme-dark .main .search--header input {
+    background-color: #1b222c !important;
+    color: #edf1f6 !important;
+    border-color: #4a5667 !important;
+}
+
+body.theme-dark .main .tools .tool select {
+    color-scheme: dark;
+}
+
+body.theme-dark .main .row-menu,
+body.theme-dark .main .row-menu__title,
+body.theme-dark .main .row-menu__item {
+    background: #232a34 !important;
+    color: #edf1f6 !important;
+    border-color: #465365 !important;
+}
+
+body.theme-dark .main .row-menu__title {
+    background: #303b49 !important;
+}
+
+body.theme-dark .main .row-menu__item:hover,
+body.theme-dark .main .row-menu__item:focus-visible {
+    background: #3b4655 !important;
+}
+
+body.theme-dark .main .bell,
+body.theme-dark .main .me {
+    color: #e1e7ef !important;
+}
+
+body.theme-dark .main .me {
+    background: #303b49 !important;
+}
+
+/* Compact visual scale: slightly smaller cards, thumbnails,
+   buttons, chart labels, and table rows without hiding content. */
+.main .page-actions {
+    margin-bottom: 14px;
+}
+
+.main .kpis {
+    gap: 12px;
+}
+
+.main .kpi--tile {
+    padding: 14px;
+    min-height: 104px;
+}
+
+.main .kpi--tile .kpi__icon {
+    width: 36px;
+    height: 36px;
+}
+
+.main .kpi--tile .kpi__label {
+    font-size: 11px;
+}
+
+.main .kpi--tile .kpi__value {
+    font-size: 20px;
+}
+
+.main .carousel-bar {
+    margin: 16px 0 9px;
+}
+
+.main .cat-track {
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.main .cat-card {
+    padding: 11px 10px 10px;
+    border-radius: 10px;
+}
+
+.main .cat-card__img {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 10px;
+    font-size: 34px;
+}
+
+.main .cat-card__name {
+    font-size: 10px;
+}
+
+.main .cat-card__count,
+.main .cat-growth,
+.main .cat-card .btn-sm {
+    font-size: 9px;
+}
+
+.main .cat-card__rev {
+    margin: 4px 0 9px;
+    font-size: 12px;
+}
+
+.main .cat-card .btn-sm,
+.main .cat-card .btn-sq,
+.main .carousel-bar .round-btn {
+    height: 28px;
+}
+
+.main .cat-card .btn-sq {
+    width: 29px;
+}
+
+.main .section-head {
+    margin-bottom: 10px;
+}
+
+.main .section-head h2 {
+    font-size: 21px;
+}
+
+.main .tools {
+    gap: 8px;
+}
+
+.main .tools .tool {
+    height: 34px;
+    font-size: 11px;
+}
+
+.main .ctable {
+    font-size: 11px;
+}
+
+.main .ctable th,
+.main .ctable td {
+    padding: 10px 8px;
+}
+
+.main .ctable th:first-child,
+.main .ctable td:first-child {
+    padding-left: 18px;
+}
+
+.main .thumb--tbl {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+}
+
+.main .cat-name {
+    gap: 10px;
+}
+
+.main .icon-action--box {
+    width: 30px;
+    height: 30px;
+}
+
+.main .row--cats .card {
+    padding: 16px;
+}
+
+.main .row--cats .card__head h2 {
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .main .kpi--tile {
+        padding: 11px;
+    }
+
+    .main .section-head h2 {
+        font-size: 19px;
+    }
+
+    .main .ctable th,
+    .main .ctable td {
+        padding: 9px 7px;
+    }
+}
