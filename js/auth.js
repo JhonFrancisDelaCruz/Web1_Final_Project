@@ -1,87 +1,80 @@
-// Handle password visibility controls on both authentication pages.
-document.querySelectorAll("[data-toggle]").forEach((button) => {
+// Browser-only demo authentication. Accounts stay in this browser only.
+const USERS_KEY = "adili_demo_users";
+const SESSION_KEY = "adili_demo_session";
+const readUsers = () => {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+  catch { return []; }
+};
+const showMessage = (message, error = false) => {
+  const target = document.getElementById("formMessage");
+  if (target) { target.textContent = message; target.style.color = error ? "#c0392b" : "#16834a"; }
+};
+const hashPassword = async (password) => {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+};
+
+// Toggle password visibility.
+document.querySelectorAll("[data-toggle]").forEach(button => {
   button.addEventListener("click", () => {
-    const fieldId = button.dataset.toggle;
-    const passwordField = document.getElementById(fieldId);
-
-    if (!passwordField) {
-      return;
-    }
-
-    const isPasswordHidden = passwordField.type === "password";
-
-    passwordField.type = isPasswordHidden ? "text" : "password";
-    button.textContent = isPasswordHidden ? "Hide" : "Show";
-    button.setAttribute(
-      "aria-label",
-      isPasswordHidden ? "Hide password" : "Show password"
-    );
+    const field = document.getElementById(button.dataset.toggle);
+    if (!field) return;
+    field.type = field.type === "password" ? "text" : "password";
+    button.textContent = field.type === "password" ? "Show" : "Hide";
   });
 });
 
-// Display form feedback without submitting demo credentials anywhere.
-function showFormMessage(messageText) {
-  const messageElement = document.getElementById("formMessage");
-
-  if (messageElement) {
-    messageElement.textContent = messageText;
-  }
-}
-
-// Validate the login form in the browser.
-// A real login still requires a secure authentication backend.
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-  loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!loginForm.reportValidity()) {
-      return;
-    }
-
-    showFormMessage(
-      "Form validated. Connect a secure backend to verify your account."
-    );
-  });
-}
-
-// Validate signup fields and make sure both passwords match.
-// Do not store passwords in browser storage or plain text.
+// Register and sign in the new browser-local demo account.
 const signupForm = document.getElementById("signupForm");
+if (signupForm) signupForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!signupForm.reportValidity()) return;
+  const fullName = document.getElementById("fullName").value.trim();
+  const businessName = document.getElementById("businessName").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  if (password !== document.getElementById("confirmPassword").value) {
+    showMessage("Passwords do not match.", true);
+    return;
+  }
+  const users = readUsers();
+  if (users.some(user => user.email === email)) {
+    showMessage("This email already has an account. Please sign in.", true);
+    return;
+  }
+  try {
+    users.push({ fullName, businessName, email, passwordHash: await hashPassword(password) });
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email, fullName }));
+    window.location.href = "dashboard.html";
+  } catch {
+    showMessage("Your browser could not create this demo account.", true);
+  }
+});
 
-if (signupForm) {
-  signupForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!signupForm.reportValidity()) {
+// Check credentials saved by signup in this same browser.
+const loginForm = document.getElementById("loginForm");
+if (loginForm) loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!loginForm.reportValidity()) return;
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  try {
+    const passwordHash = await hashPassword(document.getElementById("password").value);
+    const user = readUsers().find(account => account.email === email && account.passwordHash === passwordHash);
+    if (!user) {
+      showMessage("Incorrect email or password. Create an account first if you are new.", true);
       return;
     }
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, fullName: user.fullName }));
+    window.location.href = "dashboard.html";
+  } catch {
+    showMessage("Sign in is unavailable in this browser.", true);
+  }
+});
 
-    const passwordField = document.getElementById("password");
-    const confirmPasswordField = document.getElementById("confirmPassword");
-
-    if (passwordField.value !== confirmPasswordField.value) {
-      showFormMessage("Passwords do not match. Please try again.");
-      confirmPasswordField.focus();
-      return;
-    }
-
-    showFormMessage(
-      "Details validated. Connect a secure backend to create your account."
-    );
-  });
-}
-
-// Password recovery is a placeholder until a backend is connected.
-const forgotPasswordLink = document.getElementById("forgotLink");
-
-if (forgotPasswordLink) {
-  forgotPasswordLink.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    showFormMessage(
-      "Password recovery requires a connected authentication service."
-    );
-  });
-}
+// Password reset needs an email service, which this static site does not use.
+const forgotLink = document.getElementById("forgotLink");
+if (forgotLink) forgotLink.addEventListener("click", event => {
+  event.preventDefault();
+  showMessage("Password reset is unavailable in this offline demo.", true);
+});
