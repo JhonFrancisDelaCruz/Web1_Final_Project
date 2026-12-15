@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the Adili System demonstration without registering or providing personal information.">
+  <meta name="description" content="Preview the Adili System registration page. Account registration is not available in this static demo.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Explore Demo | Adili System</title>
+  <title>Sign Up | Adili System</title>
   <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
@@ -13,25 +13,58 @@
     <aside class="visual">
       <a class="brand" href="landingpage.html"><b>A</b> ADILI SYSTEM</a>
       <div>
-        <small>START EXPLORING</small>
-        <h1>Discover Adili.<br><span>No registration required.</span></h1>
-        <p>Explore the interface and see how the business dashboard is organized.</p>
+        <small>START YOUR JOURNEY</small>
+        <h1>Join Adili.<br><span>Grow together.</span></h1>
+        <p>Discover a community where business owners can connect, collaborate, and work toward better results.</p>
       </div>
       <small>YOUR FUTURE, OUR MISSION.</small>
     </aside>
+
     <section class="panel">
       <a class="back" href="landingpage.html">← Back to home</a>
       <div class="card">
-        <small class="eyebrow">OPEN WEBSITE DEMO</small>
-        <h2>Continue without an account</h2>
-        <p class="sub">You do not need to submit your name, email, or password.</p>
-        <div role="note" style="padding:16px;border:1px solid #cbd5ce;border-radius:12px;background:#f4f7f4;color:#26352c;line-height:1.6;margin:20px 0">
-          <strong>Demonstration only</strong><br>
-          This website is a front-end preview. Do not provide real personal information, passwords, or payment details. Registration and account services are not available.
+        <small class="eyebrow">CREATE AN ACCOUNT</small>
+        <h2>Sign Up</h2>
+        <p class="sub">Create your profile. This form is shown as a design preview.</p>
+
+        <div class="notice" role="note">
+          <strong>Static demo:</strong> These fields are inactive. Do not enter personal information or passwords. Registration is not connected.
         </div>
-        <button class="submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
+
+        <form aria-label="Sign-up form preview">
+          <div class="grid">
+            <div>
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" placeholder="First name" disabled>
+            </div>
+            <div>
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" placeholder="Last name" disabled>
+            </div>
+          </div>
+
+          <label for="signupEmail">Email Address</label>
+          <input id="signupEmail" type="email" placeholder="Enter your email address" disabled>
+
+          <label for="signupPassword">Password</label>
+          <div class="pass">
+            <input id="signupPassword" type="password" placeholder="Create a password" disabled>
+            <button type="button" disabled>Show</button>
+          </div>
+
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="pass">
+            <input id="confirmPassword" type="password" placeholder="Confirm your password" disabled>
+            <button type="button" disabled>Show</button>
+          </div>
+
+          <label class="terms"><input type="checkbox" disabled> I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Information</a>.</label>
+          <button class="submit" type="button" disabled>Create Account <span>→</span></button>
+        </form>
+
+        <p class="switch">Already have an account? <a href="login.html">Sign in</a></p>
+        <button class="submit demo-submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
         <p id="formMessage" role="status" aria-live="polite"></p>
-        <p class="switch"><a href="privacy.html">Privacy information</a> · <a href="terms.html">Terms</a></p>
       </div>
       <footer>© 2026 Adili System. Website demonstration.</footer>
     </section>

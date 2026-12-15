@@ -147,9 +147,33 @@
     /* ---------- 3. PROFILE DEMO ---------- */
     // Profile editing is intentionally disabled in this static demonstration.
     var addProfile = document.getElementById('addProfile');
-    if (addProfile) {
+    var profileName = document.getElementById('profileName');
+    if (addProfile && profileName) {
+        var savedName = load('profileName', profileName.textContent);
+        profileName.textContent = savedName;
+        addProfile.textContent = 'Edit demo profile name';
         addProfile.addEventListener('click', function (event) {
             event.preventDefault();
+            var nextName = window.prompt('Demo profile name:', profileName.textContent);
+            if (nextName && nextName.trim()) {
+                profileName.textContent = nextName.trim();
+                save('profileName', nextName.trim());
+            }
         });
     }
+
+    // Password changes and billing require real account/payment services.
+    document.querySelectorAll('.row-line--btn').forEach(function (button) {
+        if (button.id === 'logoutAll') return;
+        button.addEventListener('click', function () {
+            if (button.textContent.toLowerCase().indexOf('password') !== -1) {
+                window.alert('Password changes are unavailable in this static demo. No passwords are stored.');
+            }
+        });
+    });
+    document.querySelectorAll('.billing button').forEach(function (button) {
+        button.addEventListener('click', function () {
+            window.alert('Plan upgrades and payments are not connected in this static demo.');
+        });
+    });
 })();
