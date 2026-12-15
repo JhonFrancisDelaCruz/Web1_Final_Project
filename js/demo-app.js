@@ -237,7 +237,21 @@
         const oldName = selectedCategoryRow.dataset.name || nameCell?.textContent.trim() || "";
         const name = prompt("Category name:", oldName);
         if (name && name.trim()) {
-          renameCategoryEverywhere(oldName, name.trim());
+          const cleanName = name.trim();
+          selectedCategoryRow.dataset.name = cleanName;
+          if (nameCell) nameCell.textContent = cleanName;
+          const cards = document.getElementById("catTrack");
+          if (cards) {
+            cards.querySelectorAll(".cat-card").forEach(card => {
+              if ((card.dataset.name || card.querySelector(".cat-card__name")?.textContent.trim()) !== oldName) return;
+              card.dataset.name = cleanName;
+              const label = card.querySelector(".cat-card__name");
+              if (label) label.textContent = cleanName;
+              card.querySelectorAll("button").forEach(button => button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + cleanName));
+            });
+            write("categoryCards", cards.innerHTML);
+          }
+          persistTable("catRows");
           toast("Category updated.");
         }
       } else if (action === "view") {
