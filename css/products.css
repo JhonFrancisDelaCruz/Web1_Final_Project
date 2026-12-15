@@ -176,3 +176,40 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* Selection controls for bulk product actions. */
+.product-bulk-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--edge);
+    background: var(--surface, #fff);
+    color: var(--text, #333);
+}
+
+.product-bulk-actions[hidden] {
+    display: none;
+}
+
+.product-bulk-count {
+    margin-right: auto;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-bulk-actions button {
+    cursor: pointer;
+}
+
+@media (max-width: 520px) {
+    .product-bulk-actions {
+        align-items: stretch;
+    }
+
+    .product-bulk-count {
+        width: 100%;
+    }
+}
