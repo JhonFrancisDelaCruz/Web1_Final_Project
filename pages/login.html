@@ -3,99 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In | Adili System</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <meta name="description" content="Open the Adili System interactive demonstration. No account or personal information is required.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Open Demo | Adili System</title>
   <link rel="stylesheet" href="../css/auth.css">
 </head>
-
 <body>
   <main class="auth-shell">
     <aside class="visual">
-      <a class="brand" href="landingpage.html">
-        <b>A</b>
-        ADILI SYSTEM
-      </a>
-
+      <a class="brand" href="landingpage.html"><b>A</b> ADILI SYSTEM</a>
       <div>
-        <small>YOUR BUSINESS, CONNECTED</small>
-        <h1>
-          Welcome back.<br>
-          <span>Your growth continues here.</span>
-        </h1>
-        <p>
-          Bring your business insights, connections, and opportunities
-          together in one place.
-        </p>
+        <small>INTERACTIVE WEBSITE DEMO</small>
+        <h1>Welcome to Adili.<br><span>Explore the demo.</span></h1>
+        <p>This demonstration lets you explore the dashboard interface without creating an account.</p>
       </div>
-
       <small>YOUR FUTURE, OUR MISSION.</small>
     </aside>
-
     <section class="panel">
       <a class="back" href="landingpage.html">← Back to home</a>
-
       <div class="card">
-        <small class="eyebrow">WELCOME BACK</small>
-        <h2>Sign in to your account</h2>
-        <p class="sub">Enter your details to continue.</p>
-
-        <form id="loginForm">
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required
-          >
-
-          <label for="password">Password</label>
-          <div class="pass">
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              minlength="8"
-              autocomplete="current-password"
-              required
-            >
-            <button type="button" data-toggle="password">Show</button>
-          </div>
-
-          <div class="remember">
-            <label>
-              <input type="checkbox" name="remember">
-              Remember me
-            </label>
-            <a href="#" id="forgotLink">Forgot password?</a>
-          </div>
-
-          <button class="submit" type="submit">
-            Sign In <span>→</span>
-          </button>
-
-          <p id="formMessage" role="status" aria-live="polite"></p>
-        </form>
-
-        <p class="switch">
-          Don't have an account?
-          <a href="signup.html">Create an account</a>
-        </p>
-
-  
+        <small class="eyebrow">DEMO ACCESS</small>
+        <h2>Explore Adili System</h2>
+        <p class="sub">No sign-in details are needed.</p>
+        <div role="note" style="padding:16px;border:1px solid #cbd5ce;border-radius:12px;background:#f4f7f4;color:#26352c;line-height:1.6;margin:20px 0">
+          <strong>Demonstration only</strong><br>
+          This is a static website preview. Do not enter or share passwords, payment details, or personal information. Demo changes may be stored only in this browser.
+        </div>
+        <button class="submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
+        <p id="formMessage" role="status" aria-live="polite"></p>
+        <p class="switch"><a href="privacy.html">Privacy information</a> · <a href="terms.html">Terms</a></p>
       </div>
-
-      <footer>© 2026 Adili System. All rights reserved.</footer>
+      <footer>© 2026 Adili System. Website demonstration.</footer>
     </section>
   </main>
-
   <script src="../js/auth.js" defer></script>
 </body>
 </html>

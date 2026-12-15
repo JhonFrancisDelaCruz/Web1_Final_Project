@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | foodo</title>
+    <title>Settings | Adili Demo</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,24 +53,18 @@
                     <div class="profile-top">
                         <span class="profile-avatar" aria-hidden="true">FD</span>
                         <div>
-                            <strong class="profile-name" id="profileName">Francis Dela Cruz</strong>
+                            <strong class="profile-name" id="profileName">Demo User</strong>
                             <a class="profile-add" href="#" id="addProfile">
                                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-                                Add Profile
+                                Profile editing unavailable
                             </a>
                         </div>
                     </div>
 
-                    <form class="profile-form" id="profileForm" autocomplete="off">
-                        <label class="field"><span>Full Name</span><input type="text" name="name" value="Francis Dela Cruz"></label>
-                        <label class="field"><span>Email</span><input type="email" name="email" value="francis@foodo.com"></label>
-                        <label class="field"><span>Business Name</span><input type="text" name="business" value="Foodo Kitchen"></label>
-                        <label class="field"><span>Phone Number</span><input type="tel" name="phone" value="+63 917 000 1234"></label>
-                        <div class="profile-actions">
-                            <span class="saved-msg" id="savedMsg" role="status"></span>
-                            <button class="btn-primary btn-sm" type="submit">Save Changes</button>
-                        </div>
-                    </form>
+                    <div class="profile-demo-note" role="note" style="padding:16px;border:1px solid #d8e1d9;border-radius:10px;background:#f3f7f3;color:#26352c;line-height:1.6">
+                        <strong>Sample profile — demonstration only</strong>
+                        <p style="margin:8px 0 0">The profile shown on this page is illustrative. Profile editing, email updates, phone updates, and account security services are not connected. Do not enter real personal information.</p>
+                    </div>
                 </section>
 
                 <!-- Preferences -->
@@ -121,9 +115,9 @@
                     </button>
                     <div class="row-line">
                         <span id="twoLabel">Two-Factor Authentication</span>
-                        <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="twoLabel" data-key="twofactor"></button>
+                        <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="twoLabel" data-key="twofactor" disabled></button>
                     </div>
-                    <button class="row-line row-line--btn row-line--danger" type="button" id="logoutAll">
+                    <button class="row-line row-line--btn row-line--danger" type="button" id="logoutAll" disabled>
                         <span>Logout from All Devices</span>
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                     </button>
@@ -166,5 +160,6 @@
 
 <script src="../js/settings.js"></script>
 <script src="../js/logout.js"></script>
+<script src="../js/auth-guard.js" defer></script>
 </body>
 </html>
