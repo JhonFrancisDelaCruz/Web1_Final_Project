@@ -86,8 +86,6 @@
   // Keep a lightweight search field available on list pages.
   const tableTargets = {
     "productRows": "Search products…",
-    "catRows": "Search categories…",
-    "orderRows": "Search orders…",
     "customerRows": "Search customers…"
   };
   Object.entries(tableTargets).forEach(([id, placeholder]) => {
