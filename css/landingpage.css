@@ -276,6 +276,12 @@ input {
   box-shadow: 0 18px 35px #0002;
 }
 
+/* Enlarge the card action with its panel, matching the Figma hover effect. */
+.feature-card:hover .button {
+  transform: scale(1.07);
+  box-shadow: 0 8px 18px #0003;
+}
+
 .feature-collaboration {
   min-height: 500px;
   display: flex;
