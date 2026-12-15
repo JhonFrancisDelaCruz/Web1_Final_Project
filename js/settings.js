@@ -140,7 +140,7 @@
         });
     }
 
-    setLayout(load('layout', 'default'));
+    setLayout(typeof sharedPreferences.layout === 'string' ? sharedPreferences.layout : load('layout', 'default'));
 
     seg.addEventListener('click', function (e) {
         var b = e.target.closest('.seg__btn');
