@@ -57,12 +57,14 @@
   applyPreferences();
 
   document.querySelectorAll('.switch[data-key="dark"]').forEach(button => {
+    const savedTheme = localStorage.getItem("foodo.dark");
+    if (savedTheme !== null) settings.dark = savedTheme === "true";
     button.setAttribute("aria-checked", settings.dark ? "true" : "false");
-    button.addEventListener("click", () => {
+    new MutationObserver(() => {
       settings.dark = button.getAttribute("aria-checked") === "true";
       write("settings", settings);
       applyPreferences();
-    });
+    }).observe(button, { attributes: true, attributeFilter: ["aria-checked"] });
   });
 
   const layout = document.getElementById("layoutSeg");
@@ -196,8 +198,9 @@
       if (!button) return;
       const row = button.closest("tr");
       if (!row) return;
-      const action = button.dataset.localAction || (button.getAttribute("aria-label") || "").startsWith("Edit ") ? "edit" :
-        (button.getAttribute("aria-label") || "").startsWith("Delete ") ? "delete" : "";
+      const label = button.getAttribute("aria-label") || "";
+      const action = button.dataset.localAction ||
+        (label.startsWith("Edit ") ? "edit" : label.startsWith("Delete ") ? "delete" : "");
       if (action === "edit") productDialog(row);
       if (action === "delete" && confirm("Delete this product from this browser?")) {
         row.remove();
@@ -288,20 +291,7 @@
     }
   }
 
-  // Messages are explicitly local-only. Persist visible conversation and notes changes.
-  const chatBody = document.getElementById("chatBody");
-  if (chatBody) {
-    const savedChat = read("chat." + location.pathname, null);
-    if (savedChat && Array.isArray(savedChat)) {
-      chatBody.dataset.saved = JSON.stringify(savedChat);
-    }
-    const observer = new MutationObserver(() => {
-      write("chat." + location.pathname, [...chatBody.children].map(node => ({
-        className: node.className, text: node.textContent
-      })));
-    });
-    observer.observe(chatBody, { childList: true, subtree: true, characterData: true });
-  }
+  // The messages page saves full conversation state in js/messages.js.
 
   // Make unsupported placeholder links explain themselves instead of jumping to page top.
   document.querySelectorAll('a[href="#"]').forEach(link => {
