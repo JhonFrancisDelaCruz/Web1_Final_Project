@@ -50,7 +50,12 @@
 
   // Apply saved appearance preferences on every dashboard page.
   const settings = read("settings", {});
-  const legacyDark = localStorage.getItem("foodo.dark");
+  let legacyDark = null;
+  try {
+    legacyDark = localStorage.getItem("foodo.dark");
+  } catch {
+    // Appearance still works for the current page when storage is blocked.
+  }
   if (typeof settings.dark !== "boolean" && legacyDark !== null) settings.dark = legacyDark === "true";
   function applyPreferences() {
     document.body.classList.toggle("theme-dark", settings.dark === true);
