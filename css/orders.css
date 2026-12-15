@@ -142,3 +142,14 @@
         padding-bottom: 12px;
     }
 }
+
+
+.otable .badge--preparing {
+    background: #fff0c2;
+    color: #684600;
+}
+
+body.theme-dark .otable .badge--preparing {
+    background: #5a4618;
+    color: #ffe7a3;
+}
