@@ -946,3 +946,322 @@ body.theme-dark .main :is(button:focus-visible,a:focus-visible,input:focus-visib
   select:focus-visible,textarea:focus-visible) {
   outline-color: #a78bfa !important;
 }
+
+
+/* =========================================================
+   Adili visual polish pass — consistent surfaces, spacing,
+   accessible controls, and clearer charts in both themes.
+   Existing page structure and brand styling are preserved.
+   ========================================================= */
+
+:root {
+  --app-bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-soft: #f8f9fb;
+  --text-main: #202632;
+  --text-muted: #687486;
+  --line-soft: #e4e8ee;
+  --accent: #6750d8;
+  --focus-ring: rgba(103, 80, 216, .24);
+  --shadow-soft: 0 5px 18px rgba(24, 32, 45, .055);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body:not(.theme-dark) .main {
+  background: #f5f6f8;
+}
+
+body:not(.theme-dark) .topbar,
+body:not(.theme-dark) .card,
+body:not(.theme-dark) .set-card,
+body:not(.theme-dark) .table-card,
+body:not(.theme-dark) .billing,
+body:not(.theme-dark) .chart-card,
+body:not(.theme-dark) .stat-card,
+body:not(.theme-dark) .kpi,
+body:not(.theme-dark) .panel {
+  border: 1px solid #e7eaf0;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(24, 32, 45, .045);
+}
+
+body:not(.theme-dark) .card,
+body:not(.theme-dark) .set-card,
+body:not(.theme-dark) .table-card {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+body:not(.theme-dark) .card:hover,
+body:not(.theme-dark) .set-card:hover {
+  border-color: #d9dfea;
+  box-shadow: 0 9px 24px rgba(24, 32, 45, .07);
+}
+
+body.theme-dark {
+  --app-bg: #181c23;
+  --surface: #232a34;
+  --surface-soft: #2a323e;
+  --text-main: #f1f4f8;
+  --text-muted: #b0bac8;
+  --line-soft: #3c4655;
+  --focus-ring: rgba(167, 139, 250, .32);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, .18);
+  color-scheme: dark;
+  background: var(--app-bg) !important;
+  color: var(--text-main) !important;
+}
+
+body.theme-dark .main,
+body.theme-dark .content,
+body.theme-dark .page-content,
+body.theme-dark .dashboard-content {
+  background: var(--app-bg) !important;
+}
+
+body.theme-dark .topbar,
+body.theme-dark .card,
+body.theme-dark .set-card,
+body.theme-dark .table-card,
+body.theme-dark .billing,
+body.theme-dark .msg-side,
+body.theme-dark .msg-main,
+body.theme-dark .chart-card,
+body.theme-dark .stat-card,
+body.theme-dark .kpi,
+body.theme-dark .panel {
+  background: #232a34 !important;
+  border: 1px solid #3b4655 !important;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16) !important;
+}
+
+body.theme-dark .set-head,
+body.theme-dark .table-head,
+body.theme-dark .table-foot,
+body.theme-dark .section-title,
+body.theme-dark .subhead {
+  background: #2a323e !important;
+  color: #f1f4f8 !important;
+  border-color: #3c4655 !important;
+}
+
+body.theme-dark .main h1,
+body.theme-dark .main h2,
+body.theme-dark .main h3,
+body.theme-dark .main h4,
+body.theme-dark .main strong,
+body.theme-dark .main label,
+body.theme-dark .main th,
+body.theme-dark .main td,
+body.theme-dark .main p,
+body.theme-dark .main li,
+body.theme-dark .main dt,
+body.theme-dark .main dd,
+body.theme-dark .main span,
+body.theme-dark .main .card__head,
+body.theme-dark .main .profile-name {
+  color: #edf1f6;
+}
+
+body.theme-dark .main small,
+body.theme-dark .main .muted,
+body.theme-dark .main .kpi__label,
+body.theme-dark .main .kpi__delta,
+body.theme-dark .main .order-info small,
+body.theme-dark .main .rank-info small,
+body.theme-dark .main .table-foot,
+body.theme-dark .main .insight__label,
+body.theme-dark .main .status__row small {
+  color: #b0bac8 !important;
+}
+
+body.theme-dark .main input,
+body.theme-dark .main textarea,
+body.theme-dark .main select,
+body.theme-dark .main .search input,
+body.theme-dark .main .pill-select,
+body.theme-dark .main .pill-static,
+body.theme-dark .main .lang__btn,
+body.theme-dark .main .seg__btn:not(.is-active) {
+  background: #1b222c !important;
+  color: #f1f4f8 !important;
+  border: 1px solid #4a5667 !important;
+  border-radius: 9px;
+}
+
+body.theme-dark .main input::placeholder,
+body.theme-dark .main textarea::placeholder {
+  color: #9eabbc !important;
+  opacity: 1;
+}
+
+body.theme-dark .main button,
+body.theme-dark .main .btn,
+body.theme-dark .main [role="button"] {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+body.theme-dark .main button:not(:disabled):hover,
+body.theme-dark .main .btn:not(:disabled):hover,
+body.theme-dark .main [role="button"]:hover {
+  filter: brightness(1.12);
+}
+
+body.theme-dark .main button:disabled,
+body.theme-dark .main .btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+body.theme-dark .main .icon,
+body.theme-dark .main svg:not(.donut) {
+  color: inherit;
+}
+
+body.theme-dark .main .icon-action {
+  color: #d2dae5 !important;
+  border-radius: 8px;
+}
+
+body.theme-dark .main .icon-action:hover {
+  background: #35404e !important;
+}
+
+body.theme-dark .main .table-scroll th {
+  background: #2a323e !important;
+  color: #e7edf5 !important;
+  font-weight: 600;
+}
+
+body.theme-dark .main .table-scroll tr:nth-child(even) {
+  background: rgba(255, 255, 255, .018);
+}
+
+body.theme-dark .main .table-scroll tr:hover {
+  background: #303b49 !important;
+}
+
+body.theme-dark .main .table-scroll td,
+body.theme-dark .main .table-scroll th,
+body.theme-dark .main .row-line,
+body.theme-dark .main .field,
+body.theme-dark .main .billing__row {
+  border-color: #3c4655 !important;
+}
+
+body.theme-dark .main .badge,
+body.theme-dark .main .status,
+body.theme-dark .main .bar {
+  filter: saturate(.9);
+}
+
+body.theme-dark .main .chart {
+  border-radius: 10px;
+}
+
+body.theme-dark .main .chart svg text,
+body.theme-dark .main .chart .axis-label,
+body.theme-dark .main .donut-center-label {
+  fill: #c2cbd8 !important;
+}
+
+body.theme-dark .main .donut-center-value {
+  fill: #f5f7fa !important;
+}
+
+body.theme-dark .main .donut circle[stroke],
+body.theme-dark .main .donut path[stroke] {
+  stroke-linecap: round;
+}
+
+body.theme-dark .main .legend li,
+body.theme-dark .main .legend__name {
+  color: #e6ebf2 !important;
+}
+
+body.theme-dark .main .legend li > span:last-child {
+  color: #b0bac8 !important;
+}
+
+body.theme-dark .main .chart-tip {
+  background: #303b49 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #4a5667 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+body.theme-dark .main .chart-tip span {
+  color: #c2cbd8 !important;
+}
+
+body.theme-dark .main a:focus-visible,
+body.theme-dark .main button:focus-visible,
+body.theme-dark .main input:focus-visible,
+body.theme-dark .main textarea:focus-visible,
+body.theme-dark .main select:focus-visible,
+body:not(.theme-dark) .main a:focus-visible,
+body:not(.theme-dark) .main button:focus-visible,
+body:not(.theme-dark) .main input:focus-visible,
+body:not(.theme-dark) .main textarea:focus-visible,
+body:not(.theme-dark) .main select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+body.theme-dark .main .profile-demo-note {
+  background: #263b32 !important;
+  color: #dff5e8 !important;
+  border-color: #426b57 !important;
+}
+
+body.theme-dark .main .saved-msg {
+  color: #9ce6b0 !important;
+}
+
+body.theme-dark .main .row-line--danger {
+  color: #ffaaa5 !important;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .row,
+  .row--a,
+  .row--b,
+  .row--sales,
+  .row--insights,
+  .kpis,
+  .set-grid,
+  .insight-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .card,
+  .set-card,
+  .table-card {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
