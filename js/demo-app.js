@@ -50,6 +50,8 @@
 
   // Apply saved appearance preferences on every dashboard page.
   const settings = read("settings", {});
+  const legacyDark = localStorage.getItem("foodo.dark");
+  if (typeof settings.dark !== "boolean" && legacyDark !== null) settings.dark = legacyDark === "true";
   function applyPreferences() {
     document.body.classList.toggle("theme-dark", settings.dark === true);
     document.body.classList.toggle("layout-compact", settings.layout === "compact");
@@ -57,9 +59,7 @@
   applyPreferences();
 
   document.querySelectorAll('.switch[data-key="dark"]').forEach(button => {
-    const savedTheme = localStorage.getItem("foodo.dark");
-    if (savedTheme !== null) settings.dark = savedTheme === "true";
-    button.setAttribute("aria-checked", settings.dark ? "true" : "false");
+    button.setAttribute("aria-checked", settings.dark === true ? "true" : "false");
     new MutationObserver(() => {
       settings.dark = button.getAttribute("aria-checked") === "true";
       write("settings", settings);
