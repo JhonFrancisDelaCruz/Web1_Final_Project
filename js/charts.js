@@ -351,8 +351,7 @@
                 rows.push('2024-05-' + day + ',' + value);
             });
 
-            var blob = new Blob([rows.join('
-')], { type: 'text/csv;charset=utf-8' });
+            var blob = new Blob([rows.join('\\n')], { type: 'text/csv;charset=utf-8' });
             var url = URL.createObjectURL(blob);
             var link = document.createElement('a');
             link.href = url;
