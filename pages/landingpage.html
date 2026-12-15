@@ -79,26 +79,6 @@
   </main>
 
   <footer class="site-footer"><div class="footer-main section-wrap"><div class="footer-brand"><a class="brand brand-footer" href="#home"><span class="brand-mark">A</span><span>ADILI<span class="brand-light">SYSTEM</span></span></a><p>Your future, our mission. Build connections, make smarter decisions, and grow your business with confidence.</p><div class="socials"><a href="#home" aria-label="Facebook">f</a><a href="#home" aria-label="Instagram">◎</a><a href="#home" aria-label="LinkedIn">in</a></div></div><div class="footer-links"><div><b>Explore</b><a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#pricing">Pricing</a></div><div><b>Support</b><a href="#how-it-works">Help Center</a><a href="#home">Contact Us</a><a href="#home">Privacy Policy</a><a href="#home">Terms of Service</a></div><div><b>Stay Connected</b><p>Get updates and helpful business insights.</p><form class="subscribe-form"><label class="sr-only" for="email">Email address</label><input id="email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button></form><small class="subscribe-message" aria-live="polite"></small></div></div></div><div class="footer-bottom section-wrap"><span>© 2026 Adili System. All rights reserved.</span><span>Made for business owners who keep growing.</span></div></footer>
-  <script>
-    // Toggle the mobile navigation.
-    const menuButton = document.querySelector('.menu-toggle');
-    const navigation = document.querySelector('.site-nav');
-    menuButton.addEventListener('click', () => {
-      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      navigation.classList.toggle('is-open', !isOpen);
-    });
-    // Close the mobile menu after selecting a section.
-    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navigation.classList.remove('is-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-    }));
-    // Keep the subscription form local until an email service is connected.
-    document.querySelector('.subscribe-form').addEventListener('submit', event => {
-      event.preventDefault();
-      document.querySelector('.subscribe-message').textContent = 'Thanks! Subscription service is not connected yet.';
-      event.currentTarget.reset();
-    });
-  </script>
+  <script src="../js/landingpage.js" defer></script>
 </body>
 </html>
