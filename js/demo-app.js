@@ -453,8 +453,8 @@
   // Make unsupported placeholder links explain themselves instead of jumping to page top.
   document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener("click", event => {
-      event.preventDefault();
       if (link.closest(".nav--bottom") && link.textContent.trim().toLowerCase() === "logout") return;
+      event.preventDefault();
       const label = link.textContent.trim() || link.getAttribute("aria-label") || "This action";
       toast(label + " is a visual demo control and is not connected.");
     });
