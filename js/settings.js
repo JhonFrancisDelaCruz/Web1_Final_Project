@@ -117,16 +117,18 @@
 
     document.querySelectorAll('.switch').forEach(function (sw) {
         var key = sw.getAttribute('data-key');
-        var saved = key === 'dark' && typeof sharedPreferences.dark === 'boolean'
-            ? (sharedPreferences.dark ? 'true' : 'false')
+        var saved = key === 'dark'
+            ? (typeof sharedPreferences.dark === 'boolean' ? String(sharedPreferences.dark) : load(key, null))
             : load(key, null);
         if (saved !== null) { sw.setAttribute('aria-checked', saved); }
 
-        sw.addEventListener('click', function () {
-            var on = sw.getAttribute('aria-checked') !== 'true';
-            sw.setAttribute('aria-checked', on ? 'true' : 'false');
-            save(key, on ? 'true' : 'false');
-        });
+        if (key !== 'dark') {
+            sw.addEventListener('click', function () {
+                var on = sw.getAttribute('aria-checked') !== 'true';
+                sw.setAttribute('aria-checked', on ? 'true' : 'false');
+                save(key, on ? 'true' : 'false');
+            });
+        }
     });
 
     var seg = document.getElementById('layoutSeg');
