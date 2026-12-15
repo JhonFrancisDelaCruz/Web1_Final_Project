@@ -202,6 +202,9 @@
       const action = button.dataset.localAction ||
         (label.startsWith("Edit ") ? "edit" : label.startsWith("Delete ") ? "delete" : "");
       if (action === "edit") productDialog(row);
+      if (!action && /more options/i.test(label)) {
+        toast(label.replace(/^More options for /i, "") + " — use Edit or Delete to manage this product.");
+      }
       if (action === "delete" && confirm("Delete this product from this browser?")) {
         row.remove();
         persistTable("productRows");
@@ -292,6 +295,11 @@
       new MutationObserver(filter).observe(customerBody, { childList: true });
     }
   }
+
+  // Keep the dashboard notification icon responsive in this offline demo.
+  document.querySelectorAll('button[aria-label="Notifications"]').forEach(button => {
+    button.addEventListener("click", () => toast("You are all caught up. Notifications are not connected in this static demo."));
+  });
 
   // The messages page saves full conversation state in js/messages.js.
 
