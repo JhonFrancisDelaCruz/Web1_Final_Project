@@ -231,7 +231,9 @@
         var offset = 0;
 
         // Start drawing at 12 o'clock
-        var track = svgEl('circle', { cx: 70, cy: 70, r: r, fill: 'none', stroke: 'var(--chart-track, #edf0f4)', 'stroke-width': 26 });\n        svg.appendChild(track);\n        var group = svgEl('g', { transform: 'rotate(-90 70 70)' });
+        var track = svgEl('circle', { cx: 70, cy: 70, r: r, fill: 'none', stroke: 'var(--chart-track, #edf0f4)', 'stroke-width': 26 });
+        svg.appendChild(track);
+        var group = svgEl('g', { transform: 'rotate(-90 70 70)' });
 
         drawOrder.forEach(function (li) {
             var length = (Number(li.dataset.value) / total) * circumference;
