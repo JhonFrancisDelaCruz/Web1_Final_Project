@@ -50,7 +50,12 @@
 
   // Apply saved appearance preferences on every dashboard page.
   const settings = read("settings", {});
-  const legacyDark = localStorage.getItem("foodo.dark");
+  let legacyDark = null;
+  try {
+    legacyDark = localStorage.getItem("foodo.dark");
+  } catch {
+    // Appearance still works for the current page when storage is blocked.
+  }
   if (typeof settings.dark !== "boolean" && legacyDark !== null) settings.dark = legacyDark === "true";
   function applyPreferences() {
     document.body.classList.toggle("theme-dark", settings.dark === true);
@@ -86,8 +91,6 @@
   // Keep a lightweight search field available on list pages.
   const tableTargets = {
     "productRows": "Search products…",
-    "catRows": "Search categories…",
-    "orderRows": "Search orders…",
     "customerRows": "Search customers…"
   };
   Object.entries(tableTargets).forEach(([id, placeholder]) => {
@@ -199,18 +202,25 @@
       const row = button.closest("tr");
       if (!row) return;
       const label = button.getAttribute("aria-label") || "";
-      const action = button.dataset.localAction ||
+      let action = button.dataset.localAction ||
         (label.startsWith("Edit ") ? "edit" : label.startsWith("Delete ") ? "delete" : "");
-      if (action === "edit") productDialog(row);
       if (!action && /more options/i.test(label)) {
-        toast(label.replace(/^More options for /i, "") + " — use Edit or Delete to manage this product.");
+        const choice = prompt(label.replace(/^More options for /i, "") + " actions:\n1. Edit product\n2. Delete product", "1");
+        if (choice === "1") action = "edit";
+        else if (choice === "2") action = "delete";
       }
+      if (action === "edit") productDialog(row);
       if (action === "delete" && confirm("Delete this product from this browser?")) {
         row.remove();
         persistTable("productRows");
         refreshProductStats();
         toast("Product deleted.");
       }
+    });
+    document.addEventListener("adili:products-changed", () => {
+      persistTable("productRows");
+      refreshProductStats();
+      toast("Selected products deleted.");
     });
     refreshProductStats();
   }
@@ -227,16 +237,37 @@
       const action = event.target.closest("[data-action]")?.dataset.action;
       if (!action || !selectedCategoryRow) return;
       if (action === "delete" && confirm("Delete this category from this browser?")) {
+        const deletedName = selectedCategoryRow.dataset.name;
         selectedCategoryRow.remove();
+        const cards = document.getElementById("catTrack");
+        if (cards) {
+          cards.querySelectorAll(".cat-card").forEach(card => {
+            const cardName = card.querySelector(".cat-card__name")?.textContent.trim() || card.dataset.name;
+            if (cardName === deletedName) card.remove();
+          });
+          write("categoryCards", cards.innerHTML);
+        }
         persistTable("catRows");
         toast("Category deleted.");
       } else if (action === "edit") {
-        const nameCell = selectedCategoryRow.querySelector("[data-name], td:nth-child(2), td:first-child");
+        const nameCell = selectedCategoryRow.querySelector(".cat-name span:last-child") || selectedCategoryRow.querySelector("td:first-child");
         const oldName = selectedCategoryRow.dataset.name || nameCell?.textContent.trim() || "";
         const name = prompt("Category name:", oldName);
         if (name && name.trim()) {
-          selectedCategoryRow.dataset.name = name.trim();
-          if (nameCell) nameCell.textContent = name.trim();
+          const cleanName = name.trim();
+          selectedCategoryRow.dataset.name = cleanName;
+          if (nameCell) nameCell.textContent = cleanName;
+          const cards = document.getElementById("catTrack");
+          if (cards) {
+            cards.querySelectorAll(".cat-card").forEach(card => {
+              if ((card.dataset.name || card.querySelector(".cat-card__name")?.textContent.trim()) !== oldName) return;
+              card.dataset.name = cleanName;
+              const label = card.querySelector(".cat-card__name");
+              if (label) label.textContent = cleanName;
+              card.querySelectorAll("button").forEach(button => button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + cleanName));
+            });
+            write("categoryCards", cards.innerHTML);
+          }
           persistTable("catRows");
           toast("Category updated.");
         }
@@ -250,18 +281,117 @@
     if (addCategory) addCategory.addEventListener("click", () => {
       const name = prompt("New category name:");
       if (!name || !name.trim()) return;
+      const cleanName = name.trim();
+      if ([...categoryBody.querySelectorAll("tr[data-name]")].some(row => row.dataset.name.toLowerCase() === cleanName.toLowerCase())) {
+        toast("That category already exists.");
+        return;
+      }
       const row = categoryBody.querySelector("tr[data-name]")?.cloneNode(true);
       if (!row) { toast("Category template is unavailable."); return; }
-      row.dataset.name = name.trim();
-      const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
-      if (nameCell) nameCell.textContent = name.trim();
+      row.dataset.name = cleanName;
+      row.dataset.index = String(categoryBody.querySelectorAll("tr[data-name]").length);
+      const nameCell = row.querySelector(".cat-name span:last-child") || row.querySelector("[data-name]") || row.querySelector("td:first-child");
+      if (nameCell) nameCell.textContent = cleanName;
+      row.querySelectorAll("button").forEach(button => {
+        button.setAttribute("aria-label", (button.classList.contains("js-more") ? "More options for " : "Edit ") + cleanName);
+      });
       categoryBody.appendChild(row);
       persistTable("catRows");
       toast("Category added in this browser.");
     });
   }
 
-  // Order action buttons cycle through local statuses; no real orders are transmitted.
+
+  // Category cards and table actions stay in sync and persist together.
+  const categoryTrack = document.getElementById("catTrack");
+  if (categoryBody && categoryTrack) {
+    const savedCards = read("categoryCards", null);
+    if (typeof savedCards === "string") categoryTrack.innerHTML = savedCards;
+
+    const categoryName = card => card.querySelector(".cat-card__name")?.textContent.trim() || card.dataset.name || "";
+    function persistCategories() {
+      persistTable("catRows");
+      write("categoryCards", categoryTrack.innerHTML);
+    }
+    function renameCategoryEverywhere(oldName, newName) {
+      [...categoryTrack.querySelectorAll(".cat-card")].forEach(card => {
+        if (categoryName(card) !== oldName) return;
+        card.dataset.name = newName;
+        const label = card.querySelector(".cat-card__name");
+        if (label) label.textContent = newName;
+        card.querySelectorAll("button").forEach(button => {
+          const action = button.classList.contains("btn-sm") ? "Edit" : "Delete";
+          button.setAttribute("aria-label", action + " " + newName);
+        });
+      });
+      [...categoryBody.querySelectorAll("tr[data-name]")].forEach(row => {
+        if (row.dataset.name !== oldName) return;
+        row.dataset.name = newName;
+        const cell = row.querySelector(".cat-name span:last-child") || row.querySelector("td:first-child");
+        if (cell) cell.textContent = newName;
+        row.querySelectorAll("button").forEach(button => {
+          const action = button.classList.contains("js-more") ? "More options for " : "Edit ";
+          button.setAttribute("aria-label", action + newName);
+        });
+      });
+      persistCategories();
+    }
+
+    categoryTrack.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const card = button.closest(".cat-card");
+      if (!card) return;
+      const oldName = categoryName(card);
+      if (button.classList.contains("btn-sm")) {
+        const nextName = prompt("Category name:", oldName);
+        if (nextName && nextName.trim()) {
+          renameCategoryEverywhere(oldName, nextName.trim());
+          toast("Category updated in this browser.");
+        }
+      } else if (button.classList.contains("btn-sq") && confirm("Delete " + oldName + " from this browser?")) {
+        card.remove();
+        const row = [...categoryBody.querySelectorAll("tr[data-name]")].find(item => item.dataset.name === oldName);
+        if (row) row.remove();
+        persistCategories();
+        toast("Category deleted.");
+      }
+    });
+
+    categoryBody.addEventListener("click", event => {
+      const button = event.target.closest(".icon-action--box");
+      if (!button) return;
+      const row = button.closest("tr[data-name]");
+      if (!row) return;
+      const oldName = row.dataset.name;
+      const nextName = prompt("Category name:", oldName);
+      if (nextName && nextName.trim()) {
+        renameCategoryEverywhere(oldName, nextName.trim());
+        toast("Category updated in this browser.");
+      }
+    });
+
+    // The existing Add Category control inserts a table row. Mirror newly added rows in the cards.
+    const categoryObserver = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (!(node instanceof HTMLElement) || !node.matches("tr[data-name]")) return;
+        const name = node.dataset.name;
+        if (!name || [...categoryTrack.querySelectorAll(".cat-card")].some(card => categoryName(card) === name)) return;
+        const card = categoryTrack.querySelector(".cat-card")?.cloneNode(true);
+        if (!card) return;
+        card.dataset.name = name;
+        card.querySelector(".cat-card__name").textContent = name;
+        card.querySelectorAll("button").forEach(button => {
+          button.setAttribute("aria-label", (button.classList.contains("btn-sm") ? "Edit " : "Delete ") + name);
+        });
+        categoryTrack.appendChild(card);
+        write("categoryCards", categoryTrack.innerHTML);
+      }));
+    });
+    categoryObserver.observe(categoryBody, { childList: true });
+  }
+
+  // Order row menus now offer explicit actions instead of silently cycling status.
   const orderBody = document.getElementById("orderRows");
   if (orderBody) {
     const statuses = ["pending", "preparing", "delivered", "canceled"];
@@ -270,16 +400,43 @@
       if (!button) return;
       const row = button.closest("tr[data-status]");
       if (!row) return;
-      const current = statuses.indexOf(row.dataset.status);
-      const next = statuses[(current + 1 + statuses.length) % statuses.length];
-      row.dataset.status = next;
-      const badge = row.querySelector(".badge");
-      if (badge) {
-        badge.textContent = next.charAt(0).toUpperCase() + next.slice(1);
-        badge.className = "badge badge--" + next;
+      const orderId = row.cells[0]?.textContent.trim() || "Order";
+      const choice = prompt(
+        orderId + " actions:\n1. View details\n2. Change status\n3. Delete order\n\nEnter 1, 2, or 3:",
+        "1"
+      );
+      if (choice === null) return;
+      if (choice.trim() === "1") {
+        const details = [...row.cells].slice(0, 6).map(cell => cell.textContent.trim());
+        alert(details.join("\n"));
+        return;
       }
-      persistTable("orderRows");
-      toast("Order status updated locally to " + next + ".");
+      if (choice.trim() === "2") {
+        const next = prompt("Set status: pending, preparing, delivered, or canceled", row.dataset.status);
+        if (!next || !statuses.includes(next.trim().toLowerCase())) {
+          toast("Choose a valid order status.");
+          return;
+        }
+        const status = next.trim().toLowerCase();
+        row.dataset.status = status;
+        const badge = row.querySelector(".badge");
+        if (badge) {
+          badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+          badge.className = "badge badge--" + status;
+        }
+        persistTable("orderRows");
+        document.dispatchEvent(new Event("adili:orders-changed"));
+        toast(orderId + " updated locally.");
+        return;
+      }
+      if (choice.trim() === "3" && confirm("Delete " + orderId + " from this browser?")) {
+        row.remove();
+        persistTable("orderRows");
+        document.dispatchEvent(new Event("adili:orders-changed"));
+        toast(orderId + " deleted locally.");
+      } else if (!["1", "2", "3"].includes(choice.trim())) {
+        toast("Choose 1, 2, or 3.");
+      }
     });
   }
 
@@ -306,6 +463,7 @@
   // Make unsupported placeholder links explain themselves instead of jumping to page top.
   document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener("click", event => {
+      if (link.closest(".nav--bottom") && link.textContent.trim().toLowerCase() === "logout") return;
       event.preventDefault();
       const label = link.textContent.trim() || link.getAttribute("aria-label") || "This action";
       toast(label + " is a visual demo control and is not connected.");

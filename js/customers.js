@@ -83,6 +83,24 @@
     }
 
     var customers = buildCustomers();
+    try {
+        var savedCustomers = JSON.parse(localStorage.getItem('adili.customers') || 'null');
+        if (Array.isArray(savedCustomers)) customers = savedCustomers;
+    } catch (error) {}
+
+    function saveCustomers() {
+        try {
+            localStorage.setItem('adili.customers', JSON.stringify(customers));
+        } catch (error) {
+            alert('Browser storage is unavailable. Customer changes may not be saved.');
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        });
+    }
 
     /* ---------- 2. TABLE + PAGE BUTTONS ---------- */
 
@@ -100,17 +118,17 @@
         var start = (currentPage - 1) * PER_PAGE;
         var pageItems = customers.slice(start, start + PER_PAGE);
 
-        rowsBody.innerHTML = pageItems.map(function (c) {
+        rowsBody.innerHTML = pageItems.map(function (c, index) {
             var badge = c.status === 'Active' ? 'badge--active' : 'badge--inactive';
-            return '<tr>' +
-                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">' + initials(c.name) + '</span>' + c.name + '</span></td>' +
-                '<td class="ctable__left">' + c.email + '</td>' +
-                '<td class="ctable__left">' + c.phone + '</td>' +
+            return '<tr data-customer-index="' + (start + index) + '">' +
+                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'  + escapeHTML(initials(c.name)) + '</span>' + escapeHTML(c.name) + '</span></td>' +
+                '<td class="ctable__left">' + escapeHTML(c.email) + '</td>' +
+                '<td class="ctable__left">' + escapeHTML(c.phone) + '</td>' +
                 '<td>' + c.orders + '</td>' +
                 '<td>$' + c.spent.toFixed(2) + '</td>' +
                 '<td><span class="badge ' + badge + '">' + c.status + '</span></td>' +
                 '<td>' + c.joined + '</td>' +
-                '<td><button class="icon-action" type="button" aria-label="More options for ' + c.name + '">' +
+                '<td><button class="icon-action" type="button" aria-label="Manage customer ' + escapeHTML(c.name) + '">' +
                 '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>' +
                 '</button></td>' +
                 '</tr>';
@@ -180,6 +198,60 @@
     }
 
     document.getElementById('customerTotal').textContent = customers.length;
+
+    rowsBody.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (!button) return;
+        var row = button.closest('tr[data-customer-index]');
+        if (!row) return;
+        var index = Number(row.getAttribute('data-customer-index'));
+        var customer = customers[index];
+        if (!customer) return;
+
+        var action = prompt(
+            'Manage ' + customer.name + ':\n1. View details\n2. Edit customer\n3. Delete customer\n\nEnter 1, 2, or 3:',
+            '1'
+        );
+        if (action === null) return;
+
+        if (action.trim() === '1') {
+            alert([
+                'Name: ' + customer.name,
+                'Email: ' + customer.email,
+                'Phone: ' + customer.phone,
+                'Orders: ' + customer.orders,
+                'Total spent: ' + '$' + Number(customer.spent).toFixed(2),
+                'Status: ' + customer.status,
+                'Joined: ' + customer.joined
+            ].join('\n'));
+        } else if (action.trim() === '2') {
+            var name = prompt('Customer name:', customer.name);
+            if (name === null || !name.trim()) return;
+            var email = prompt('Customer email:', customer.email);
+            if (email === null || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+                alert('Enter a valid email address.');
+                return;
+            }
+            var phone = prompt('Customer phone:', customer.phone);
+            if (phone === null || !phone.trim()) return;
+            customer.name = name.trim();
+            customer.email = email.trim();
+            customer.phone = phone.trim();
+            saveCustomers();
+            renderRows();
+        } else if (action.trim() === '3') {
+            if (!confirm('Delete ' + customer.name + ' from this browser?')) return;
+            customers.splice(index, 1);
+            totalPages = Math.max(1, Math.ceil(customers.length / PER_PAGE));
+            currentPage = Math.min(currentPage, totalPages);
+            document.getElementById('customerTotal').textContent = customers.length;
+            saveCustomers();
+            goToPage(currentPage);
+        } else {
+            alert('Choose 1, 2, or 3.');
+        }
+    });
+
     goToPage(1);
 
     /* ---------- 3. CUSTOMER GROWTH LINE CHART ---------- */
@@ -277,16 +349,19 @@
 
     document.getElementById('exportCustomers').addEventListener('click', function () {
         var rows = ['Customer,Email,Phone,Total Orders,Total Spent (USD),Status,Joined Date'];
+        function csv(value) {
+            return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+        }
 
         customers.forEach(function (c) {
-            rows.push([c.name, c.email, c.phone, c.orders, c.spent.toFixed(2), c.status, '"' + c.joined + '"'].join(','));
+            rows.push([c.name, c.email, c.phone, c.orders, Number(c.spent).toFixed(2), c.status, c.joined].map(csv).join(','));
         });
 
         var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
         var url = URL.createObjectURL(blob);
         var link = document.createElement('a');
         link.href = url;
-        link.download = 'foodo-customers.csv';
+        link.download = 'adili-customers.csv';
         document.body.appendChild(link);
         link.click();
         link.remove();
