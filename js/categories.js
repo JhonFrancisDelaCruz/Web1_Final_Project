@@ -83,14 +83,14 @@
     /* ---------- 2. TOP SEARCH (filters the cards) ---------- */
 
     var headerSearch = document.getElementById('headerSearch');
-    var cards = track.querySelectorAll('.cat-card');
+    function getCards() { return Array.prototype.slice.call(track.querySelectorAll('.cat-card')); }
     var cardsEmpty = document.getElementById('cardsEmpty');
 
     headerSearch.addEventListener('input', function () {
         var query = headerSearch.value.trim().toLowerCase();
         var shown = 0;
 
-        cards.forEach(function (card) {
+        getCards().forEach(function (card) {
             var match = card.getAttribute('data-name').toLowerCase().indexOf(query) !== -1;
             card.hidden = !match;
             if (match) { shown++; }
@@ -104,7 +104,7 @@
     /* ---------- 3. ALL CATEGORIES TABLE ---------- */
 
     var tbody = document.getElementById('catRows');
-    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));
+    function getRows() { return Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]')); }
     var emptyRow = document.getElementById('catEmpty');
     var tableSearch = document.getElementById('tableSearch');
     var filterStatus = document.getElementById('filterStatus');
@@ -116,7 +116,7 @@
         var sort = sortBy.value;
 
         // 1) order the rows
-        var ordered = rows.slice();
+        var ordered = getRows();
         if (sort === 'az' || sort === 'za') {
             ordered.sort(function (a, b) {
                 var result = a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
