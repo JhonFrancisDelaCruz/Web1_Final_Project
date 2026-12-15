@@ -3,143 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account | Adili System</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+  <meta name="description" content="Explore the Adili System demonstration without registering or providing personal information.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Explore Demo | Adili System</title>
   <link rel="stylesheet" href="../css/auth.css">
 </head>
-
 <body>
   <main class="auth-shell">
     <aside class="visual">
-      <a class="brand" href="landingpage.html">
-        <b>A</b>
-        ADILI SYSTEM
-      </a>
-
+      <a class="brand" href="landingpage.html"><b>A</b> ADILI SYSTEM</a>
       <div>
-        <small>START YOUR NEXT CHAPTER</small>
-        <h1>
-          Build connections.<br>
-          <span>Grow with confidence.</span>
-        </h1>
-        <p>
-          Create your business profile and discover tools that help you
-          make smarter decisions.
-        </p>
+        <small>START EXPLORING</small>
+        <h1>Discover Adili.<br><span>No registration required.</span></h1>
+        <p>Explore the interface and see how the business dashboard is organized.</p>
       </div>
-
       <small>YOUR FUTURE, OUR MISSION.</small>
     </aside>
-
     <section class="panel">
       <a class="back" href="landingpage.html">← Back to home</a>
-
       <div class="card">
-        <small class="eyebrow">GET STARTED FOR FREE</small>
-        <h2>Create your account</h2>
-        <p class="sub">
-          Join the community and start growing your business.
-        </p>
-
-        <form id="signupForm">
-          <div class="grid">
-            <div>
-              <label for="fullName">Full name</label>
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                placeholder="Your full name"
-                autocomplete="name"
-                required
-              >
-            </div>
-
-            <div>
-              <label for="businessName">Business name</label>
-              <input
-                id="businessName"
-                name="businessName"
-                type="text"
-                placeholder="Your business"
-                autocomplete="organization"
-                required
-              >
-            </div>
-          </div>
-
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required
-          >
-
-          <label for="password">Password</label>
-          <div class="pass">
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="At least 8 characters"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-            <button type="button" data-toggle="password">Show</button>
-          </div>
-
-          <label for="confirmPassword">Confirm password</label>
-          <div class="pass">
-            <input
-              id="confirmPassword"
-              name="confirmPassword"
-              type="password"
-              placeholder="Re-enter your password"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-            <button type="button" data-toggle="confirmPassword">Show</button>
-          </div>
-
-          <label class="terms" for="terms">
-            <input id="terms" name="terms" type="checkbox" required>
-            <span>
-              I agree to the
-              <a href="#">Terms of Service</a>
-              and
-              <a href="#">Privacy Policy</a>.
-            </span>
-          </label>
-
-          <button class="submit" type="submit">
-            Create Account <span>→</span>
-          </button>
-
-          <p id="formMessage" role="status" aria-live="polite"></p>
-        </form>
-
-        <p class="switch">
-          Already have an account?
-          <a href="login.html">Sign in</a>
-        </p>
-
-  
+        <small class="eyebrow">OPEN WEBSITE DEMO</small>
+        <h2>Continue without an account</h2>
+        <p class="sub">You do not need to submit your name, email, or password.</p>
+        <div role="note" style="padding:16px;border:1px solid #cbd5ce;border-radius:12px;background:#f4f7f4;color:#26352c;line-height:1.6;margin:20px 0">
+          <strong>Demonstration only</strong><br>
+          This website is a front-end preview. Do not provide real personal information, passwords, or payment details. Registration and account services are not available.
+        </div>
+        <button class="submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
+        <p id="formMessage" role="status" aria-live="polite"></p>
+        <p class="switch"><a href="privacy.html">Privacy information</a> · <a href="terms.html">Terms</a></p>
       </div>
-
-      <footer>© 2026 Adili System. All rights reserved.</footer>
+      <footer>© 2026 Adili System. Website demonstration.</footer>
     </section>
   </main>
-
   <script src="../js/auth.js" defer></script>
 </body>
 </html>
