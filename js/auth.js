@@ -1,71 +1,112 @@
-// Password visibility toggle
-document.querySelectorAll("[data-toggle]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const fieldId = button.dataset.toggle;
-    const passwordField = document.getElementById(fieldId);
+/* Browser-only demo authentication. Accounts stay in this browser. */
+(function () {
+  "use strict";
 
-    if (!passwordField) return;
+  const USERS_KEY = "adili.demo.users";
+  const SESSION_KEY = "adili.demo.session";
 
-    const isHidden = passwordField.type === "password";
-    passwordField.type = isHidden ? "text" : "password";
-    button.textContent = isHidden ? "Hide" : "Show";
-    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
-  });
-});
+  const readUsers = () => {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+    catch (_) { return []; }
+  };
 
-// Form feedback helper
-function showFormMessage(messageText, isError = true) {
-  const messageElement = document.getElementById("formMessage");
-  if (messageElement) {
-    messageElement.textContent = messageText;
-    messageElement.style.color = isError ? "#a33" : "#0a7a3e";
-  }
-}
+  const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
-// Login form
-const loginForm = document.getElementById("loginForm");
-if (loginForm) {
-  loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!loginForm.reportValidity()) return;
-
-    showFormMessage(
-      "Form validated. Connect a secure backend to verify your account.",
-      false
-    );
-  });
-}
-
-// Signup form
-const signupForm = document.getElementById("signupForm");
-if (signupForm) {
-  signupForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!signupForm.reportValidity()) return;
-
-    const password = document.getElementById("password");
-    const confirm = document.getElementById("confirmPassword");
-
-    if (password.value !== confirm.value) {
-      showFormMessage("Passwords do not match. Please try again.");
-      confirm.focus();
-      return;
+  async function hashPassword(password) {
+    // HTTPS deployments support Web Crypto; fallback is only for local demos.
+    if (window.crypto && crypto.subtle) {
+      const bytes = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
+    return "demo:" + btoa(unescape(encodeURIComponent(password)));
+  }
 
-    showFormMessage(
-      "Details validated. Connect a secure backend to create your account.",
-      false
-    );
-  });
-}
+  function showMessage(message, isError) {
+    const target = document.getElementById("formMessage");
+    if (!target) return;
+    target.textContent = message;
+    target.className = isError ? "form-message is-error" : "form-message is-success";
+  }
 
-// Forgot password placeholder
-const forgotLink = document.getElementById("forgotLink");
-if (forgotLink) {
-  forgotLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    showFormMessage("Password recovery requires a connected authentication service.");
+  function startSession(user) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      name: user.name,
+      email: user.email,
+      signedInAt: new Date().toISOString()
+    }));
+    window.location.href = "dashboard.html";
+  }
+
+  document.querySelectorAll("[data-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const field = document.getElementById(button.dataset.toggle);
+      if (!field) return;
+      field.type = field.type === "password" ? "text" : "password";
+      button.textContent = field.type === "password" ? "Show" : "Hide";
+    });
   });
-}
+
+  const signup = document.getElementById("signupForm");
+  if (signup) {
+    signup.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!signup.reportValidity()) return;
+
+      const name = signup.elements.name.value.trim();
+      const email = signup.elements.email.value.trim().toLowerCase();
+      const password = signup.elements.password.value;
+      const confirm = signup.elements.confirmPassword.value;
+
+      if (password.length < 8) return showMessage("Use at least 8 characters for your password.", true);
+      if (password !== confirm) return showMessage("Passwords do not match.", true);
+      if (!signup.elements.terms.checked) return showMessage("Please accept the terms to continue.", true);
+
+      const users = readUsers();
+      if (users.some((user) => user.email === email)) {
+        return showMessage("An account with this email already exists. Please sign in.", true);
+      }
+
+      const user = { name, email, passwordHash: await hashPassword(password), createdAt: new Date().toISOString() };
+      users.push(user);
+      saveUsers(users);
+      startSession(user);
+    });
+  }
+
+  const login = document.getElementById("loginForm");
+  if (login) {
+    login.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!login.reportValidity()) return;
+
+      const email = login.elements.email.value.trim().toLowerCase();
+      const passwordHash = await hashPassword(login.elements.password.value);
+      const user = readUsers().find((item) => item.email === email && item.passwordHash === passwordHash);
+
+      if (!user) return showMessage("Email or password is incorrect. Create a local demo account first.", true);
+      startSession(user);
+    });
+  }
+
+  const demoButton = document.getElementById("demoLogin");
+  if (demoButton) {
+    demoButton.addEventListener("click", () => {
+      startSession({ name: "Demo Business Owner", email: "demo@adili.local" });
+    });
+  }
+
+  const forgot = document.getElementById("forgotLink");
+  if (forgot) {
+    forgot.addEventListener("click", (event) => {
+      event.preventDefault();
+      showMessage("Password reset is unavailable in this offline demo. Create a new demo account with another email.", true);
+    });
+  }
+
+  document.querySelectorAll(".google-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      showMessage("Google sign-in needs a backend and is disabled in this static demo. Use your local account instead.", true);
+    });
+  });
+})();
