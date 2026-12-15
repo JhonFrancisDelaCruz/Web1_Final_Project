@@ -212,6 +212,11 @@
         toast("Product deleted.");
       }
     });
+    document.addEventListener("adili:products-changed", () => {
+      persistTable("productRows");
+      refreshProductStats();
+      toast("Selected products deleted.");
+    });
     refreshProductStats();
   }
 
