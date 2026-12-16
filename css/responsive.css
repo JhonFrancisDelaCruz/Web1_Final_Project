@@ -1,0 +1,349 @@
+/* =====================================================
+   Global responsiveness for Adili System
+   Works with existing design; does not restyle desktop.
+   ===================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Keep grids from forcing page width */
+.layout,
+.main,
+.row,
+.row--a,
+.row--b,
+.row--sales,
+.row--insights,
+.row--tables,
+.kpis,
+.kpis--4,
+.set-grid,
+.msg-grid,
+.feature-layout,
+.table-card,
+.card,
+.set-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tables: allow horizontal scroll inside cards, not the whole page */
+.table-scroll,
+.table-wrap,
+.table-card {
+  max-width: 100%;
+}
+
+.table-scroll,
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  min-width: 520px;
+}
+
+/* ---------- Tablet and below (dashboard app) ---------- */
+@media (max-width: 1024px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 24px;
+  }
+
+  .topbar__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .topbar__actions .btn span {
+    display: none;
+  }
+
+  .topbar__actions .btn {
+    padding-inline: 12px;
+  }
+
+  .topbar__actions .btn--static span {
+    display: inline;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .main {
+    padding: 16px 14px 28px;
+  }
+
+  .topbar {
+    margin-bottom: 16px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  /* Horizontal nav already set in base; improve scroll affordance */
+  .nav:not(.nav--bottom) {
+    scrollbar-width: thin;
+    gap: 0;
+  }
+
+  .nav:not(.nav--bottom)::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .sidebar .brand {
+    font-size: 24px;
+  }
+
+  .set-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Messages: stack panes */
+  .msg-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .msg-side,
+  .msg-list,
+  .msg-chat {
+    max-height: none;
+  }
+
+  .msg-list {
+    max-height: 280px;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar__actions {
+    gap: 8px;
+  }
+
+  .btn,
+  button.btn {
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .btn--static {
+    max-width: 100%;
+  }
+
+  .btn--static span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 46vw;
+    display: inline-block;
+  }
+
+  .card,
+  .set-card,
+  .table-card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .row-line {
+    width: calc(100% - 24px);
+    margin-left: 12px;
+    margin-right: 12px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .tabs {
+    gap: 4px 14px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search input {
+    min-width: 0;
+  }
+
+  /* KPI / list density */
+  .kpi__value,
+  .stat-card strong {
+    font-size: 20px;
+  }
+
+  table {
+    min-width: 480px;
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 10px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .main {
+    padding: 12px 10px 24px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .sidebar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .nav a {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .brand {
+    font-size: 22px !important;
+  }
+
+  .btn--static span {
+    max-width: 40vw;
+  }
+
+  .table-foot {
+    padding: 12px 14px;
+  }
+}
+
+/* ---------- Landing page extra breakpoints ---------- */
+@media (max-width: 1100px) {
+  .feature-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .feature-stack {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-actions .button.button-dark {
+    display: none; /* keep Sign in; Get Started can live in nav/hero */
+  }
+
+  .pricing-grid,
+  .plans,
+  .plan-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .community h2,
+  .section-heading h2 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .subscribe-form input,
+  .subscribe-form button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header .sign-in {
+    display: none;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+}
+
+/* ---------- Auth pages ---------- */
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 72px 16px 40px !important;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .remember {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Safe areas for notched phones */
+@supports (padding: max(0px)) {
+  .main {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  .site-header {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+
+/* Burger menu takes over below 860px — keep sidebar as drawer */
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+}

@@ -325,3 +325,18 @@
         grid-column: 2;
     }
 }
+
+
+@media (max-width: 900px) {
+  .row--sales,
+  .row--insights,
+  .row--tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .row--insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
