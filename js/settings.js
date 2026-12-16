@@ -126,6 +126,15 @@
             var on = sw.getAttribute('aria-checked') !== 'true';
             sw.setAttribute('aria-checked', on ? 'true' : 'false');
             save(key, on ? 'true' : 'false');
+            if (key === 'dark') {
+                try {
+                    sharedPreferences.dark = on;
+                    window.localStorage.setItem('adili.demo.settings', JSON.stringify(sharedPreferences));
+                    document.body.classList.toggle('theme-dark', on);
+                    document.documentElement.classList.toggle('theme-dark', on);
+                    document.documentElement.style.colorScheme = on ? 'dark' : 'light';
+                } catch (e) {}
+            }
         });
     });
 

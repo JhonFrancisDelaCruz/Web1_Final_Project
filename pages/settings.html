@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/settings.css">
   <link rel="stylesheet" href="../css/demo-app.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme-boot.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -73,7 +75,7 @@
                     <h3 class="set-head">Preferences</h3>
 
                     <div class="row-line">
-                        <span id="darkLabel">Dark Mood</span>
+                        <span id="darkLabel">Dark Mode</span>
                         <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="darkLabel" data-key="dark"></button>
                     </div>
 
@@ -118,7 +120,7 @@
                         <span id="twoLabel">Two-Factor Authentication</span>
                         <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="twoLabel" data-key="twofactor" disabled></button>
                     </div>
-                    <button class="row-line row-line--btn row-line--danger" type="button" id="logoutAll" disabled>
+                    <button class="row-line row-line--btn row-line--danger" type="button" id="logoutAll">
                         <span>Logout from All Devices</span>
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                     </button>
@@ -160,6 +162,8 @@
 </div>
 
 <script src="../js/demo-app.js"></script>
+<script src="../js/topbar.js"></script>
+<script src="../js/nav.js"></script>
 <script src="../js/settings.js"></script>
 <script src="../js/logout.js"></script>
 <script src="../js/auth-guard.js" defer></script>

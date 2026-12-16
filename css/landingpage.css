@@ -809,6 +809,60 @@ input {
   }
 }
 
+
+
+/* Collapse header nav a bit earlier on tablets */
+@media (max-width: 820px) {
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    background: transparent;
+  }
+
+  .menu-toggle span {
+    width: 20px;
+    height: 2px;
+    background: #111;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    min-height: auto;
+    padding: 12px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border: 0;
+    border-bottom: 1px solid #bbb;
+    background: #c9cfca;
+    z-index: 30;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 4px;
+  }
+
+  .site-header {
+    position: sticky;
+    flex-wrap: wrap;
+  }
+}
+
 /* Mobile */
 @media (max-width: 680px) {
   .section-wrap {

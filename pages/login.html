@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Preview the Adili System sign-in page. Account authentication is not available in this static demo.">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Sign in to Adili System.">
   <title>Sign In | Adili System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
   <main class="auth-shell">
@@ -25,37 +28,42 @@
       <div class="card">
         <small class="eyebrow">MEMBER ACCESS</small>
         <h2>Sign In</h2>
-        <p class="sub">Welcome back. This form is shown as a design preview.</p>
+        <p class="sub">Welcome back. Enter your credentials to continue.</p>
 
-        <div class="notice" role="note">
-          <strong>Static demo:</strong> These fields are inactive. Do not enter personal information or passwords. Account authentication is not connected.
-        </div>
-
-        <form aria-label="Sign-in form preview">
+        <form id="loginForm" aria-label="Sign-in form" novalidate>
           <label for="loginEmail">Email Address</label>
-          <input id="loginEmail" type="email" placeholder="Enter your email address" disabled>
+          <input id="loginEmail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
 
           <label for="loginPassword">Password</label>
           <div class="pass">
-            <input id="loginPassword" type="password" placeholder="Enter your password" disabled>
-            <button type="button" disabled>Show</button>
+            <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" aria-label="Show password">Show</button>
           </div>
 
           <div class="remember">
-            <label><input type="checkbox" disabled> Remember me</label>
-            <a href="#" aria-disabled="true" tabindex="-1">Forgot password?</a>
+            <label><input id="rememberMe" type="checkbox" checked> Remember me</label>
+            <a href="#" id="forgotLink">Forgot password?</a>
           </div>
-          <button class="submit" type="button" disabled>Sign In <span>→</span></button>
+          <button class="submit" type="submit">Sign In <span>→</span></button>
         </form>
 
         <p class="switch">New to Adili? <a href="signup.html">Create an account</a></p>
-        <button class="submit demo-submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
         <p id="formMessage" role="status" aria-live="polite"></p>
-        <p class="switch"><a href="privacy.html">Privacy information</a> · <a href="terms.html">Terms</a></p>
+        <p class="switch links-row"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
       </div>
-      <footer>© 2026 Adili System. Website demonstration.</footer>
+      <footer>© 2026 Adili System.</footer>
     </section>
   </main>
   <script src="../js/auth.js" defer></script>
+  <script>
+    document.getElementById("forgotLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("formMessage");
+      if (msg) {
+        msg.textContent = "Password reset is not available offline. Create a new account or use your existing password.";
+        msg.style.color = "#6750d8";
+      }
+    });
+  </script>
 </body>
 </html>

@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Preview the Adili System registration page. Account registration is not available in this static demo.">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Create an Adili System account.">
   <title>Sign Up | Adili System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
   <main class="auth-shell">
@@ -25,48 +28,43 @@
       <div class="card">
         <small class="eyebrow">CREATE AN ACCOUNT</small>
         <h2>Sign Up</h2>
-        <p class="sub">Create your profile. This form is shown as a design preview.</p>
+        <p class="sub">Create your profile to access the dashboard.</p>
 
-        <div class="notice" role="note">
-          <strong>Static demo:</strong> These fields are inactive. Do not enter personal information or passwords. Registration is not connected.
-        </div>
-
-        <form aria-label="Sign-up form preview">
+        <form id="signupForm" aria-label="Sign-up form" novalidate>
           <div class="grid">
             <div>
               <label for="firstName">First Name</label>
-              <input id="firstName" type="text" placeholder="First name" disabled>
+              <input id="firstName" name="firstName" type="text" placeholder="First name" autocomplete="given-name" required>
             </div>
             <div>
               <label for="lastName">Last Name</label>
-              <input id="lastName" type="text" placeholder="Last name" disabled>
+              <input id="lastName" name="lastName" type="text" placeholder="Last name" autocomplete="family-name" required>
             </div>
           </div>
 
           <label for="signupEmail">Email Address</label>
-          <input id="signupEmail" type="email" placeholder="Enter your email address" disabled>
+          <input id="signupEmail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
 
           <label for="signupPassword">Password</label>
           <div class="pass">
-            <input id="signupPassword" type="password" placeholder="Create a password" disabled>
-            <button type="button" disabled>Show</button>
+            <input id="signupPassword" name="password" type="password" placeholder="Create a password (min 6 characters)" autocomplete="new-password" minlength="6" required>
+            <button type="button" aria-label="Show password">Show</button>
           </div>
 
           <label for="confirmPassword">Confirm Password</label>
           <div class="pass">
-            <input id="confirmPassword" type="password" placeholder="Confirm your password" disabled>
-            <button type="button" disabled>Show</button>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" minlength="6" required>
+            <button type="button" aria-label="Show password">Show</button>
           </div>
 
-          <label class="terms"><input type="checkbox" disabled> I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Information</a>.</label>
-          <button class="submit" type="button" disabled>Create Account <span>→</span></button>
+          <label class="terms"><input id="agreeTerms" type="checkbox" required> I agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Information</a>.</label>
+          <button class="submit" type="submit">Create Account <span>→</span></button>
         </form>
 
         <p class="switch">Already have an account? <a href="login.html">Sign in</a></p>
-        <button class="submit demo-submit" id="enterDemo" type="button">Continue to Demo <span>→</span></button>
         <p id="formMessage" role="status" aria-live="polite"></p>
       </div>
-      <footer>© 2026 Adili System. Website demonstration.</footer>
+      <footer>© 2026 Adili System.</footer>
     </section>
   </main>
   <script src="../js/auth.js" defer></script>

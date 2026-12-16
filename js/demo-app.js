@@ -53,10 +53,14 @@
   const legacyDark = localStorage.getItem("foodo.dark");
   if (typeof settings.dark !== "boolean" && legacyDark !== null) settings.dark = legacyDark === "true";
   function applyPreferences() {
-    document.body.classList.toggle("theme-dark", settings.dark === true);
+    const dark = settings.dark === true;
+    document.documentElement.classList.toggle("theme-dark", dark);
+    document.body.classList.toggle("theme-dark", dark);
     document.body.classList.toggle("layout-compact", settings.layout === "compact");
+    try { document.documentElement.style.colorScheme = dark ? "dark" : "light"; } catch (e) {}
   }
   applyPreferences();
+  window.adiliToast = toast;
 
   document.querySelectorAll('.switch[data-key="dark"]').forEach(button => {
     button.setAttribute("aria-checked", settings.dark === true ? "true" : "false");
@@ -64,6 +68,7 @@
       settings.dark = button.getAttribute("aria-checked") === "true";
       write("settings", settings);
       applyPreferences();
+  window.adiliToast = toast;
     }).observe(button, { attributes: true, attributeFilter: ["aria-checked"] });
   });
 
@@ -80,6 +85,7 @@
       settings.layout = button.dataset.value;
       write("settings", settings);
       applyPreferences();
+  window.adiliToast = toast;
     });
   }
 
@@ -297,9 +303,7 @@
   }
 
   // Keep the dashboard notification icon responsive in this offline demo.
-  document.querySelectorAll('button[aria-label="Notifications"]').forEach(button => {
-    button.addEventListener("click", () => toast("You are all caught up. Notifications are not connected in this static demo."));
-  });
+  // Notifications UI is handled by topbar.js (dropdown panel).
 
   // The messages page saves full conversation state in js/messages.js.
 

@@ -516,3 +516,14 @@
         max-width: 88%;
     }
 }
+
+
+@media (max-width: 960px) {
+  .msg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .msg-list {
+    max-height: 260px;
+    overflow: auto;
+  }
+}

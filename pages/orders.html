@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/orders.css">
   <link rel="stylesheet" href="../css/demo-app.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/theme-boot.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -59,10 +61,21 @@
                 <button class="tab" type="button" data-filter="canceled" aria-pressed="false">Canceled</button>
             </div>
 
-            <div class="date-range" aria-label="Date range: 1 May 2026 to 25 May 2026">
-                <span class="date-pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><time datetime="2026-05-01">1 May 2026</time></span>
-                <span>To</span>
-                <span class="date-pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><time datetime="2026-05-25">25 May 2026</time></span>
+            <div class="date-range" data-date-range>
+                <button class="date-range__btn" type="button" aria-expanded="false" aria-haspopup="dialog">
+                    <span data-date-label>1 May 2026 - 25 May 2026</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                </button>
+                <div class="date-range__panel" hidden role="dialog" aria-label="Choose date range">
+                    <label>From</label>
+                    <input type="date" data-date-from value="2026-05-01">
+                    <label>To</label>
+                    <input type="date" data-date-to value="2026-05-25">
+                    <div class="date-range__actions">
+                        <button type="button" data-date-cancel>Cancel</button>
+                        <button type="button" class="is-primary" data-date-apply>Apply</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -365,6 +378,8 @@
 </div>
 
 <script src="../js/demo-app.js"></script>
+<script src="../js/topbar.js"></script>
+<script src="../js/nav.js"></script>
 <script src="../js/orders.js"></script>
 <script src="../js/logout.js"></script>
   <script src="../js/auth-guard.js" defer></script>
