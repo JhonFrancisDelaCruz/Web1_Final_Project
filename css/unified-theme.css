@@ -884,3 +884,23 @@ body.theme-light :focus-visible{outline-color:#047857!important}
  .topbar-inner>.adili-wordmark .brand-lockup strong{font-size:29px!important}
  .topbar-inner>.adili-wordmark .brand-lockup small{font-size:7px!important;letter-spacing:1.65px!important}
 }
+
+
+/* Partner workspace premium wordmark */
+.sidebar .brand.adili-wordmark{
+ display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;
+ width:max-content!important;max-width:100%;padding:8px 10px 12px!important;margin:0 0 5px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;text-decoration:none!important;
+ color:var(--text-primary)!important;line-height:1!important;
+}
+.sidebar .brand.adili-wordmark .brand-lockup{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.sidebar .brand.adili-wordmark .brand-lockup strong{
+ color:inherit!important;font-family:"Playfair Display",Georgia,serif!important;font-size:32px!important;
+ font-weight:700!important;letter-spacing:-1.8px!important;line-height:.94!important;
+}
+.sidebar .brand.adili-wordmark .wordmark-period{color:var(--accent-primary)!important}
+.sidebar .brand.adili-wordmark .brand-lockup small{
+ display:block!important;margin:3px 0 0 1px!important;color:var(--text-secondary)!important;
+ font-family:Arial,sans-serif!important;font-size:7px!important;font-weight:700!important;
+ letter-spacing:1.75px!important;line-height:1.2!important;white-space:nowrap;
+}
