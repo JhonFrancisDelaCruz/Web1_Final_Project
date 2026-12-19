@@ -13,11 +13,18 @@
    if(mobile&&nav.parentElement!==document.body)document.body.appendChild(nav);
    else if(!mobile&&nav.parentElement!==headerInner)headerInner.insertBefore(nav,headerInner.querySelector(".header-controls"));
    const open=nav.classList.contains("open")&&mobile;
+   // Move focus out of the drawer before hiding or inerting its descendants.
+   if(mobile&&!open&&nav.contains(document.activeElement)){
+    try{menu.focus({preventScroll:true});}catch(_){menu.focus();}
+   }
    document.body.classList.toggle("market-nav-open",open);
    menu.setAttribute("aria-expanded",String(open));
    menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");
    const icon=menu.querySelector(".mobile-menu-icon");if(icon)icon.textContent="≡";
-   nav.setAttribute("aria-hidden",String(mobile&&!open));
+   const hidden=mobile&&!open;
+   nav.setAttribute("aria-hidden",String(hidden));
+   if(hidden)nav.setAttribute("inert","");
+   else nav.removeAttribute("inert");
   }
   close.addEventListener("click",()=>menu.click());
   backdrop.addEventListener("click",()=>{if(nav.classList.contains("open"))menu.click();});
