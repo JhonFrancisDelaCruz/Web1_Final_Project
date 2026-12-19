@@ -230,3 +230,8 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
 @media(max-width:767px){
  body:not(.market) .main .set-grid,body:not(.market) .main .cust-layout{grid-template-columns:minmax(0,1fr)}
 }
+
+@media(min-width:768px) and (max-width:1023px){
+ body:not(.market) .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0}
+ body:not(.market) .layout>.main{grid-column:1/-1;width:100%;min-width:0}
+}
