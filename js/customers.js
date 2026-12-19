@@ -1,295 +1,72 @@
-/* =====================================================
-   foodo - Customers page (plain JavaScript, no libraries)
-   1. Customer list data (856 customers)
-   2. Table + page buttons (10 customers per page)
-   3. Customer Growth line chart (Monthly / Weekly)
-   4. Export Report (downloads a CSV file)
-   The donut chart on this page is drawn by js/charts.js
-   ===================================================== */
-
-(function () {
-    'use strict';
-
-    var PER_PAGE = 10;
-    var TOTAL_CUSTOMERS = 856;
-    var SVG_NS = 'http://www.w3.org/2000/svg';
-
-    /* ---------- 1. DATA ---------- */
-
-    // The first customers (edit these to change the first page)
-    var firstCustomers = [
-        { name: 'Michael Cruz',   orders: 18, spent: 312, status: 'Active', phone: '+63 923 456 7890' },
-        { name: 'Sarah Lee',      orders: 25, spent: 420, status: 'Active' },
-        { name: 'Daniel Garcia',  orders: 15, spent: 256, status: 'Active' },
-        { name: 'Sophia Miller',  orders: 14, spent: 248, status: 'Active' },
-        { name: 'Liam Anderson',  orders: 14, spent: 248, status: 'Active' },
-        { name: 'Angela Smith',   orders: 12, spent: 198, status: 'Active' },
-        { name: 'Kevin Santos',   orders: 10, spent: 175, status: 'Active' },
-        { name: 'Nicole Reyes',   orders: 8,  spent: 162, status: 'Active' },
-        { name: 'James Wilson',   orders: 6,  spent: 120, status: 'Active' },
-        { name: 'Olivia Brown',   orders: 5,  spent: 96,  status: 'Active' }
-    ];
-
-    // Names used to fill the remaining pages
-    var givenNames = ['Maria', 'Jose', 'Ana', 'Carlo', 'Bianca', 'Miguel', 'Isabel', 'Paolo', 'Katrina', 'Rafael',
-                      'Camille', 'Joshua', 'Patricia', 'Marco', 'Andrea', 'Gabriel', 'Clarisse', 'Dennis', 'Trisha', 'Ethan'];
-    var familyNames = ['Santos', 'Reyes', 'Cruz', 'Bautista', 'Ocampo', 'Garcia', 'Mendoza', 'Torres', 'Flores', 'Ramos',
-                       'Aquino', 'Castillo', 'Villanueva', 'Navarro', 'Domingo', 'Pascual', 'Salazar', 'Lim', 'Tan', 'Dizon'];
-
-    function pad(number, size) {
-        var text = String(number);
-        while (text.length < size) { text = '0' + text; }
-        return text;
-    }
-
-    function formatDate(index) {
-        // newest customer first: May 30, 2026, then one day earlier for each customer
-        var date = new Date(2026, 4, 30 - index);
-        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-
-    function buildCustomers() {
-        var list = [];
-
-        for (var i = 0; i < TOTAL_CUSTOMERS; i++) {
-            var base = firstCustomers[i];
-
-            if (!base) {
-                var given = givenNames[i % givenNames.length];
-                var family = familyNames[(i * 7 + Math.floor(i / 20)) % familyNames.length];
-                var orders = 3 + ((i * 5) % 12);
-                base = {
-                    name: given + ' ' + family,
-                    orders: orders,
-                    spent: orders * 15 + ((i * 3) % 20),
-                    status: i % 9 === 0 ? 'Inactive' : 'Active'
-                };
-            }
-
-            var phone = base.phone ||
-                '+63 9' + pad((i * 37) % 100, 2) + ' ' + pad((i * 53 + 101) % 1000, 3) + ' ' + pad((i * 719 + 1234) % 10000, 4);
-
-            list.push({
-                name: base.name,
-                email: base.name.toLowerCase().replace(/[^a-z]/g, '') + '@gmail.com',
-                phone: phone,
-                orders: base.orders,
-                spent: base.spent,
-                status: base.status,
-                joined: formatDate(i)
-            });
-        }
-        return list;
-    }
-
-    var customers = buildCustomers();
-
-    /* ---------- 2. TABLE + PAGE BUTTONS ---------- */
-
-    var rowsBody = document.getElementById('customerRows');
-    var showingText = document.getElementById('customerShowing');
-    var pager = document.getElementById('pager');
-    var totalPages = Math.ceil(customers.length / PER_PAGE);
-    var currentPage = 1;
-
-    function initials(name) {
-        return name.split(' ').map(function (part) { return part.charAt(0); }).join('').slice(0, 2).toUpperCase();
-    }
-
-    function renderRows() {
-        var start = (currentPage - 1) * PER_PAGE;
-        var pageItems = customers.slice(start, start + PER_PAGE);
-
-        rowsBody.innerHTML = pageItems.map(function (c) {
-            var badge = c.status === 'Active' ? 'badge--active' : 'badge--inactive';
-            return '<tr>' +
-                '<td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">' + initials(c.name) + '</span>' + c.name + '</span></td>' +
-                '<td class="ctable__left">' + c.email + '</td>' +
-                '<td class="ctable__left">' + c.phone + '</td>' +
-                '<td>' + c.orders + '</td>' +
-                '<td>₱' + c.spent.toFixed(2) + '</td>' +
-                '<td><span class="badge ' + badge + '">' + c.status + '</span></td>' +
-                '<td>' + c.joined + '</td>' +
-                '<td><button class="icon-action" type="button" aria-label="More options for ' + c.name + '">' +
-                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>' +
-                '</button></td>' +
-                '</tr>';
-        }).join('');
-
-        showingText.textContent = 'Showing ' + (start + 1) + ' to ' + (start + pageItems.length) +
-            ' of ' + customers.length + ' customers';
-    }
-
-    // Which page numbers to show: 1 2 3 4 5 ... 86 (the window moves with the current page)
-    function pageNumbers() {
-        if (totalPages <= 7) {
-            var all = [];
-            for (var n = 1; n <= totalPages; n++) { all.push(n); }
-            return all;
-        }
-
-        var from = Math.max(2, currentPage - 1);
-        var to = Math.min(totalPages - 1, currentPage + 1);
-        if (currentPage <= 3) { from = 2; to = 5; }
-        if (currentPage >= totalPages - 2) { from = totalPages - 4; to = totalPages - 1; }
-
-        var numbers = [1];
-        if (from > 2) { numbers.push('...'); }
-        for (var p = from; p <= to; p++) { numbers.push(p); }
-        if (to < totalPages - 1) { numbers.push('...'); }
-        numbers.push(totalPages);
-        return numbers;
-    }
-
-    function renderPager() {
-        pager.innerHTML = '';
-
-        function addButton(label, page, extraClass, ariaLabel) {
-            var button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = label;
-            if (ariaLabel) { button.setAttribute('aria-label', ariaLabel); }
-            if (extraClass) { button.className = extraClass; }
-            if (page < 1 || page > totalPages) { button.disabled = true; }
-            if (page === currentPage && extraClass === 'is-active') { button.setAttribute('aria-current', 'page'); }
-            button.addEventListener('click', function () { goToPage(page); });
-            pager.appendChild(button);
-        }
-
-        addButton('\u2039', currentPage - 1, '', 'Previous page');
-
-        pageNumbers().forEach(function (n) {
-            if (n === '...') {
-                var dots = document.createElement('span');
-                dots.className = 'pager__dots';
-                dots.textContent = '\u2026';
-                pager.appendChild(dots);
-            } else {
-                addButton(String(n), n, n === currentPage ? 'is-active' : '', 'Page ' + n);
-            }
-        });
-
-        addButton('\u203A', currentPage + 1, '', 'Next page');
-    }
-
-    function goToPage(page) {
-        if (page < 1 || page > totalPages) { return; }
-        currentPage = page;
-        renderRows();
-        renderPager();
-    }
-
-    document.getElementById('customerTotal').textContent = customers.length;
-    goToPage(1);
-
-    /* ---------- 3. CUSTOMER GROWTH LINE CHART ---------- */
-
-    // Each set: x labels, the numbers, how many dots per label, and the y-axis (max + step)
-    var growthSets = {
-        monthly: {
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-            values: [250, 370, 420, 500, 590, 620, 690, 770, 830, 930, 975, 1000],
-            perLabel: 2, max: 1000, step: 250
-        },
-        weekly: {
-            labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8'],
-            values: [60, 85, 110, 95, 140, 170, 160, 210],
-            perLabel: 1, max: 250, step: 50
-        }
-    };
-
-    var growthBox = document.getElementById('growthChart');
-    var growthSelect = document.getElementById('growthPeriod');
-
-    function svgEl(name, attrs) {
-        var el = document.createElementNS(SVG_NS, name);
-        for (var key in attrs) { el.setAttribute(key, attrs[key]); }
-        return el;
-    }
-
-    function formatTick(n) {
-        return n >= 1000 ? (n / 1000) + 'k' : String(n);
-    }
-
-    function drawGrowth() {
-        var set = growthSets[growthSelect.value];
-        var W = Math.max(growthBox.clientWidth, 220);
-        var H = 170;
-        var padL = 34, padR = 10, padT = 8, padB = 24;
-        var plotW = W - padL - padR;
-        var plotH = H - padT - padB;
-
-        function xAt(i) { return padL + (i + 0.5) * (plotW / set.values.length); }
-        function yAt(v) { return padT + plotH - (v / set.max) * plotH; }
-
-        var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H, width: W, height: H,
-            role: 'img', 'aria-label': 'Line chart of customer growth'
-        });
-
-        // grid lines + y labels
-        for (var v = 0; v <= set.max; v += set.step) {
-            svg.appendChild(svgEl('line', { x1: padL, x2: W - padR, y1: yAt(v), y2: yAt(v), 'class': 'growth-grid' }));
-            var yText = svgEl('text', { x: padL - 8, y: yAt(v) + 3, 'text-anchor': 'end', 'class': 'axis-label' });
-            yText.textContent = formatTick(v);
-            svg.appendChild(yText);
-        }
-
-        // x labels (centered under their dots)
-        set.labels.forEach(function (label, j) {
-            var firstDot = j * set.perLabel;
-            var center = (xAt(firstDot) + xAt(firstDot + set.perLabel - 1)) / 2;
-            var xText = svgEl('text', { x: center, y: H - 6, 'text-anchor': 'middle', 'class': 'axis-label' });
-            xText.textContent = label;
-            svg.appendChild(xText);
-        });
-
-        // line
-        var points = set.values.map(function (value, i) { return xAt(i) + ',' + yAt(value); }).join(' ');
-        svg.appendChild(svgEl('polyline', { points: points, 'class': 'growth-line' }));
-
-        // dots (hover to see the number)
-        set.values.forEach(function (value, i) {
-            var dot = svgEl('circle', { cx: xAt(i), cy: yAt(value), r: 3, fill: '#fff', stroke: '#4b3be8', 'stroke-width': 1.5 });
-            var tip = svgEl('title', {});
-            tip.textContent = value + ' customers';
-            dot.appendChild(tip);
-            svg.appendChild(dot);
-        });
-
-        growthBox.innerHTML = '';
-        growthBox.appendChild(svg);
-    }
-
-    growthSelect.addEventListener('change', drawGrowth);
-
-    var lastWidth = 0;
-    window.addEventListener('resize', function () {
-        if (growthBox.clientWidth !== lastWidth) {
-            lastWidth = growthBox.clientWidth;
-            drawGrowth();
-        }
+/* Customer insights derived only from orders recorded in this browser. */
+(() => {
+  "use strict";
+  const readOrders = () => {
+    try { const value = JSON.parse(localStorage.getItem("adili.orders") || "[]"); return Array.isArray(value) ? value : []; }
+    catch (error) { return []; }
+  };
+  const money = value => "₱" + Number(value || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dateValue = value => { const date = new Date(value); return Number.isNaN(date.getTime()) ? null : date; };
+  const initials = name => String(name || "Customer").split(/\s+/).map(part => part[0] || "").join("").slice(0,2).toUpperCase();
+  let customers = [];
+  let page = 1;
+  const pageSize = 10;
+  const rows = document.getElementById("customerRows");
+  const pager = document.getElementById("pager");
+  const search = document.getElementById("customerSearch");
+  const build = () => {
+    const map = new Map();
+    readOrders().filter(order => String(order.status || "").toLowerCase() !== "cancelled").forEach(order => {
+      const name = String(order.customer || "").trim();
+      if (!name) return;
+      const phone = String(order.phone || "").trim();
+      const key = (name + "|" + phone).toLowerCase();
+      if (!map.has(key)) map.set(key, { name, phone, email: "—", orders: 0, spent: 0, first: null, last: null });
+      const item = map.get(key);
+      item.orders += 1;
+      item.spent += Number(order.total) || 0;
+      const date = dateValue(order.date);
+      if (date && (!item.first || date < item.first)) item.first = date;
+      if (date && (!item.last || date > item.last)) item.last = date;
     });
-    lastWidth = growthBox.clientWidth;
-    drawGrowth();
-
-    /* ---------- 4. EXPORT REPORT (downloads a CSV file) ---------- */
-
-    document.getElementById('exportCustomers').addEventListener('click', function () {
-        var rows = ['Customer,Email,Phone,Total Orders,Total Spent (USD),Status,Joined Date'];
-
-        customers.forEach(function (c) {
-            rows.push([c.name, c.email, c.phone, c.orders, c.spent.toFixed(2), c.status, '"' + c.joined + '"'].join(','));
-        });
-
-        var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = 'foodo-customers.csv';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-    });
+    customers = Array.from(map.values()).sort((a,b) => b.spent - a.spent);
+  };
+  const render = () => {
+    build();
+    const query = (search && search.value || "").trim().toLowerCase();
+    const filtered = customers.filter(item => [item.name,item.phone,item.email].join(" ").toLowerCase().includes(query));
+    const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    page = Math.min(page, pages);
+    const start = (page - 1) * pageSize;
+    const visible = filtered.slice(start, start + pageSize);
+    if (rows) rows.innerHTML = visible.map(item => '<tr><td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span>'+esc(item.name)+'</span></td><td class="ctable__left">—</td><td class="ctable__left">'+esc(item.phone || "—")+'</td><td>'+item.orders+'</td><td>'+money(item.spent)+'</td><td><span class="badge badge--active">Active</span></td><td>'+(item.first ? esc(item.first.toLocaleDateString("en-PH")) : "—")+'</td><td>—</td></tr>').join("") || '<tr><td colspan="8" class="empty">No customer orders have been recorded in this browser yet.</td></tr>';
+    const total = document.getElementById("customerTotal");
+    const showing = document.getElementById("customerShowing");
+    if (total) total.textContent = String(filtered.length);
+    if (showing) showing.textContent = filtered.length ? 'Showing ' + (start+1) + ' to ' + (start+visible.length) + ' of ' + filtered.length + ' customers' : 'No customer records found';
+    if (pager) pager.innerHTML = pages > 1 ? '<button type="button" data-page="prev" aria-label="Previous page">Previous</button><span>Page '+page+' of '+pages+'</span><button type="button" data-page="next" aria-label="Next page">Next</button>' : "";
+    const values = [customers.length, customers.filter(x=>x.orders===1).length, customers.filter(x=>x.orders>1).length, customers.filter(x=>x.orders>=5).length];
+    document.querySelectorAll(".kpi__value").forEach((node,i)=>{if(i<4)node.textContent=String(values[i]);});
+    const returning = values[2], fresh = values[1], legend = document.getElementById("customerLegend");
+    if (legend) legend.innerHTML = customers.length ? '<li data-value="'+returning+'" style="--dot:#10B981"><span class="legend__name">Returning</span><span>'+returning+'</span></li><li data-value="'+fresh+'" style="--dot:#F59E0B"><span class="legend__name">New</span><span>'+fresh+'</span></li>' : '<li class="empty">No customer data yet.</li>';
+    const donut = document.querySelector('[data-legend="customerLegend"]');
+    if (donut) { donut.setAttribute("data-center-value",String(customers.length)); donut.setAttribute("data-center-label","Customers"); }
+    const spend = document.querySelector(".spend-list");
+    if (spend) spend.innerHTML = customers.slice(0,5).map(item=>'<li><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span><span class="spend-name">'+esc(item.name)+'</span><span class="spend-bar" aria-hidden="true"><span style="width:'+Math.round(item.spent/(customers[0]?.spent||1)*100)+'%"></span></span><span class="spend-amount">'+money(item.spent)+'</span></li>').join("") || '<li class="empty">No customer spending recorded yet.</li>';
+    const growth = document.getElementById("growthChart");
+    if (growth) growth.textContent = customers.length ? "Customer totals are based on saved orders. Historical growth will appear as more dated orders are recorded." : "Customer growth will appear after orders are recorded.";
+  };
+  if (search) search.addEventListener("input",()=>{page=1;render();});
+  if (pager) pager.addEventListener("click",event=>{const button=event.target.closest("[data-page]");if(!button)return;const pages=Math.max(1,Math.ceil(customers.length/pageSize));page=button.dataset.page==="next"?Math.min(pages,page+1):Math.max(1,page-1);render();});
+  const exportButton=document.getElementById("exportCustomers");
+  if(exportButton)exportButton.addEventListener("click",()=>{
+    build();
+    const lines=[["Customer","Phone","Total Orders","Total Spent PHP","First Order"].join(",")].concat(customers.map(item=>[item.name,item.phone,item.orders,item.spent.toFixed(2),item.first?item.first.toISOString():""].map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")));
+    const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download="adili-customers.csv";link.click();URL.revokeObjectURL(url);
+  });
+  window.addEventListener("storage",event=>{if(event.key==="adili.orders")render();});
+  const period=document.getElementById("growthPeriod");if(period)period.addEventListener("change",render);
+  render();
 })();
