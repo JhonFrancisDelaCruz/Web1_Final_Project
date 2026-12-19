@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   function readShared() {
-    try { return JSON.parse(localStorage.getItem('adili.demo.settings') || '{}') || {}; }
+    try { return JSON.parse(localStorage.getItem('adili.settings') || '{}') || {}; }
     catch (e) { return {}; }
   }
   function writeShared(value) {
-    try { localStorage.setItem('adili.demo.settings', JSON.stringify(value)); } catch (e) {}
+    try { localStorage.setItem('adili.settings', JSON.stringify(value)); } catch (e) {}
   }
   function load(key, fallback) {
     try {
