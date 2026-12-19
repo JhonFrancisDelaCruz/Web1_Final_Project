@@ -347,3 +347,21 @@ table {
     height: 100dvh !important;
   }
 }
+
+/* Auth responsive composition override (after shared responsive rules). */
+@media(max-width:900px) {
+  .auth-shell { grid-template-columns:minmax(0,1fr)!important; }
+  .auth-shell .visual { display:flex!important; min-height:230px; padding:24px clamp(22px,6vw,42px); gap:20px; }
+  .auth-shell .visual>div { margin:0; padding:18px 0 8px; }
+  .auth-shell .visual h1 { font-size:clamp(34px,7vw,48px); }
+  .auth-shell .visual>small:last-child { display:none; }
+  .auth-shell .panel { min-height:auto; padding:76px 22px 54px; }
+  .auth-shell .back { top:25px; left:24px; }
+  .auth-shell .panel footer { position:static; margin-top:26px; }
+}
+@media(max-width:520px) {
+  .auth-shell .visual { min-height:205px; }
+  .auth-shell .visual h1 { font-size:36px; }
+  .auth-shell .panel { padding:68px 16px 32px; }
+  .auth-shell .card { padding:24px 20px!important; }
+}
