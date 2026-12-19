@@ -1108,3 +1108,45 @@ body { overflow-x: clip; }
   body.market .topbar .cart-trigger { font-size:11px!important; padding-inline:7px!important; }
   body.market .topbar .brand-mark { width:30px!important; height:30px!important; }
 }
+
+
+/* Mobile form polish: transparent field wrappers and more compact controls. */
+@media (max-width: 767px) {
+  body:not(.market) .main :is(
+    .form-field, .form-group, .field-group, .input-wrap, .input-wrapper,
+    .field-wrap, .field-row, .form-row, .filter-field, .search-field
+  ) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body:not(.market) .main :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+    select, textarea
+  ) {
+    min-height: 36px !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    border-radius: 8px !important;
+  }
+
+  body:not(.market) .main textarea {
+    min-height: 76px !important;
+  }
+
+  body.market :is(.search-field, .filter-field, .form-field, .form-group, .input-wrap, .input-wrapper) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.market :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    min-height: 38px !important;
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+  }
+}
