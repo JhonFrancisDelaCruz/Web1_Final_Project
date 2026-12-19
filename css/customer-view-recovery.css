@@ -190,3 +190,44 @@ body:not(.market) .hero-note { color: #fff !important; }
 @media (max-width: 560px) {
   body:not(.market) .entry-hero-visual > img { height: 250px !important; min-height: 250px !important; }
 }
+
+
+/* Keep the customer landing photo visible regardless of the active theme or body state. */
+.entry-hero-visual,
+.entry-hero .entry-hero-visual {
+  display: block !important;
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 260px !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.entry-hero-visual img,
+.entry-hero .entry-hero-visual img {
+  display: block !important;
+  width: 100% !important;
+  height: clamp(260px, 34vw, 440px) !important;
+  min-height: 260px !important;
+  object-fit: cover !important;
+  object-position: center 52% !important;
+  border-radius: 24px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+[data-theme="light"] .entry-hero-visual img,
+:root[data-theme="light"] .entry-hero-visual img {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+@media (max-width: 900px) {
+  .entry-hero-visual img { height: 340px !important; }
+}
+@media (max-width: 560px) {
+  .entry-hero-visual, .entry-hero .entry-hero-visual { min-height: 250px !important; }
+  .entry-hero-visual img { height: 250px !important; min-height: 250px !important; }
+}
