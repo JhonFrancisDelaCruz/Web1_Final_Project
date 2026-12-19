@@ -29,7 +29,7 @@
         status: status,
         tone: normalized === 'completed' || normalized === 'delivered' ? 'success' :
           normalized === 'cancelled' || normalized === 'canceled' ? 'neutral' : 'warning',
-        icon: '🧾'
+        icon: 'receipt'
       };
     });
   }
@@ -188,8 +188,10 @@
     if (!recentOrders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
     recentOrders.forEach(function (order) {
       var item = el('li', 'order-item');
-      var thumb = el('span', 'thumb', order.icon);
+      var thumb = el('span', 'thumb');
       thumb.setAttribute('aria-hidden', 'true');
+      var orderIcon = window.AdiliComponents && window.AdiliComponents.icon ? window.AdiliComponents.icon(order.icon, 20) : '';
+      thumb.innerHTML = orderIcon;
       var details = el('div', 'order-item__details');
       details.appendChild(el('strong', 'order-item__name', order.name));
       details.appendChild(el('span', 'order-item__meta', order.id + ' · ' + order.item));
