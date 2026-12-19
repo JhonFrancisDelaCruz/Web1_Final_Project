@@ -1,0 +1,39 @@
+/* Final accessibility and layout corrections for Adili storefront and partner workspace. */
+@media(max-width:900px){
+  #mobileMenu.mobile-menu{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;border:1px solid rgba(156,163,175,.35)!important;border-radius:10px!important;line-height:1!important;font-size:0!important;overflow:hidden}
+  #mobileMenu.mobile-menu span{display:block!important;width:20px!important;height:20px!important;font-size:0!important;line-height:20px!important;text-align:center}
+  #mobileMenu.mobile-menu span::before{content:"≡";display:block;font-size:25px;line-height:20px;font-weight:500}
+  #mobileMenu.mobile-menu[aria-expanded="true"] span::before{content:"×";font-size:27px;line-height:18px}
+  #mobileMenu.mobile-menu[aria-expanded="true"] span{font-size:0!important}
+  body.market-nav-open::before{background:rgba(0,0,0,.5)!important;z-index:40!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .topbar > .topbar-inner > #mainNav.main-nav{z-index:50!important;background:#0E1512!important;filter:none!important;-webkit-filter:none!important;opacity:1!important}
+  [data-theme="light"] .topbar > .topbar-inner > #mainNav.main-nav{background:#FAF8F5!important}
+  .topbar .main-nav-links>a{font-size:1.125rem!important;font-weight:500!important;color:#F9FAFB!important}
+  .topbar .main-nav-links::before{color:#9CA3AF!important}
+  .topbar .nav-actions>#signOutButton,.topbar .nav-actions>#signOutButton:hover,.topbar .nav-actions>#signOutButton:focus-visible{color:#FFFFFF!important}
+  .search-panel .search-field input[name="q"],.search-panel input[aria-label="Search restaurants or dishes"]{font-size:.9rem!important;padding-left:36px!important;padding-right:12px!important;min-width:0!important}
+}
+:root:not([data-theme="light"]){
+  body :is(input,select,textarea,.search input,.search-field,.filter-control){background:#161F1B!important;color:#F9FAFB!important;border:1px solid rgba(255,255,255,.14)!important}
+  body :is(input,textarea,select)::placeholder{color:#9CA3AF!important;opacity:1}
+  .message-conversation{background:#161F1B!important;color:#9CA3AF!important}
+  .message-conversation:has(.empty),.message-conversation .empty,.message-empty,.conversation-empty{background:#161F1B!important;color:#9CA3AF!important}
+  .message-thread,.message-thread.is-active{background:#176B4B!important;color:#FFFFFF!important}
+  .message-thread :is(strong,b,p,small,.preview,.message-preview){color:#FFFFFF!important}
+  .message-thread :is(.text-muted,.preview,.message-preview,small){color:rgba(255,255,255,.85)!important}
+  .category-legend,.legend,.legend__name,.category-label,.category-name{color:#E5E7EB!important}
+  .profile-add,#addProfile{color:#34D399!important}
+  .set-card,.set-card--head{background:#161F1B!important;color:#F9FAFB!important}
+  .set-head{background:#161F1B!important;color:#F9FAFB!important}
+  .row-line,.row-line--btn{background:transparent!important;color:#F9FAFB!important}
+  .row-line a,.set-card a{color:#F9FAFB}
+  .status.pending,.status.preparing,.badge--pending{background:rgba(245,158,11,.16)!important;color:#FBBF24!important;border-color:rgba(245,158,11,.25)!important}
+  .status.ready,.status.completed,.status.confirmed,.badge--ready,.badge--delivered{background:rgba(16,185,129,.16)!important;color:#34D399!important;border-color:rgba(16,185,129,.25)!important}
+  .status.cancelled,.status.canceled,.badge--canceled{background:rgba(248,113,113,.15)!important;color:#FCA5A5!important;border-color:rgba(248,113,113,.24)!important}
+}
+.row--insights{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important}
+.row--insights :is(.rank-info strong,.status__name,.rank-info,.status__body){min-width:0}
+.row--insights :is(.rank-info strong,.status__name){white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+#ownerMenuRows td:first-child strong,#ownerMenuRows td:first-child small{display:block!important}
+#orderRows td:nth-child(3)>strong,#orderRows td:nth-child(3)>.order-restaurant-name{display:block!important}
+#orderRows .order-items-detail{display:block!important;margin-top:4px}
