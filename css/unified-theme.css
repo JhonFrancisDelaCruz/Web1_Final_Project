@@ -132,3 +132,13 @@ body .cart-trigger{display:inline-flex!important;background:var(--bg-surface)!im
 body .cart-trigger #cartBadge,body .cart-trigger span{background:var(--accent-primary)!important;color:#FFFFFF!important}
 body.layout-compact :is(.card,.set-card,.table-card){padding-top:14px;padding-bottom:14px}
 body.layout-compact .main{gap:12px}
+
+:root,[data-theme="dark"],:root[data-theme="light"]{
+ --ink:var(--text-primary);--muted:var(--text-secondary);--border:var(--border-subtle);
+ --sidebar:var(--bg-surface);--sidebar-line:var(--border-subtle);
+ --green:var(--accent-primary);--purple:var(--accent-primary);--purple-soft:var(--accent-gold);
+ --ui-surface:var(--bg-surface);--ui-bg:var(--bg-canvas);--ui-text:var(--text-primary);
+ --ui-muted:var(--text-secondary);--ui-border:var(--border-subtle);
+}
+:focus-visible{outline-color:var(--accent-primary)!important}
+.sidebar :focus-visible{outline-color:var(--accent-primary)!important}
