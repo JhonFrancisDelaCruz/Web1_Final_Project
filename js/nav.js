@@ -33,6 +33,25 @@
     topbar.insertBefore(burger, topbar.firstChild);
   }
 
+
+  // Compact role switcher keeps the diner, restaurant-owner and platform-admin
+  // preview views reachable from every workspace screen.
+  if (!topbar.querySelector(".demo-workspace-switcher")) {
+    const wrap = document.createElement("label");
+    wrap.className = "demo-workspace-switcher";
+    wrap.innerHTML = '<span>Demo View</span><select aria-label="Switch Adili demo view"><option value="diner">Diner</option><option value="partner">Restaurant Owner</option><option value="admin">Admin</option></select>';
+    const select = wrap.querySelector("select");
+    select.value = document.body.classList.contains("admin-operations") ? "admin" : "partner";
+    select.addEventListener("change", () => {
+      const role = select.value;
+      try { localStorage.setItem("adili.demoRole", role); } catch (error) {}
+      if (role === "diner") window.location.href = "../index.html";
+      else if (role === "partner") window.location.href = "dashboard.html";
+      else window.location.href = "admin-restaurants.html";
+    });
+    topbar.appendChild(wrap);
+  }
+
   if (!sidebar.id) sidebar.id = "app-sidebar";
 
   const mq = window.matchMedia("(max-width: 860px)");
