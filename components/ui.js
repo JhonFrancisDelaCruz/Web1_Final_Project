@@ -2,6 +2,8 @@
 (()=>{'use strict';
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const money=value=>'₱'+Number(value||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const formatDateTime=value=>{if(value==null||value==='')return '—';let date=new Date(value);if(Number.isNaN(date.getTime())){const parsed=String(value).trim().match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})(?:\\s+(.*))?$/);if(parsed){date=new Date(Number(parsed[3]),Number(parsed[1])-1,Number(parsed[2]));if(parsed[4]){const time=new Date('1/1/2000 '+parsed[4]);if(!Number.isNaN(time.getTime()))date.setHours(time.getHours(),time.getMinutes());}}}if(Number.isNaN(date.getTime()))return String(value);return new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Manila'}).format(date).replace(/, (?=\\d{1,2}:)/,'');};
+const formatDate=value=>{if(value==null||value==='')return '—';let date=new Date(value);if(Number.isNaN(date.getTime()))return String(value);return new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Manila'}).format(date);};
 const read=(key,fallback=[])=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value==null?fallback:value}catch(error){return fallback}};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(error){toast('Unable to save changes. Check your available storage space.','error');return false}};
 function toast(message,type='success'){
@@ -19,5 +21,5 @@ function openDialog({id='adiliDialog',title,content='',submitLabel='Save',onSubm
  document.getElementById(id)?.remove();const dialog=document.createElement('dialog');dialog.id=id;dialog.className='adili-dialog';dialog.innerHTML='<form method="dialog" class="adili-dialog__panel"><button type="button" class="adili-dialog__close" aria-label="Close dialog">×</button><h2>'+escapeHTML(title||'Edit details')+'</h2><div class="adili-dialog__content">'+content+'</div><div class="adili-dialog__actions"><button type="button" class="btn btn-outline" data-cancel>Cancel</button><button type="submit" class="btn btn-primary">'+escapeHTML(submitLabel)+'</button></div></form>';
  document.body.append(dialog);const form=dialog.querySelector('form');const close=()=>dialog.close();dialog.querySelector('.adili-dialog__close').addEventListener('click',close);dialog.querySelector('[data-cancel]').addEventListener('click',close);form.addEventListener('submit',event=>{event.preventDefault();if(onSubmit?.(new FormData(form),form)!==false)dialog.close()});dialog.addEventListener('click',event=>{if(event.target===dialog)close()});dialog.showModal();return dialog;
 }
-window.AdiliComponents=Object.assign(window.AdiliComponents||{},{escapeHTML,money,read,write,toast,emptyState,iconButton,openDialog});
+window.AdiliComponents=Object.assign(window.AdiliComponents||{},{escapeHTML,money,formatDateTime,formatDate,read,write,toast,emptyState,iconButton,openDialog});
 })();
