@@ -8,12 +8,29 @@
   var svgNS = 'http://www.w3.org/2000/svg';
   var palette = ['#c5a46d', '#526d82', '#829b8a', '#d7b985'];
 
-  var orders = [
-    { id: '#AD-1048', name: 'Maria Santos', item: 'Chicken Inasal', amount: 485, status: 'Completed', tone: 'success', icon: '🍗' },
-    { id: '#AD-1047', name: 'John Reyes', item: 'Beef Burger', amount: 320, status: 'Preparing', tone: 'warning', icon: '🍔' },
-    { id: '#AD-1046', name: 'Angela Cruz', item: 'Iced Coffee', amount: 180, status: 'Completed', tone: 'success', icon: '☕' },
-    { id: '#AD-1045', name: 'Mark Garcia', item: 'Pasta Alfredo', amount: 390, status: 'Pending', tone: 'neutral', icon: '🍝' }
-  ];
+  function readMarketplaceOrders() {
+    try {
+      var value = JSON.parse(localStorage.getItem('adili.orders') || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch (error) { return []; }
+  }
+  function mapMarketplaceOrders(items) {
+    return items.slice(0, 6).map(function (order) {
+      var status = String(order.status || 'Pending');
+      var normalized = status.toLowerCase();
+      return {
+        id: order.id || 'Order',
+        name: order.customer || 'Customer',
+        item: order.items || 'Order details unavailable',
+        amount: Number(order.total) || 0,
+        status: status,
+        tone: normalized === 'completed' || normalized === 'delivered' ? 'success' :
+          normalized === 'cancelled' || normalized === 'canceled' ? 'neutral' : 'warning',
+        icon: '🧾'
+      };
+    });
+  }
+  var orders = mapMarketplaceOrders(readMarketplaceOrders());
   var bestItems = [
     { name: 'Chicken Inasal', count: 284, share: 92, icon: '🍗' },
     { name: 'Beef Burger', count: 236, share: 76, icon: '🍔' },
@@ -234,7 +251,7 @@
     });
   }
 
-  function setupExport() {
+  window.addEventListener('storage', function (event) {\n    if (event.key === 'adili.orders') { orders = mapMarketplaceOrders(readMarketplaceOrders()); renderOrders(); }\n  });\n\n  function setupExport() {
     var button = document.getElementById('btnExport');
     if (!button) return;
     button.addEventListener('click', function () {
