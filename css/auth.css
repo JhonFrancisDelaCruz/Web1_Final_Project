@@ -716,3 +716,77 @@ body.theme-dark.login-page .links-row a { color:#aeb8c0; }
 @media(prefers-reduced-motion:reduce) {
   .login-page *,.login-page *::before,.login-page *::after { transition:none!important;animation:none!important; }
 }
+
+
+/* =========================================================
+   ADILI — SITE-WIDE BUTTON INTERACTIONS
+   Consistent luxury micro-interactions; preserves existing button colors.
+   ========================================================= */
+:where(button, input[type='button'], input[type='submit'], input[type='reset'], [role='button'], a.btn, a.button, a[class*='btn-']) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:where(button, input[type='button'], input[type='submit'], input[type='reset'], [role='button'], a.btn, a.button, a[class*='btn-']) {
+  transition: transform .22s cubic-bezier(.2,.75,.25,1),
+    box-shadow .22s ease, filter .22s ease, border-color .22s ease,
+    background-color .22s ease, color .22s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+:where(button:not(:disabled), input[type='button']:not(:disabled), input[type='submit']:not(:disabled), input[type='reset']:not(:disabled), [role='button']:not([aria-disabled='true']), a.btn, a.button, a[class*='btn-']) {
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:where(button:not(:disabled), input[type='button']:not(:disabled), input[type='submit']:not(:disabled), input[type='reset']:not(:disabled), [role='button']:not([aria-disabled='true']), a.btn, a.button, a[class*='btn-']):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.045);
+  box-shadow: 0 8px 20px rgba(22, 32, 46, .12);
+}
+:where(button:not(:disabled), input[type='button']:not(:disabled), input[type='submit']:not(:disabled), input[type='reset']:not(:disabled), [role='button']:not([aria-disabled='true']), a.btn, a.button, a[class*='btn-']):active {
+  transform: translateY(0) scale(.975);
+  filter: brightness(.97);
+  box-shadow: 0 2px 7px rgba(22, 32, 46, .12);
+}
+:where(button:focus-visible, input[type='button']:focus-visible, input[type='submit']:focus-visible, input[type='reset']:focus-visible, [role='button']:focus-visible, a.btn:focus-visible, a.button:focus-visible, a[class*='btn-']:focus-visible) {
+  outline: 2px solid #c6a66d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(198, 166, 109, .18);
+}
+:where(button:disabled, input[type='button']:disabled, input[type='submit']:disabled, input[type='reset']:disabled, [role='button'][aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: .58;
+  filter: saturate(.65);
+  transform: none;
+  box-shadow: none;
+}
+/* Gentle icon feedback without shifting button labels. */
+:where(button, a, [role='button']) > :where(svg, .icon, i, .fa, .fas, .far) {
+  transition: transform .22s cubic-bezier(.2,.75,.25,1);
+}
+:where(button:not(:disabled), a.btn, a.button, a[class*='btn-'], [role='button']:not([aria-disabled='true'])):hover > :where(svg, .icon, i, .fa, .fas, .far) {
+  transform: translateX(2px);
+}
+/* Touch screens get feedback on tap, not sticky hover effects. */
+@media (hover: none) {
+  :where(button, input[type='button'], input[type='submit'], input[type='reset'], [role='button'], a.btn, a.button, a[class*='btn-']):hover {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+  }
+  :where(button:active, input[type='button']:active, input[type='submit']:active, input[type='reset']:active, [role='button']:active, a.btn:active, a.button:active, a[class*='btn-']:active) {
+    transform: scale(.97);
+    filter: brightness(.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, input[type='button'], input[type='submit'], input[type='reset'], [role='button'], a.btn, a.button, a[class*='btn-']),
+  :where(button, a, [role='button']) > :where(svg, .icon, i, .fa, .fas, .far) {
+    transition: none !important;
+    animation: none !important;
+  }
+  :where(button:hover, a.btn:hover, a.button:hover, a[class*='btn-']:hover, [role='button']:hover) {
+    transform: none !important;
+  }
+}
