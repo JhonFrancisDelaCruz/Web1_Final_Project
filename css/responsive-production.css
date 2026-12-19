@@ -220,3 +220,13 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .icon-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
  body:not(.market) .main .table-wrap button,body:not(.market) .main .table-scroll button{min-height:44px}
 }
+
+@media(min-width:768px) and (max-width:1023px){
+ body:not(.market) .search-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);max-width:760px}
+ body:not(.market) .search-panel .search-field:first-child,body:not(.market) .search-panel .search-field:nth-child(2){min-width:0;width:100%}
+ body:not(.market) .search-panel>select,body:not(.market) .search-panel>.btn{width:100%;min-width:0}
+ body:not(.market) .main .set-grid,body:not(.market) .main .cust-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+ body:not(.market) .main .set-grid,body:not(.market) .main .cust-layout{grid-template-columns:minmax(0,1fr)}
+}
