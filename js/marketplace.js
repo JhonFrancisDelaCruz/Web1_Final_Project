@@ -40,7 +40,7 @@ let session=read("session",null),users=read("users",[]);
 restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
 let menuCategory="Popular",fulfillment="Delivery",payment="Cash on Delivery",role=(new URLSearchParams(location.search).get("role")==="partner"?"partner":new URLSearchParams(location.search).get("role")==="admin"?"admin":"diner");
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const path=()=>location.pathname.replace(/\/+$/,"")||"/";
+const path=()=>{const pathname=location.pathname.replace(/\/+$/,"")||"/";const view=new URLSearchParams(location.search).get("view");if((pathname==="/"||pathname==="/index.html")&&view)return "/"+view.replace(/^\/+/,"");return pathname==="/index.html"?"/":pathname};
 const go=(url)=>{history.pushState({},"",url);const query=new URLSearchParams(location.search);if(path()==="/login"||path()==="/register"){if(query.has("role"))role=query.get("role")==="partner"?"partner":query.get("role")==="admin"?"admin":"diner";}render();window.scrollTo(0,0);if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView({behavior:"smooth"}),60);};
 const rest=slug=>restaurants.find(r=>r.slug===slug)||restaurants[0];
 const subtotal=()=>cart.reduce((n,x)=>n+x.price*x.qty,0);
