@@ -383,3 +383,25 @@ body:not(.market) .sidebar-drawer-close{border-radius:10px}
     box-shadow:none!important;
   }
 }
+
+
+/* FINAL OVERRIDE: Dashboard intro must be part of the page canvas, never a card. */
+body:not(.market) .layout > main#mainContent > header.topbar,
+body:not(.market) .layout > main#mainContent > header.topbar > .dashboard-heading,
+body:not(.market) .layout > main#mainContent > header.topbar > div:first-of-type,
+body:not(.market) .layout > main#mainContent > header.topbar > div:first-of-type > * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body:not(.market) .layout > main#mainContent > header.topbar::before,
+body:not(.market) .layout > main#mainContent > header.topbar::after,
+body:not(.market) .layout > main#mainContent > header.topbar > .dashboard-heading::before,
+body:not(.market) .layout > main#mainContent > header.topbar > .dashboard-heading::after {
+  content: none !important;
+  display: none !important;
+}
