@@ -470,3 +470,29 @@ body:not(.market) .main > header.topbar > div:first-child::after{
   content:none!important;
   display:none!important;
 }
+
+/* Definitive workspace intro fix: do not depend on the intro being the first child.
+   The mobile navigation script can insert a button before it, which made the old
+   :first-child selector miss the text-group wrapper. */
+body:not(.market) .main > header.topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions),
+body:not(.market) .main > .topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions),
+body:not(.market) .main > header.page-header > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions),
+body:not(.market) .main > .page-header > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions),
+body:not(.market) .main > header.workspace-header > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions),
+body:not(.market) .main > .workspace-header > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body:not(.market) .main > header.topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions)::before,
+body:not(.market) .main > header.topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions)::after,
+body:not(.market) .main > .topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions)::before,
+body:not(.market) .main > .topbar > div:not(.topbar__actions):not(.topbar-actions):not(.header-actions)::after {
+  content: none !important;
+  display: none !important;
+}
