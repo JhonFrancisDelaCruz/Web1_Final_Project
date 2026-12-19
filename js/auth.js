@@ -89,15 +89,14 @@
         showMessage("Invalid email or password. Sign up first if you do not have an account.", true);
         return;
       }
-      const requestedRole = new URLSearchParams(window.location.search).get("role") || "partner";
-      if (!["partner", "admin"].includes(requestedRole) || user.role !== requestedRole) {
-        showMessage("This account does not have access to this portal.", true);
+      if (user.role && user.role !== "partner") {
+        showMessage("This account does not have access to the restaurant workspace.", true);
         return;
       }
-      setSession(user, remember);
+      setSession({ ...user, role: "partner" }, remember);
       showMessage("Signed in successfully. Redirecting…", false);
       setTimeout(() => {
-        window.location.href = requestedRole === "admin" ? "admin-restaurants.html" : "dashboard.html";
+        window.location.href = "dashboard.html";
       }, 400);
     });
   }
