@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../css/responsive-experience.css">
 <link rel="stylesheet" href="../css/signature-theme.css">
 <link rel="stylesheet" href="../css/responsive-production.css">
+<link rel="stylesheet" href="../css/workspace-consistency.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -29,19 +30,13 @@
     <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
         <a class="brand" href="dashboard.html">Adili</a>
-        <a class="sidebar-customer-link" href="../index.html" target="_self"><span aria-hidden="true">↗</span> Customer View</a>
+        <a class="sidebar-customer-link" href="../index.html"><span aria-hidden="true">↗</span><span>View Customer Website</span></a>
 
-        <nav class="nav" aria-label="Main">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="analytics.html">Analytics</a>
-            <a href="products.html">Products</a>
-            <a href="categories.html">Categories</a>
-            <a href="orders.html">Orders</a>
-            <a href="customers.html" aria-current="page">Customers</a>
-            <a href="messages.html">Messages</a>
-            <a href="admin-reservations.html">Reservations</a>
-            <a href="admin-restaurants.html">Restaurants</a>
-        </nav>
+        <nav class="nav restaurant-nav" aria-label="Restaurant workspace">
+<div class="nav-group"><span class="nav-section-label">WORKSPACE</span><a href="dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a><a href="analytics.html"><span class="nav-icon" aria-hidden="true">▥</span><span>Analytics</span></a></div>
+<div class="nav-group"><span class="nav-section-label">MENU</span><a href="owner-menu.html"><span class="nav-icon" aria-hidden="true">☷</span><span>Storefront Menu</span></a><a href="products.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Products</span></a><a href="categories.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Categories</span></a></div>
+<div class="nav-group"><span class="nav-section-label">OPERATIONS</span><a href="orders.html"><span class="nav-icon" aria-hidden="true">▣</span><span>Orders</span></a><a href="admin-reservations.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Reservations</span></a></div>
+<div class="nav-group"><span class="nav-section-label">CUSTOMERS</span><a href="customers.html"><span class="nav-icon" aria-hidden="true">♙</span><span>Customers</span></a><a href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span></a></div></nav>
 
         <nav class="nav nav--bottom" aria-label="Account">
             <a href="settings.html">Settings</a>
@@ -154,7 +149,7 @@
             <section class="card cust-table-card" id="allCustomers" aria-label="All customers">
                 <div class="card__head">
                     <h2>All Customers (<span id="customerTotal">0</span>)</h2>
-                    <input id="customerSearch" type="search" class="search" placeholder="Search customers" aria-label="Search customers">
+                    
                 </div>
 
                 <div class="table-scroll">
