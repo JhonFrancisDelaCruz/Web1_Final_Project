@@ -20,7 +20,7 @@
     overflow-y: auto !important;
     filter: none !important;
     -webkit-filter: none !important;
-    opacity: 1 !important;
+
     background: #0F1713 !important;
     color: #F9FAFB !important;
     isolation: isolate;
@@ -61,7 +61,7 @@
     font-size: 14px !important;
     font-weight: 650 !important;
     background: transparent !important;
-    opacity: 1 !important;
+
     filter: none !important;
   }
 
@@ -97,7 +97,7 @@
     padding: 12px 16px !important;
     border-radius: 11px !important;
     white-space: nowrap !important;
-    opacity: 1 !important;
+
     filter: none !important;
     transform: none !important;
   }
