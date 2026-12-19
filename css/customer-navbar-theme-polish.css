@@ -5,7 +5,7 @@ body:not(.market) .topbar{
   padding:0!important;margin:0!important;
   display:flex!important;align-items:center!important;
   background:#FAF8F5!important;background-color:#FAF8F5!important;
-  border:0!important;border-bottom:1px solid #E5DED3!important;
+  border:0!important;
   box-shadow:none!important;
 }
 body:not(.market) .topbar>.topbar-inner{
@@ -63,8 +63,7 @@ body:not(.market) .topbar .header-controls>.cart-trigger .cart-glyph{
 }
 html[data-theme="dark"] body:not(.market) .topbar,
 body.theme-dark:not(.market) .topbar{
-  background:#101A26!important;background-color:#101A26!important;
-  border-bottom:1px solid #344252!important;
+  border:0!important;border-bottom:0!important;box-shadow:none!important;
 }
 html[data-theme="dark"] body:not(.market) .topbar>.topbar-inner,
 body.theme-dark:not(.market) .topbar>.topbar-inner{
@@ -72,7 +71,6 @@ body.theme-dark:not(.market) .topbar>.topbar-inner{
 }
 html[data-theme="dark"] body:not(.market) .topbar .header-controls,
 body.theme-dark:not(.market) .topbar .header-controls{
-  background:transparent!important;background-color:transparent!important;
   border:0!important;box-shadow:none!important;
 }
 html[data-theme="dark"] body:not(.market) .topbar .cart-trigger,
