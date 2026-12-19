@@ -41,7 +41,7 @@
         hours:r.hours||"Please contact the restaurant for hours.",
         menu:Array.isArray(r.menu)?r.menu.map((item,i)=>Array.isArray(item)?({
           id:(r.slug||"restaurant")+"-item-"+i,name:item[1]||"Menu item",category:item[0]||"Menu",
-          price:Number(item[2])||0,description:item[3]||""
+          price:Number(item[2])||0,description:item[3]||"",image:item[4]?(String(item[4]).indexOf("http")===0?item[4]:"https://images.unsplash.com/"+item[4]+"?auto=format&fit=crop&w=700&q=82"):""
         }):({...item,id:item.id||(r.slug||"restaurant")+"-item-"+i})): []
       }));
     } catch { return null; }
