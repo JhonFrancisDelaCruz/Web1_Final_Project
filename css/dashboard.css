@@ -320,3 +320,36 @@ body.theme-dark .category-insight__track { background: #405467; }
   body:not(.market) .main .date-range__btn::before,
   body:not(.market) .main .date-range__btn::after{content:none!important;display:none!important}
 }
+
+
+/* Dashboard date-range button: keep calendar and chevron compact. */
+body:not(.market) .main .date-range__btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:42px!important;
+  line-height:1.2!important;
+}
+body:not(.market) .main .date-range__btn > svg.icon{
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  min-width:17px!important;
+  max-width:17px!important;
+  flex:0 0 17px!important;
+}
+body:not(.market) .main .date-range__btn > svg.chevron{
+  display:block!important;
+  width:13px!important;
+  height:13px!important;
+  min-width:13px!important;
+  max-width:13px!important;
+  flex:0 0 13px!important;
+  margin-left:2px!important;
+  stroke-width:2!important;
+}
+body:not(.market) .main .date-range__btn > span{
+  min-width:0!important;
+  line-height:1.25!important;
+}
