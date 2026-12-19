@@ -1,17 +1,15 @@
-/* Restrict dashboard pages to a valid local session (user or legacy demo). */
+/* Workspace access requires a locally registered owner or administrator account. */
 (() => {
   "use strict";
-
-  const SESSION_KEY = "adili_demo_session";
-
   try {
-    let raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) raw = sessionStorage.getItem(SESSION_KEY);
+    const raw = localStorage.getItem("adili.session") || sessionStorage.getItem("adili.session");
     const session = raw ? JSON.parse(raw) : null;
-    if (!session || (session.mode !== "user" && session.mode !== "demo")) {
-      window.location.replace("login.html");
+    const allowed = session && session.mode === "user" && ["partner", "admin"].includes(session.role);
+    const adminPage = document.body.classList.contains("admin-operations");
+    if (!allowed || (adminPage && session.role !== "admin") || (!adminPage && session.role !== "partner")) {
+      window.location.replace("../index.html#/login?role=" + (adminPage ? "admin" : "partner"));
     }
   } catch {
-    window.location.replace("login.html");
+    window.location.replace("../index.html#/login?role=partner");
   }
 })();
