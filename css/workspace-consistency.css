@@ -78,3 +78,39 @@ input,select,textarea,button,a{
   .table-card,.set-card,.kpi,.stat-card,.chart-card,.billing,.market-panel,
   input,select,textarea,button,a{transition:none!important}
 }
+
+
+/* Workspace theme control: consistently pinned to the right of every page header. */
+.main>.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.main>.topbar>.theme-toggle{margin-left:auto;flex:0 0 auto}
+.main>.topbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.main>.topbar__actions>.theme-toggle{margin-left:4px}
+
+/* Messages: reply field and bright-green conversation previews remain readable in Dark Mode. */
+:root[data-theme="dark"] .message-conversation textarea,
+:root[data-theme="dark"] #replyText{
+ background:#161F1B!important;color:#F9FAFB!important;border:1px solid #34443D!important;
+ caret-color:#F9FAFB!important;box-shadow:none!important;
+}
+:root[data-theme="dark"] .message-conversation textarea::placeholder,
+:root[data-theme="dark"] #replyText::placeholder{color:#B8C5BE!important;opacity:1!important}
+:root[data-theme="dark"] .message-thread small,
+:root[data-theme="dark"] .message-thread span,
+:root[data-theme="dark"] .message-thread strong,
+:root[data-theme="dark"] .message-thread .message-preview{
+ color:rgba(255,255,255,.9)!important;opacity:1!important;
+}
+:root[data-theme="dark"] .message-thread{background:#176B4B!important;color:#FFFFFF!important}
+:root[data-theme="dark"] .message-thread:hover,
+:root[data-theme="dark"] .message-thread.is-active{background:#12583E!important}
+.message-bubble small{display:block;margin-top:4px;color:var(--text-secondary)!important;font-size:11px;line-height:1.35}
+
+/* Security logout action: brighter coral text/icon against dark cards. */
+:root[data-theme="dark"] .row-line--danger,
+:root[data-theme="dark"] .row-line--danger span,
+:root[data-theme="dark"] .row-line--danger svg,
+:root[data-theme="dark"] #logoutAll,
+:root[data-theme="dark"] #logoutAll span,
+:root[data-theme="dark"] #logoutAll svg{color:#F87171!important;stroke:currentColor!important}
+:root[data-theme="dark"] .row-line--danger:hover,
+:root[data-theme="dark"] #logoutAll:hover{background:rgba(248,113,113,.10)!important}
