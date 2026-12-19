@@ -395,3 +395,23 @@ body.theme-dark .topbar > #mainNav.main-nav { background: #17271f !important; bo
 body.theme-dark .topbar .main-nav-links > a { color: #edf4ef !important; }
 body.theme-dark .topbar .main-nav-links > a:hover,
 body.theme-dark .topbar .main-nav-links > a.active { background: #294235 !important; color: #c8ecd5 !important; }
+
+/* Adili marketplace header + hero search layout recovery */
+@media (min-width: 1101px) {
+.topbar{width:100%!important;height:78px!important;min-height:78px!important;margin:0 auto!important;padding:0 max(24px,calc((100% - 1280px)/2))!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:visible!important}
+.topbar>.wordmark{flex:0 0 auto!important;min-width:max-content!important}.topbar>.mobile-menu{display:none!important}
+.topbar>.main-nav{position:static!important;inset:auto!important;transform:none!important;visibility:visible!important;pointer-events:auto!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.topbar>.main-nav:before{display:none!important;content:none!important}
+.main-nav-links{display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:center!important;gap:24px!important;white-space:nowrap!important}
+.main-nav-links>a{flex:0 0 auto!important;white-space:nowrap!important}
+.nav-actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:16px!important;min-width:max-content!important;margin:0!important;white-space:nowrap!important}
+.cart-trigger{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;white-space:nowrap!important;min-width:max-content!important}
+.nav-actions>a,.nav-actions>button,.demo-view-control{flex:0 0 auto!important;white-space:nowrap!important}.demo-view-control{display:inline-flex!important;align-items:center!important;gap:7px!important}
+}
+.search-panel{width:100%!important;max-width:720px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:8px!important}
+.search-panel .search-field:first-child{flex:1.4 1 190px!important;min-width:190px!important}
+.search-panel .search-field:nth-child(2){flex:1 1 150px!important;min-width:150px!important}
+.search-panel .search-field input{width:100%!important;min-width:0!important}
+.search-panel>select#heroPrice{flex:0 0 140px!important;min-width:140px!important}
+.search-panel>button[type=submit]{flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:760px){.search-panel{flex-direction:column!important;align-items:stretch!important;max-width:100%!important}.search-panel .search-field:first-child,.search-panel .search-field:nth-child(2),.search-panel>select#heroPrice,.search-panel>button[type=submit]{width:100%!important;min-width:0!important;flex:1 1 auto!important}}
