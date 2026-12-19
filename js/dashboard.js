@@ -30,36 +30,13 @@
       };
     });
   }
-  var sampleOrders = [
-    { id: 'ADL-1048', customer: 'Maria Santos', items: 'Chicken Inasal × 2', total: 398, status: 'Preparing' },
-    { id: 'ADL-1047', customer: 'Joshua Reyes', items: 'Beef Burger × 1, Iced Coffee × 1', total: 285, status: 'Pending' },
-    { id: 'ADL-1046', customer: 'Angela Cruz', items: 'Pasta Alfredo × 2', total: 520, status: 'Completed' },
-    { id: 'ADL-1045', customer: 'Miguel Garcia', items: 'Pancit Canton × 1, Calamansi Juice × 2', total: 245, status: 'Completed' },
-    { id: 'ADL-1044', customer: 'Sofia Lim', items: 'Chicken Inasal × 1, Halo-Halo × 1', total: 310, status: 'Cancelled' },
-    { id: 'ADL-1043', customer: 'Daniel Flores', items: 'Beef Burger × 2', total: 360, status: 'Preparing' }
-  ];
-  function getDashboardOrders() {
-    var saved = readMarketplaceOrders();
-    return mapMarketplaceOrders(saved.length ? saved : sampleOrders);
-  }
+  function getDashboardOrders() { return mapMarketplaceOrders(readMarketplaceOrders()); }
   var orders = getDashboardOrders();
-  var bestItems = [
-    { name: 'Chicken Inasal', count: 284, share: 92, icon: '🍗' },
-    { name: 'Beef Burger', count: 236, share: 76, icon: '🍔' },
-    { name: 'Pasta Alfredo', count: 198, share: 64, icon: '🍝' },
-    { name: 'Iced Coffee', count: 164, share: 53, icon: '☕' }
-  ];
-  var revenueSets = {
-    week: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [820, 960, 740, 1180, 1040, 1490, 1320] },
-    month: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], values: [5200, 6840, 6120, 8250] },
-    year: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], values: [18200, 19400, 21300, 20800, 23100, 24600, 25800, 25100, 27300, 28900, 30100, 32400] }
-  };
-  var growthSets = {
-    week: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [38, 46, 42, 58, 64, 72, 82] },
-    month: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], values: [124, 158, 176, 204] }
-  };
-  var categoryData = [{ label: 'Drinks', value: 22 }, { label: 'Desserts', value: 16 }, { label: 'Fast Food', value: 28 }, { label: 'Main Course', value: 34 }];
-  var locationSets = { week: [{ label: 'Davao City', value: 42 }, { label: 'Cebu', value: 24 }, { label: 'Manila', value: 20 }, { label: 'Other Areas', value: 14 }], month: [{ label: 'Davao City', value: 38 }, { label: 'Cebu', value: 27 }, { label: 'Manila', value: 22 }, { label: 'Other Areas', value: 13 }] };
+  var bestItems = [];
+  var revenueSets = { week: { labels: [], values: [] }, month: { labels: [], values: [] }, year: { labels: [], values: [] } };
+  var growthSets = { week: { labels: [], values: [] }, month: { labels: [], values: [] } };
+  var categoryData = [];
+  var locationSets = { week: [], month: [] };
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -149,21 +126,25 @@
   function renderCategoryInsight() {
     var panel = document.getElementById('categoryInsight');
     if (!panel) return;
-    var top = categoryData.reduce(function (best, item) {
-      return item.value > best.value ? item : best;
-    }, categoryData[0]);
-    var totalSales = 8250;
-    var amount = Math.round(totalSales * top.value / 100);
     var name = panel.querySelector('.category-insight__name');
     var meta = panel.querySelector('.category-insight__meta');
     var amountNode = panel.querySelector('.category-insight__amount strong');
     var track = panel.querySelector('.category-insight__track span');
+    if (!categoryData.length) {
+      if (name) name.textContent = 'No sales yet';
+      if (meta) meta.textContent = 'Category insights appear after orders are recorded.';
+      if (amountNode) amountNode.textContent = money.format(0);
+      if (track) track.style.width = '0%';
+      return;
+    }
+    var top = categoryData.reduce(function (best, item) { return item.value > best.value ? item : best; }, categoryData[0]);
+    var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
+    var amount = Math.round(totalSales * top.value / 100);
     if (name) name.textContent = top.label;
-    if (meta) meta.textContent = top.value + '% of category sales';
+    if (meta) meta.textContent = top.value + '% of recorded sales';
     if (amountNode) amountNode.textContent = money.format(amount);
     if (track) track.style.width = top.value + '%';
   }
-
   function renderLegend(list, data) {
     if (!list) return;
     clear(list);
@@ -200,28 +181,23 @@
     });
   }
 
-  function renderBestItems(period) {
+  function renderBestItems() {
     var list = document.getElementById('bestSelling');
     if (!list) return;
     clear(list);
+    if (!bestItems.length) { list.appendChild(el('li', 'empty', 'No menu item sales recorded yet.')); return; }
     bestItems.forEach(function (item, index) {
-      var count = period === 'month' ? Math.round(item.count * 3.8) : item.count;
       var row = el('li', 'rank-item');
-      var rank = el('span', 'rank-item__number', String(index + 1).padStart(2, '0'));
+      row.appendChild(el('span', 'rank-item__number', String(index + 1).padStart(2, '0')));
       var details = el('div', 'rank-item__details');
       details.appendChild(el('strong', 'rank-item__name', item.name));
-      details.appendChild(el('span', 'rank-item__count', count.toLocaleString() + ' orders'));
+      details.appendChild(el('span', 'rank-item__count', item.count.toLocaleString() + ' orders'));
       var bar = el('span', 'rank-item__track');
       var fill = el('span', 'rank-item__fill');
       fill.style.width = item.share + '%';
-      bar.appendChild(fill);
-      row.appendChild(rank);
-      row.appendChild(details);
-      row.appendChild(bar);
-      list.appendChild(row);
+      bar.appendChild(fill); row.appendChild(details); row.appendChild(bar); list.appendChild(row);
     });
   }
-
   function setupDateRange() {
     var wrap = document.getElementById('dateRange');
     var toggle = document.getElementById('dateRangeBtn');
@@ -264,7 +240,7 @@
   }
 
   window.addEventListener('storage', function (event) {
-    if (event.key === 'adili.orders') { orders = getDashboardOrders(); renderOrders(); }
+    if (event.key === 'adili.orders') { render(); }
   });
 
   function setupExport() {
@@ -293,20 +269,34 @@
   }
 
   function render() {
-    var revenueRange = document.getElementById('revenueRange');
-    var growthRange = document.getElementById('growthRange');
-    var bestRange = document.getElementById('bestSellingRange');
-    drawLineChart(document.getElementById('revenueChart'), revenueSets[revenueRange && revenueRange.value] || revenueSets.week, 'Revenue trend');
-    drawLineChart(document.getElementById('growthChart'), growthSets[growthRange && growthRange.value] || growthSets.week, 'Customer growth trend');
-    drawDonut(document.getElementById('categoryDonut'), categoryData, 'Categories');
-    var stateRange = document.getElementById('stateRange');
-    var locationData = locationSets[stateRange && stateRange.value] || locationSets.week;
-    drawDonut(document.getElementById('stateDonut'), locationData, 'Locations');
-    renderLegend(document.querySelector('#categoryDonut + .legend'), categoryData);
+    orders = getDashboardOrders();
+    var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
+    var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
+    var values = orders.slice(0, 7).reverse();
+    var revenueData = { labels: values.map(function (o, i) { return 'Order ' + (i + 1); }), values: values.map(function (o) { return o.amount; }) };
+    var kpis = document.querySelectorAll('.kpi__value');
+    if (kpis[0]) kpis[0].textContent = money.format(totalSales);
+    if (kpis[1]) kpis[1].textContent = String(orders.length);
+    if (kpis[2]) kpis[2].textContent = String(customers);
+    if (kpis[3]) kpis[3].textContent = String(customers);
+    var revenue = document.getElementById('revenueChart');
+    var growth = document.getElementById('growthChart');
+    var category = document.getElementById('categoryDonut');
+    var locations = document.getElementById('stateDonut');
+    if (orders.length) {
+      drawLineChart(revenue, revenueData, 'Recorded order totals');
+      if (growth) growth.textContent = 'Customer trend data will appear as dated orders accumulate.';
+    } else {
+      if (revenue) revenue.textContent = 'No order data yet. Completed and active orders will appear here.';
+      if (growth) growth.textContent = 'No customer trend data yet.';
+    }
+    if (category) category.textContent = 'No category sales data available yet.';
+    if (locations) locations.textContent = 'No location sales data available yet.';
+    renderLegend(document.querySelector('#categoryDonut + .legend'), []);
+    renderLegend(document.querySelector('#stateDonut + .legend'), []);
     renderCategoryInsight();
-    renderLegend(document.querySelector('#stateDonut + .legend'), locationData);
     renderOrders();
-    renderBestItems(bestRange && bestRange.value);
+    renderBestItems();
   }
 
   ['revenueRange', 'growthRange', 'bestSellingRange', 'stateRange'].forEach(function (id) {
