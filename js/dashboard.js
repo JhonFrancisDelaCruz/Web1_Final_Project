@@ -251,7 +251,11 @@
     });
   }
 
-  window.addEventListener('storage', function (event) {\n    if (event.key === 'adili.orders') { orders = mapMarketplaceOrders(readMarketplaceOrders()); renderOrders(); }\n  });\n\n  function setupExport() {
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'adili.orders') { orders = mapMarketplaceOrders(readMarketplaceOrders()); renderOrders(); }
+  });
+
+  function setupExport() {
     var button = document.getElementById('btnExport');
     if (!button) return;
     button.addEventListener('click', function () {
