@@ -8,6 +8,7 @@
     try {
       localStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem("adili.session");
     } catch {
       /* ignore */
     }
