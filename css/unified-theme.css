@@ -158,3 +158,17 @@ body :is(.badge--canceled,.badge--cancelled,.status-cancelled){background:color-
 body :is(.legend,.rank-list,.status-list) li{min-width:0;overflow-wrap:break-word;word-break:normal}
 body :is(.status__row,.rank-info,.rank-info small){min-width:0;overflow-wrap:break-word;word-break:normal}
 body :is(table th,table td){overflow-wrap:break-word;word-break:normal}
+
+/* Workspace form, table and message surfaces use shared theme tokens. */
+:root,[data-theme="dark"]{--accent-primary:#047857;--accent-hover:#065F46;--chart-series:#10B981;--chart-grid:#3B3832;--chart-track:#302C26;--chart-axis:#8C857A}
+:root[data-theme="light"]{--accent-primary:#047857;--accent-hover:#065F46;--chart-series:#047857;--chart-grid:#E5DED4;--chart-track:#EEE9E1;--chart-axis:#756E63}
+body :is(input,select,textarea,.search,.search input,.search--header,.search--header input,.pill-select,.filter-control,.control,.form-control){background-color:var(--bg-elevated)!important;color:var(--text-primary)!important;border-color:var(--border-subtle)!important}
+body :is(input,select,textarea)::placeholder{color:var(--text-secondary)!important;opacity:1}
+body :is(.btn-primary,.button-primary,.is-primary,.accent-button,.btn--primary){background:var(--accent-primary)!important;color:#fff!important;border-color:var(--accent-primary)!important}
+body :is(.message-thread,.message-list button){background:var(--bg-elevated)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important}
+body .message-thread.is-active{border-color:var(--accent-primary)!important;background:color-mix(in srgb,var(--accent-primary) 13%,var(--bg-surface))!important}
+body .message-thread :is(p,small,.preview){color:var(--text-secondary)!important}
+body :is(.table-scroll,.table-wrap,.table-responsive){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+body table{width:100%;border-collapse:collapse}
+body :is(th,td){overflow-wrap:break-word;word-break:normal}
+@media(max-width:760px){body .table-scroll table,body .table-wrap table{min-width:680px}body .main{min-width:0}}
