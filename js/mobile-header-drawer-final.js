@@ -17,7 +17,7 @@
    menu.setAttribute("aria-expanded",String(open));
    menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");
    const icon=menu.querySelector(".mobile-menu-icon");if(icon)icon.textContent=open?"×":"≡";
-   nav.setAttribute("aria-hidden",String(!mobile||!open));
+   nav.setAttribute("aria-hidden",String(mobile&&!open));
   }
   close.addEventListener("click",()=>menu.click());
   backdrop.addEventListener("click",()=>{if(nav.classList.contains("open"))menu.click();});
