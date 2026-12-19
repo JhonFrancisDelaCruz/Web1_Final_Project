@@ -27,8 +27,20 @@
     button.setAttribute("aria-pressed", String(light));
     button.title = light ? "Switch to dark mode" : "Switch to light mode";
   }
+  function isWorkspacePage() {
+    return !!document.querySelector(".layout .sidebar, .sidebar") && !document.querySelector("body.market");
+  }
+  function shouldShowWorkspaceToggle() {
+    return !isWorkspacePage() || /(?:^|\\/)settings\\.html$/.test(window.location.pathname);
+  }
+  function removeWorkspaceToggles() {
+    if (!isWorkspacePage() || shouldShowWorkspaceToggle()) return false;
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) { button.remove(); });
+    return true;
+  }
   function placeButton() {
     if (!document.body) return;
+    if (removeWorkspaceToggles()) return;
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
     var button = buttons.shift();
     buttons.forEach(function (duplicate) { duplicate.remove(); });
@@ -53,6 +65,7 @@
     updateButton(button);
   }
   function moveButton() {
+    if (removeWorkspaceToggles()) return;
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
     var button = buttons.shift();
     buttons.forEach(function (duplicate) { duplicate.remove(); });
