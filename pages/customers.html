@@ -57,7 +57,7 @@
             <div>
                 <p class="market-eyebrow">Admin workspace</p>
                 <h1>Customers</h1>
-                <p class="page-subtitle">View customer activity, spending, and growth insights (demo data).</p>
+                <p class="page-subtitle">View customer activity and spending calculated from recorded orders.</p>
             </div>
 
             <div class="topbar__actions">
@@ -107,8 +107,8 @@
                 </span>
                 <div>
                     <p class="kpi__label">Total Customers</p>
-                    <p class="kpi__value">856</p>
-                    <p class="kpi__delta"><b>&uarr; 12.4%</b> vs last month</p>
+                    <p class="kpi__value">0</p>
+                    <p class="kpi__delta">Based on recorded orders</p>
                 </div>
             </article>
 
@@ -118,8 +118,8 @@
                 </span>
                 <div>
                     <p class="kpi__label">New Customers</p>
-                    <p class="kpi__value">128</p>
-                    <p class="kpi__delta"><b>&uarr; 15.6%</b> vs last month</p>
+                    <p class="kpi__value">0</p>
+                    <p class="kpi__delta">Based on recorded orders</p>
                 </div>
             </article>
 
@@ -129,8 +129,8 @@
                 </span>
                 <div>
                     <p class="kpi__label">Returning Customers</p>
-                    <p class="kpi__value">728</p>
-                    <p class="kpi__delta"><b>&uarr; 8.7%</b> vs last month</p>
+                    <p class="kpi__value">0</p>
+                    <p class="kpi__delta">Based on recorded orders</p>
                 </div>
             </article>
 
@@ -140,8 +140,8 @@
                 </span>
                 <div>
                     <p class="kpi__label">Loyal Customers</p>
-                    <p class="kpi__value">342</p>
-                    <p class="kpi__delta"><b>&uarr; 10.3%</b> vs last month</p>
+                    <p class="kpi__value">0</p>
+                    <p class="kpi__delta">Based on recorded orders</p>
                 </div>
             </article>
 
@@ -153,7 +153,8 @@
             <!-- All Customers table -->
             <section class="card cust-table-card" id="allCustomers" aria-label="All customers">
                 <div class="card__head">
-                    <h2>All Customers (<span id="customerTotal">856</span>)</h2>
+                    <h2>All Customers (<span id="customerTotal">0</span>)</h2>
+                    <input id="customerSearch" type="search" class="search" placeholder="Search customers" aria-label="Search customers">
                 </div>
 
                 <div class="table-scroll">
@@ -176,7 +177,7 @@
                 </div>
 
                 <div class="cust-foot">
-                    <p id="customerShowing" aria-live="polite">Showing 1 to 10 of 856 customers</p>
+                    <p id="customerShowing" aria-live="polite">No customer records found</p>
                     <nav class="pager" id="pager" aria-label="Customer pages"></nav>
                 </div>
             </section>
@@ -191,13 +192,10 @@
                     <div class="donut-wrap">
                         <svg class="donut" viewBox="0 0 140 140" role="img"
                              aria-label="Donut chart of returning and new customers"
-                             data-legend="customerLegend" data-center-label="Total" data-center-value="856"></svg>
+                             data-legend="customerLegend" data-center-label="Total" data-center-value="0"></svg>
 
                         <!-- The donut is drawn from data-value + --dot in this list -->
-                        <ul class="legend" id="customerLegend">
-                            <li style="--dot:#1c1478" data-value="728"><span class="legend__name">Returning</span><span>728 (85.0%)</span></li>
-                            <li style="--dot:#3b82d6" data-value="128"><span class="legend__name">New</span><span>128 (15.0%)</span></li>
-                        </ul>
+                        <ul class="legend" id="customerLegend"><li class="empty">No customer data yet.</li></ul>
                     </div>
                 </section>
 
@@ -217,38 +215,7 @@
                         <h2>Top Customer by Spending</h2>
                         <a class="btn-sm" href="#allCustomers">View All</a>
                     </div>
-                    <ol class="spend-list">
-                        <li style="--w:92%">
-                            <span class="avatar avatar--sm" aria-hidden="true">SL</span>
-                            <span class="spend-name">Sarah Lee</span>
-                            <span class="spend-bar" aria-hidden="true"><span></span></span>
-                            <span class="spend-amount">₱420.00</span>
-                        </li>
-                        <li style="--w:68%">
-                            <span class="avatar avatar--sm" aria-hidden="true">MC</span>
-                            <span class="spend-name">Michael Cruz</span>
-                            <span class="spend-bar" aria-hidden="true"><span></span></span>
-                            <span class="spend-amount">₱312.00</span>
-                        </li>
-                        <li style="--w:56%">
-                            <span class="avatar avatar--sm" aria-hidden="true">DG</span>
-                            <span class="spend-name">Daniel Garcia</span>
-                            <span class="spend-bar" aria-hidden="true"><span></span></span>
-                            <span class="spend-amount">₱256.00</span>
-                        </li>
-                        <li style="--w:54%">
-                            <span class="avatar avatar--sm" aria-hidden="true">SM</span>
-                            <span class="spend-name">Sophia Miller</span>
-                            <span class="spend-bar" aria-hidden="true"><span></span></span>
-                            <span class="spend-amount">₱248.00</span>
-                        </li>
-                        <li style="--w:54%">
-                            <span class="avatar avatar--sm" aria-hidden="true">LA</span>
-                            <span class="spend-name">Liam Anderson</span>
-                            <span class="spend-bar" aria-hidden="true"><span></span></span>
-                            <span class="spend-amount">₱248.00</span>
-                        </li>
-                    </ol>
+                    <ol class="spend-list"><li class="empty">No customer spending recorded yet.</li></ol>
                 </section>
 
             </div>
