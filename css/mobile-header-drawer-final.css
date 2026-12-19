@@ -121,3 +121,64 @@ body.theme-light .hero .hero-note{
 body.theme-dark .hero .hero-note{
   color:#E5E7EB!important;
 }
+
+
+/* Discover homepage: final contrast and control-layering fixes. */
+#heroSearch #heroPrice,
+.hero .search-panel #heroPrice{
+  position:relative!important;
+  z-index:1!important;
+  box-sizing:border-box!important;
+  box-shadow:none!important;
+  outline:none!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+}
+#heroSearch #heroPrice option,
+.hero .search-panel #heroPrice option{
+  background:#121A16!important;
+  color:#F9FAFB!important;
+}
+[data-theme="dark"] #heroSearch #heroPrice,
+[data-theme="dark"] .hero .search-panel #heroPrice,
+:root[data-theme="dark"] #heroSearch #heroPrice,
+:root[data-theme="dark"] .hero .search-panel #heroPrice{
+  background:rgba(18,26,22,.85)!important;
+  color:#F9FAFB!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:none!important;
+}
+#heroSearch>.btn[type="submit"],
+.hero .search-panel>button[type="submit"]{
+  position:relative!important;
+  z-index:2!important;
+  border:none!important;
+  box-shadow:none!important;
+}
+
+/* Sign In remains a clearly defined pill in either color mode. */
+#mainNav .nav-actions #signInLink,
+.topbar #signInLink{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:36px!important;
+  padding:8px 18px!important;
+  border-radius:9999px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  text-decoration:none!important;
+  background:#FFFFFF!important;
+  color:#111827!important;
+  border:1px solid #D1D5DB!important;
+  box-shadow:none!important;
+}
+[data-theme="dark"] #mainNav .nav-actions #signInLink,
+[data-theme="dark"] .topbar #signInLink,
+:root[data-theme="dark"] #mainNav .nav-actions #signInLink,
+:root[data-theme="dark"] .topbar #signInLink{
+  background:rgba(255,255,255,.08)!important;
+  color:#F9FAFB!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:none!important;
+}
