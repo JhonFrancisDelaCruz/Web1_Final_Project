@@ -20,6 +20,7 @@
       var normalized = status.toLowerCase();
       return {
         id: order.id || 'Order',
+        date: order.date || null,
         name: order.customer || 'Customer',
         restaurant: order.name || 'Restaurant',
         item: order.items || 'Order details unavailable',
@@ -67,7 +68,11 @@
     var plotH = height - margin.top - margin.bottom;
     var max = Math.max.apply(null, dataset.values) * 1.18;
     var steps = 4;
-    var step = Math.ceil(max / steps / 100) * 100;
+    var rough = max / steps;
+    var magnitude = Math.pow(10, Math.floor(Math.log10(Math.max(rough, 1))));
+    var fraction = rough / magnitude;
+    var nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
+    var step = nice * magnitude;
     max = step * steps;
     var x = function (i) { return margin.left + (dataset.values.length < 2 ? plotW / 2 : i * plotW / (dataset.values.length - 1)); };
     var y = function (v) { return margin.top + plotH - (v / max) * plotH; };
