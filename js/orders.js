@@ -52,7 +52,7 @@
       return '<tr data-status="' + key + '">' +
         '<td>' + id + '</td>' +
         '<td>' + esc(order.customer || 'Customer') + '</td>' +
-        '<td><strong>' + esc(order.name || 'Restaurant') + '</strong><small class="order-items-detail">' + esc(order.items || '') + '</small></td>' +
+        '<td><div class="font-semibold order-restaurant-name">' + esc(order.name || 'Restaurant') + '</div><div class="text-sm text-muted order-items-detail">' + esc(order.items || '') + '</div></td>' +
         '<td>' + money(order.total) + '</td>' +
         '<td><span class="badge ' + badge + '">' + esc(label) + '</span></td>' +
         '<td>' + esc(order.payment || '—') + '</td>' +
