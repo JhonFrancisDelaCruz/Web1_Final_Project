@@ -58,6 +58,14 @@ body:not(.market) .topbar .header-controls>.cart-trigger{
   background:transparent!important;border:1px solid transparent!important;
   box-shadow:none!important;
 }
+/* Remove the pale outline framing the navbar action controls. */
+body:not(.market) .topbar .nav-actions>#signInLink,
+body:not(.market) .topbar .nav-actions>#signOutButton,
+body:not(.market) .topbar .header-controls>.cart-trigger,
+body:not(.market) .topbar .header-controls>[data-theme-toggle],
+body:not(.market) .topbar [data-theme-toggle]{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
 body:not(.market) .topbar .header-controls>.cart-trigger .cart-glyph{
   color:currentColor!important;stroke:currentColor!important;
 }
