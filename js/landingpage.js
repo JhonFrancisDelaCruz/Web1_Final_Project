@@ -49,9 +49,9 @@
   document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .feature-card, .community, .how-block, .pricing, .final-cta, .footer-main"
+    ".section-heading, .feature-card, .step, .community, .how-block, .pricing, .final-cta, .footer-main"
   );
-  revealTargets.forEach(element => element.classList.add("js-reveal"));
+  revealTargets.forEach((element, index) => {\n    element.classList.add("js-reveal");\n    if (element.classList.contains("step")) element.style.transitionDelay = `${(index % 4) * 85}ms`;\n  });
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
