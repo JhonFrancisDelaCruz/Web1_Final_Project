@@ -59,6 +59,15 @@
     });
   });
 
+  /* -------- Demo password reset notice -------- */
+  const forgotLink = document.getElementById("forgotLink");
+  if (forgotLink) {
+    forgotLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      showMessage("Password reset is unavailable in this browser-only demo. No reset email will be sent.", true);
+    });
+  }
+
   /* -------- Login -------- */
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
