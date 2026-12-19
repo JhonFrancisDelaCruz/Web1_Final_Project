@@ -628,3 +628,71 @@ body.theme-light.market .hero .search-panel .search-field input {
   color: #202923 !important;
   background: transparent !important;
 }
+
+
+/* FINAL STOREFRONT FIELD THEME FIX
+   Storefront pages use body:not(.market), not body.market.
+   Scope by the root theme attribute so the dark palette actually applies. */
+:root[data-theme="dark"] body:not(.market) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  select,
+  textarea,
+  .control,
+  .form-control,
+  .filter-control,
+  .filter-bar select,
+  .search-field
+) {
+  color-scheme: dark !important;
+  background-color: #211E1A !important;
+  color: #F5F1E9 !important;
+  border-color: #494139 !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] body:not(.market) :is(input,textarea)::placeholder {
+  color: #A8A095 !important;
+  opacity: 1 !important;
+}
+:root[data-theme="dark"] body:not(.market) :is(input,select,textarea):focus {
+  background-color: #211E1A !important;
+  color: #FFFFFF !important;
+  border-color: #10B981 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.16) !important;
+}
+:root[data-theme="dark"] body:not(.market) select option {
+  background: #211E1A !important;
+  color: #F5F1E9 !important;
+}
+:root[data-theme="dark"] body:not(.market) input:-webkit-autofill,
+:root[data-theme="dark"] body:not(.market) input:-webkit-autofill:hover,
+:root[data-theme="dark"] body:not(.market) input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F5F1E9 !important;
+  box-shadow: 0 0 0 1000px #211E1A inset !important;
+  caret-color: #F5F1E9 !important;
+}
+:root[data-theme="dark"] body:not(.market) .hero .search-panel,
+:root[data-theme="dark"] body:not(.market) .search-panel {
+  background: rgba(23,21,18,.96) !important;
+  border-color: #494139 !important;
+}
+:root[data-theme="dark"] body:not(.market) .hero .search-panel .search-field,
+:root[data-theme="dark"] body:not(.market) .hero .search-panel .search-field input,
+:root[data-theme="dark"] body:not(.market) .hero .search-panel #heroPrice {
+  background-color: #211E1A !important;
+  color: #F5F1E9 !important;
+  border-color: #494139 !important;
+}
+:root[data-theme="dark"] body:not(.market) .hero .search-panel .search-field input {
+  background: transparent !important;
+  border: 0 !important;
+}
+:root[data-theme="light"] body:not(.market) :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea, .control, .form-control, .filter-control, .search-field
+) {
+  color-scheme: light !important;
+  background-color: #FFFFFF !important;
+  color: #202923 !important;
+  border-color: #DCE5DE !important;
+}
