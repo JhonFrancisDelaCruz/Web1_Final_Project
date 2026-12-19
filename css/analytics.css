@@ -340,3 +340,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+
+/* Adili responsive and visual consistency refinement */
+:root{--adili-navy:#17283b;--adili-gold:#c5a46d;--adili-ivory:#f7f4ed;--adili-line:rgba(23,40,59,.13);--adili-shadow:0 12px 32px rgba(18,31,46,.07)}
+:where(button,.button,[role="button"],input[type="submit"]){transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease}
+:where(button,.button,[role="button"],input[type="submit"]):not(:disabled):hover{filter:brightness(1.035)}
+:where(button,.button,[role="button"],input[type="submit"]):not(:disabled):active{transform:translateY(1px) scale(.985)}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--adili-gold)!important;outline-offset:3px}
+:where(input,select,textarea):focus{border-color:var(--adili-gold)!important;box-shadow:0 0 0 3px rgba(197,164,109,.16)}
+:where(.card,.panel,.table-card,.set-card,.stat-card,.kpi-card,.metric-card,.category-card,.category-item,.customer-card,.customer-panel){border-radius:16px;transition:box-shadow .24s ease,border-color .24s ease}
+@media(max-width:760px){.main{min-width:0;padding:16px 14px 24px}.topbar{align-items:flex-start;gap:12px}.topbar__actions{width:100%}.table-scroll,.table-wrap{max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){:where(button,.button,[role="button"],input,select,textarea,.card,.panel){transition-duration:.01ms!important;animation-duration:.01ms!important}}

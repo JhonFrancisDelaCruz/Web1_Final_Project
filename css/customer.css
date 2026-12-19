@@ -355,3 +355,71 @@ body.theme-dark .market-header .market-actions > a.market-button[href*="login.ht
     transition:none;
   }
 }
+
+
+
+/* =========================================================
+   ADILI DESIGN SYSTEM REFRESH — Midnight Navy / Antique Gold
+   Visual-only layer: preserves existing markup and behavior.
+   ========================================================= */
+:root {
+  --adili-navy: #17283b;
+  --adili-navy-deep: #101d2c;
+  --adili-gold: #c5a46d;
+  --adili-gold-light: #e5d2a8;
+  --adili-ivory: #f7f4ed;
+  --adili-paper: #fffdf8;
+  --adili-ink: #202a35;
+  --adili-muted: #727b84;
+  --adili-line: rgba(31, 47, 64, .12);
+  --adili-shadow: 0 14px 38px rgba(18, 31, 46, .08);
+  --adili-shadow-hover: 0 20px 46px rgba(18, 31, 46, .14);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]) {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s cubic-bezier(.2,.7,.2,1), filter .22s ease;
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+  filter: brightness(1.035);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):active {
+  transform: translateY(1px) scale(.985);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):focus-visible,
+:where(a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--adili-gold) !important;
+  outline-offset: 3px;
+}
+:where(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--adili-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 164, 109, .16);
+}
+:where(.card, .stat-card, .kpi-card, .metric-card, .panel, .table-card,
+       .set-card, .analytics-card, .restaurant-card, .menu-card,
+       .order-card, .reservation-card, .settings-card) {
+  border-radius: 16px;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .button, [role="button"], input, select, textarea, .card, .panel) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Customer marketplace luxury palette and refined surfaces */
+:root { --market-bg:#f7f4ed; --market-card:#fffdf8; --market-ink:#17283b; --market-muted:#727b84; --market-line:rgba(23,40,59,.13); --market-green:#17283b; --market-soft:#eee7d8; --market-shadow:0 14px 38px rgba(18,31,46,.08); }
+body.market { background:var(--market-bg); color:var(--market-ink); }
+.market-header { background:rgba(255,253,248,.96); border-bottom-color:var(--market-line); box-shadow:0 6px 24px rgba(18,31,46,.035); }
+.market-brand { color:#17283b!important; }
+.market-nav a:hover,.market-nav a.active { color:#a17d45; }
+.market-button,.market-actions .market-button { background:linear-gradient(135deg,#dfc894,#b9965c); color:#17283b; box-shadow:0 8px 20px rgba(185,150,92,.2); }
+.market-link { border:1px solid rgba(23,40,59,.16); background:#fffdf8; }
+.market-card,.restaurant-card,.menu-item,.cart-panel,.reservation-panel { border-color:var(--market-line); box-shadow:var(--market-shadow); }
+.market-card:hover,.restaurant-card:hover { box-shadow:0 20px 46px rgba(18,31,46,.13); }
+body.theme-dark.market { --market-bg:#111e2d; --market-card:#1b2b3d; --market-ink:#f5f1e8; --market-muted:#c0c8d0; --market-line:rgba(229,210,168,.18); --market-green:#e5d2a8; --market-soft:#27394c; }
+body.theme-dark .market-header { background:rgba(16,29,44,.96); }
