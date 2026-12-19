@@ -24,7 +24,7 @@
         restaurant: order.name || 'Restaurant',
         item: order.items || 'Order details unavailable',
         lineItems: Array.isArray(order.lineItems) ? order.lineItems : [],
-        amount: Number(order.total) || 0,
+        amount: Number(order.total ?? order.amount) || 0,
         status: status,
         tone: normalized === 'completed' || normalized === 'delivered' ? 'success' :
           normalized === 'cancelled' || normalized === 'canceled' ? 'neutral' : 'warning',
