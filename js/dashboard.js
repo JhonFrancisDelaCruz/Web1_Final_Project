@@ -30,7 +30,7 @@
     month: { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], values: [124, 158, 176, 204] }
   };
   var categoryData = [{ label: 'Drinks', value: 22 }, { label: 'Desserts', value: 16 }, { label: 'Fast Food', value: 28 }, { label: 'Main Course', value: 34 }];
-  var locationData = [{ label: 'Davao City', value: 42 }, { label: 'Cebu', value: 24 }, { label: 'Manila', value: 20 }, { label: 'Other Areas', value: 14 }];
+  var locationSets = { week: [{ label: 'Davao City', value: 42 }, { label: 'Cebu', value: 24 }, { label: 'Manila', value: 20 }, { label: 'Other Areas', value: 14 }], month: [{ label: 'Davao City', value: 38 }, { label: 'Cebu', value: 27 }, { label: 'Manila', value: 22 }, { label: 'Other Areas', value: 13 }] };
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -248,6 +248,8 @@
     drawLineChart(document.getElementById('revenueChart'), revenueSets[revenueRange && revenueRange.value] || revenueSets.week, 'Revenue trend');
     drawLineChart(document.getElementById('growthChart'), growthSets[growthRange && growthRange.value] || growthSets.week, 'Customer growth trend');
     drawDonut(document.getElementById('categoryDonut'), categoryData, 'Categories');
+    var stateRange = document.getElementById('stateRange');
+    var locationData = locationSets[stateRange && stateRange.value] || locationSets.week;
     drawDonut(document.getElementById('stateDonut'), locationData, 'Locations');
     renderLegend(document.querySelector('#categoryDonut + .legend'), categoryData);
     renderLegend(document.querySelector('#stateDonut + .legend'), locationData);
