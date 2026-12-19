@@ -64,7 +64,7 @@ body :is(.market-search,.search-bar,.hero-search){background:rgba(23,21,18,.88)!
 body :is(.kpis,.kpis--4,.kpis--5,.admin-market-metrics){position:relative}
 body :is(.kpi,.admin-market-metrics article){background:radial-gradient(ellipse at 90% 0%,rgba(16,185,129,.07),transparent 55%),var(--adili-cacao)!important}
 body :is(.cart-drawer,.drawer,.modal,.dialog,.date-range__panel){
- background:rgba(23,21,18,.96)!important;color:var(--adili-cream)!important;border-color:var(--adili-line)!important;
+ background:rgba(23,21,18,.85)!important;color:var(--adili-cream)!important;border-color:var(--adili-line)!important;
  backdrop-filter:blur(14px);box-shadow:0 25px 90px rgba(0,0,0,.55)!important
 }
 body :is(.scrim,.overlay){background:rgba(0,0,0,.68)!important}
@@ -131,7 +131,7 @@ body:not(.market) .search-panel>select{flex:0 0 140px;min-width:140px;padding:10
 body:not(.market) .search-panel>.btn{flex-shrink:0;white-space:nowrap}
 body:not(.market) .hero{background:radial-gradient(ellipse at 15% 20%,rgba(16,185,129,.09),transparent 44%),radial-gradient(ellipse at 86% 12%,rgba(245,158,11,.055),transparent 40%),var(--adili-night)!important}
 body:not(.market) .hero h1{max-width:780px}
-body:not(.market) .cart-drawer{position:fixed;right:0;top:0;height:100vh;height:100dvh;transform:translateX(100%);background:rgba(23,21,18,.96)!important;backdrop-filter:blur(12px);border-left:1px solid var(--adili-line)!important}
+body:not(.market) .cart-drawer{position:fixed;right:0;top:0;height:100vh;height:100dvh;transform:translateX(100%);background:rgba(23,21,18,.85)!important;backdrop-filter:blur(12px);border-left:1px solid var(--adili-line)!important}
 body:not(.market) .cart-drawer.open{transform:translateX(0)}
 body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
 @media(min-width:781px){body:not(.market)>.topbar .mobile-menu{display:none!important}}
