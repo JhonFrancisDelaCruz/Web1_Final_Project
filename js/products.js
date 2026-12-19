@@ -46,7 +46,7 @@
     const stats=[...document.querySelectorAll(".pstat__value")];
     if(stats[0])stats[0].textContent=products.length;
     if(stats[1])stats[1].textContent=products.filter(p=>p.status==="active").length;
-    if(stats[2])stats[2].textContent=products.filter(p=>p.status==="inactive"||p.status==="out-of-stock").length;
+    if(stats[2])stats[2].textContent=products.filter(p=>p.status==="inactive").length;\n    if(stats[3])stats[3].textContent=products.filter(p=>p.status==="out-of-stock").length;\n    tabs.forEach(t=>{const count=products.filter(p=>t.dataset.filter==="all"||p.status===t.dataset.filter).length;t.dataset.total=count;t.textContent=t.textContent.replace(/\\(\\d+\\)/,"("+count+")");});
   }
   function openForm(product){
     let dialog=document.getElementById("productEditor");
@@ -58,7 +58,7 @@
     dialog.querySelector(".product-editor-close").addEventListener("click",()=>dialog.close());
     dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
     dialog.addEventListener("close",()=>dialog.remove());
-    dialog.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget),record={id:product?product.id:"p-"+Date.now(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim(),category:String(fd.get("category")),price:Number(fd.get("price")),stock:Number(fd.get("stock")),status:String(fd.get("status")),sales:product?Number(product.sales||0):0,emoji:product?product.emoji:"🍽️"};if(!record.name||!Number.isFinite(record.price)||record.price<=0)return;const idx=products.findIndex(x=>x.id===record.id);if(idx>=0)products[idx]=record;else products.unshift(record);save();dialog.close();render();});
+    dialog.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget),record={id:product?product.id:"p-"+Date.now(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim(),category:String(fd.get("category")),price:Number(fd.get("price")),stock:Number(fd.get("stock")),status:(Number(fd.get("stock"))===0&&String(fd.get("status"))==="active"?"out-of-stock":String(fd.get("status"))),sales:product?Number(product.sales||0):0,emoji:product?product.emoji:"🍽️"};if(!record.name||!Number.isFinite(record.price)||record.price<=0)return;const idx=products.findIndex(x=>x.id===record.id);if(idx>=0)products[idx]=record;else products.unshift(record);save();dialog.close();render();});
   }
   addButton.addEventListener("click",()=>openForm(null));
   tabs.forEach(t=>t.addEventListener("click",()=>{filter=t.dataset.filter;render();}));
