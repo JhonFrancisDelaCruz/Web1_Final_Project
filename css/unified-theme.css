@@ -221,3 +221,83 @@ body:not(.market):not(.settings-page) [data-theme-toggle]{
 @media(prefers-reduced-motion:reduce){
   body:not(.market) .theme-preference-switch::after{transition:none}
 }
+
+
+/* Site-wide page header cleanup: headers sit directly on the page canvas. */
+body :is(.topbar,.topbar-inner,.page-header,.workspace-header,.header-wrap,.page-heading){
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+body :is(.topbar,.page-header,.workspace-header){
+  color:var(--text-primary)!important;
+}
+body :is(.topbar,.page-header,.workspace-header)::before,
+body :is(.topbar,.page-header,.workspace-header)::after{
+  content:none!important;
+  display:none!important;
+}
+body :is(.topbar__actions,.topbar-actions,.header-actions){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  margin-left:auto!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body :is(.topbar__actions,.topbar-actions,.header-actions)>.theme-toggle{
+  order:999!important;
+  flex:0 0 auto!important;
+  margin-left:4px!important;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search){
+  display:flex;
+  align-items:center;
+  position:relative;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search)::before,
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search)::after{
+  box-shadow:none!important;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search)>input,
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search) input[type="search"]{
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 14px 10px 40px!important;
+  border:1px solid var(--border-subtle)!important;
+  border-radius:999px!important;
+  background:var(--bg-elevated)!important;
+  color:var(--text-primary)!important;
+  box-shadow:none!important;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search) input::placeholder{
+  color:var(--text-secondary)!important;
+  opacity:1;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search):focus-within{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body :is(.search,.search--top,.search--header,.toolbar-search,.header-search) input:focus{
+  border-color:var(--accent-primary)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-primary) 15%,transparent)!important;
+}
+body .main>.topbar>.topbar__actions,
+body .main>.topbar>.topbar-actions,
+body .main>.topbar>.header-actions{margin-left:auto!important}
+@media(max-width:760px){
+  body :is(.topbar__actions,.topbar-actions,.header-actions){width:100%;justify-content:flex-start!important}
+  body :is(.topbar__actions,.topbar-actions,.header-actions)>.theme-toggle{margin-left:auto!important}
+}
