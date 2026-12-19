@@ -60,7 +60,7 @@
     });
   });
 
-  /* -------- Demo password reset notice -------- */
+  /* -------- Password reset information -------- */
   const forgotLink = document.getElementById("forgotLink");
   if (forgotLink) {
     forgotLink.addEventListener("click", (event) => {
