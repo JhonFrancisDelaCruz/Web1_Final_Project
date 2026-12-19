@@ -16,7 +16,7 @@
    document.body.classList.toggle("market-nav-open",open);
    menu.setAttribute("aria-expanded",String(open));
    menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");
-   const icon=menu.querySelector(".mobile-menu-icon");if(icon)icon.textContent=open?"×":"≡";
+   const icon=menu.querySelector(".mobile-menu-icon");if(icon)icon.textContent="≡";
    nav.setAttribute("aria-hidden",String(mobile&&!open));
   }
   close.addEventListener("click",()=>menu.click());
