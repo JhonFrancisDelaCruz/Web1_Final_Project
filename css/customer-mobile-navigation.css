@@ -43,12 +43,12 @@
  .topbar .demo-view-control select { flex:1; max-width:none; min-height:42px; }
  .topbar .mobile-register-link { display:flex !important; }
  body.market-nav-open { overflow:hidden; }
- body.market-nav-open::before { content:""; position:fixed; inset:68px 0 0; z-index:99; background:rgba(13,25,19,.48); }
+ body.market-nav-open::before { content:none!important; display:none!important; }
 }
 @media (max-width:600px) {
  .topbar { min-height:64px; padding:8px 12px; }
  .topbar > #mainNav.main-nav { top:64px; height:calc(100dvh - 64px); }
- body.market-nav-open::before { inset:64px 0 0; }
+ body.market-nav-open::before { content:none!important; display:none!important; }
  .search-panel { flex-direction:column; align-items:stretch; max-width:100%; }
  .search-panel .search-field:first-child,.search-panel .search-field:nth-child(2),.search-panel > select#heroPrice,.search-panel > button[type="submit"] { width:100%; min-width:0; flex:1 1 auto; }
 }
