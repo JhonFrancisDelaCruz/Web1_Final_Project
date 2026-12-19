@@ -639,3 +639,65 @@ body :is(.table-empty,.empty-row,.empty-state) {
     transition: none !important;
   }
 }
+
+ 
+/* Dark mode correction: neutral charcoal surfaces, not the legacy navy palette.
+   These overrides neutralize older fixed blue values in base/admin workspace styles. */
+:root[data-theme="dark"],
+html[data-theme="dark"],
+body.theme-dark:not(.market),
+body[data-theme="dark"]:not(.market){
+  --bg-canvas:#11110F;
+  --bg-surface:#191815;
+  --bg-elevated:#24211C;
+  --border-subtle:#353129;
+  --text-primary:#F5F2EB;
+  --text-secondary:#B4ADA1;
+  --accent-primary:#047857;
+  --accent-hover:#065F46;
+  --chart-grid:#39352D;
+  --chart-track:#302C25;
+  --chart-axis:#A69E91;
+}
+:root[data-theme="dark"] body,
+html[data-theme="dark"] body,
+body.theme-dark:not(.market),
+body[data-theme="dark"]:not(.market){
+  background:var(--bg-canvas)!important;
+  color:var(--text-primary)!important;
+}
+body.theme-dark:not(.market) .layout,
+body.theme-dark:not(.market) .layout>.main,
+body.theme-dark:not(.market) .main,
+body.theme-dark:not(.market) .main-content{
+  background:var(--bg-canvas)!important;
+  color:var(--text-primary)!important;
+}
+body.theme-dark:not(.market) .sidebar,
+body.theme-dark:not(.market) .topbar{
+  background:var(--bg-surface)!important;
+  background-image:none!important;
+  border-color:var(--border-subtle)!important;
+}
+body.theme-dark:not(.market) .layout>.main :is(.card,.set-card,.table-card,.billing,.cust-table-card,.msg-list,.msg-chat,.kpi,.panel,.section-card,.chart-card,.stat-card){
+  background:var(--bg-surface)!important;
+  background-image:none!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-subtle)!important;
+}
+body.theme-dark:not(.market) .layout>.main :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.search input){
+  background:var(--bg-elevated)!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-subtle)!important;
+}
+body.theme-dark:not(.market) .layout>.main :is(table th,tbody tr:hover,.empty,.empty-state,.demo-note,.profile-demo-note){
+  background:var(--bg-elevated)!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-subtle)!important;
+}
+body.theme-dark:not(.market) .layout>.main :is(h1,h2,h3,h4,strong,.section-title,.kpi__value,.stat-value){
+  color:var(--text-primary)!important;
+}
+body.theme-dark:not(.market) .layout>.main :is(p,small,label,.muted,.page-subtitle,.kpi__label,.stat-label){
+  color:var(--text-secondary)!important;
+}
