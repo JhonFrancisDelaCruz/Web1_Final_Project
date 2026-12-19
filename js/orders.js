@@ -61,7 +61,7 @@
         '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
         '</select></td></tr>';
     }).join('');
-    rowsBody.innerHTML = markup || '<tr><td colspan="7" class="empty">No customer orders have been saved in this browser yet.</td></tr>';
+    rowsBody.innerHTML = markup || '<tr><td colspan="7" class="empty">No orders have been received yet.</td></tr>';
     countText.textContent = 'Showing ' + visible.length + ' of ' + orders.length + ' orders saved in this browser';
     if (scrollBox) scrollBox.scrollTop = 0;
   }
