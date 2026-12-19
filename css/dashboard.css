@@ -527,3 +527,20 @@ body.theme-dark .main .card--customers .legend li {
     width: 92px;
   }
 }
+
+
+/* Dashboard heading must blend into the main page surface. */
+body:not(.market) .main > .topbar,
+body:not(.market) .main > .topbar > .dashboard-heading,
+body:not(.market) .main > .topbar > div:first-child {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body:not(.market) .main > .topbar > .dashboard-heading::before,
+body:not(.market) .main > .topbar > .dashboard-heading::after {
+  content: none !important;
+  display: none !important;
+}
