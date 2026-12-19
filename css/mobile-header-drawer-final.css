@@ -6,7 +6,7 @@ body.market-nav-open::before{content:none!important;display:none!important}
 .mobile-menu-icon{display:block!important;width:20px!important;height:20px!important;line-height:20px!important;text-align:center!important;font-size:22px!important;font-weight:500!important}
 #mainNav .mobile-drawer-close{display:none}
 #mobile-backdrop{display:none}
-@media(max-width:900px){
+@media(max-width:1100px){
  .topbar{z-index:100!important;overflow:visible!important}
  .topbar>.topbar-inner{display:flex!important;align-items:center!important;gap:8px!important;padding-inline:12px!important}
  .topbar>.topbar-inner>.wordmark{flex:1 1 auto!important;min-width:0!important;margin-right:0!important}
@@ -275,7 +275,7 @@ html[data-theme="dark"] .topbar #signInLink{
 
 
 /* Final mobile header, compact navigation, cart drawer, and partner-page refinements. */
-@media(max-width:900px){
+@media(max-width:1100px){
   .topbar>.topbar-inner{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important}
   .topbar>.topbar-inner>.wordmark{order:1!important;flex:0 0 auto!important;min-width:0!important;margin:0 auto 0 0!important}
   .topbar>.topbar-inner>.header-controls{order:2!important;flex:0 0 auto!important;margin-left:auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
@@ -371,3 +371,10 @@ html[data-theme="light"] .cart-drawer .empty-cart :is(h2,h3,p,strong,span){color
 html[data-theme="dark"] .cart-drawer .empty-state,
 html[data-theme="dark"] .cart-drawer .drawer-empty,
 html[data-theme="dark"] .cart-drawer .empty-cart{background:#211E1A!important;color:#F9FAFB!important;border-color:#494139!important}
+
+@media(max-width:1100px){
+  .topbar{z-index:1000!important;filter:none!important}
+  #mobile-backdrop{z-index:1090!important;backdrop-filter:none!important}
+  #mainNav.main-nav{z-index:1100!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+  #mainNav .mobile-drawer-close{position:absolute!important;top:14px!important;right:14px!important;z-index:2!important}
+}
