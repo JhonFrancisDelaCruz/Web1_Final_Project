@@ -36,12 +36,46 @@
   var currentFilter = 'all';
   var orders = readOrders();
 
+  function isoDate(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+  }
+  function defaultDateRange() {
+    var today = new Date();
+    var start = new Date(today);
+    start.setDate(start.getDate() - 29);
+    return { from: isoDate(start), to: isoDate(today) };
+  }
+  function readDateRange() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('adili.demo.dateRange') || 'null');
+      if (saved && saved.from && saved.to && saved.from <= saved.to) return saved;
+    } catch (error) {}
+    return defaultDateRange();
+  }
+  function dateLabel(value) {
+    var date = new Date(value + 'T12:00:00');
+    return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  var activeDateRange = readDateRange();
+  function syncDateRangeControls() {
+    var wrap = document.querySelector('[data-date-range]');
+    if (!wrap) return;
+    var from = wrap.querySelector('[data-date-from]');
+    var to = wrap.querySelector('[data-date-to]');
+    var label = wrap.querySelector('[data-date-label]');
+    if (from) from.value = activeDateRange.from;
+    if (to) to.value = activeDateRange.to;
+    if (label) label.textContent = dateLabel(activeDateRange.from) + ' - ' + dateLabel(activeDateRange.to);
+  }
   function render() {
     var query = searchBox.value.trim().toLowerCase();
     var visible = orders.slice().sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); }).filter(function (order) {
       var key = statusKey(order.status);
       var text = [order.id, order.name, order.items, order.customer, order.phone, order.date, order.status].join(' ').toLowerCase();
-      return (currentFilter === 'all' || key === currentFilter) && text.indexOf(query) !== -1;
+      var date = new Date(order.date || order.createdAt || '');
+      var day = Number.isNaN(date.getTime()) ? '' : isoDate(date);
+      var inDateRange = day && day >= activeDateRange.from && day <= activeDateRange.to;
+      return (currentFilter === 'all' || key === currentFilter) && text.indexOf(query) !== -1 && inDateRange;
     });
     var markup = visible.map(function (order) {
       var key = statusKey(order.status);
@@ -95,5 +129,13 @@
   window.addEventListener('storage', function (event) {
     if (event.key === 'adili.orders') { orders = readOrders(); render(); }
   });
+  window.addEventListener('adili:daterange', function (event) {
+    var range = event.detail;
+    if (!range || !range.from || !range.to || range.from > range.to) return;
+    activeDateRange = { from: range.from, to: range.to };
+    syncDateRangeControls();
+    render();
+  });
+  syncDateRangeControls();
   render();
 })();
