@@ -1,0 +1,144 @@
+/* Adili admin responsive recovery.
+   The original page-specific styles remain in control of the visual design.
+   This file only prevents clipping and adapts existing sections to smaller screens. */
+
+body:not(.market) .layout,
+body:not(.market) .main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body:not(.market) .main :is(
+  .row, .row--a, .row--b, .row--sales, .row--insights, .row--tables,
+  .row--cats, .row--dash-primary, .row--dash-secondary, .analytics-grid,
+  .set-grid, .msg-grid, .cust-layout
+) > * {
+  min-width: 0;
+}
+
+body:not(.market) .main :is(
+  .chart, .chart-wrap, .chart-card, .donut-wrap, .table-wrap, .table-scroll
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body:not(.market) .main .chart svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+body:not(.market) .main :is(.table-wrap, .table-scroll) {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  body:not(.market) .layout {
+    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  }
+
+  body:not(.market) .main :is(.row--a, .row--b, .row--sales, .row--insights, .row--cats) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.market) .main :is(.row--a, .row--dash-primary) > .card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  body:not(.market) .main :is(.row--b, .row--insights, .row--cats) > .card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body:not(.market) .main .row--tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.market) .main .kpis--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  body:not(.market) .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.market) .main {
+    width: 100%;
+    padding-inline: clamp(14px, 3vw, 24px);
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.market) .main :is(.row--a, .row--dash-primary) > .card:first-child,
+  body:not(.market) .main :is(.row--b, .row--insights, .row--cats) > .card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body:not(.market) .main .row--tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  body:not(.market) .main {
+    padding: 18px 14px 28px;
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--tables,
+    .row--cats, .row--dash-primary, .row--dash-secondary
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--tables,
+    .row--cats, .row--dash-primary, .row--dash-secondary
+  ) > .card {
+    grid-column: auto;
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(.market) .main .topbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  body:not(.market) .main .card__head {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  body:not(.market) .main {
+    padding-inline: 11px;
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.market) .main .topbar__actions > * {
+    max-width: 100%;
+  }
+}
