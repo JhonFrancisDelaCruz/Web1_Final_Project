@@ -371,3 +371,69 @@ body.theme-dark .site-nav { background: #111b28; }
   .journey { margin-block: 36px; }
 }
 @media (max-width: 420px) { .highlight-grid { grid-template-columns: 1fr; } }
+
+
+/* Dining experience section — tighter editorial layout and clearer card hierarchy */
+.features { padding-top: clamp(42px, 5vw, 64px); padding-bottom: clamp(38px, 4.5vw, 58px); }
+.section-heading {
+  max-width: none; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(260px,.65fr);
+  align-items: end; gap: clamp(28px,5vw,72px); margin: 0 0 26px; text-align: left;
+}
+.section-heading-copy { max-width: 690px; }
+.section-kicker {
+  margin: 0 0 12px; color: #9a7b43; font-size: 10px; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+.section-heading h2 { max-width: 660px; font-size: clamp(32px,4.2vw,50px); line-height: 1.04; }
+.section-heading-aside { max-width: 390px; justify-self: end; padding-bottom: 3px; }
+.section-heading-aside p { margin: 0 0 13px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.section-heading-link { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 12px; font-weight: 800; }
+.section-heading-link span { color: #a8874d; transition: transform .2s ease; }
+.section-heading-link:hover span { transform: translate(3px,-3px); }
+.feature-layout {
+  grid-template-columns: 1.04fr .96fr; grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: 14px; min-height: 0;
+}
+.feature-stack { grid-template-rows: repeat(2,minmax(0,1fr)); gap: 14px; }
+.feature-card { min-height: 0; border-radius: 22px; }
+.feature-collaboration { min-height: 420px; }
+.feature-stack .feature-card { min-height: 203px; }
+.feature-copy { max-width: 520px; padding: clamp(24px,3.2vw,38px); }
+.feature-copy h3 { margin: 10px 0 10px; font-size: clamp(27px,3vw,38px); }
+.feature-copy p { max-width: 38ch; margin: 0 0 19px; color: rgba(255,255,255,.86); font-size: 13px; line-height: 1.65; }
+.feature-tag { display: inline-flex; align-items: center; width: fit-content; padding: 6px 10px; border: 1px solid rgba(255,255,255,.38); border-radius: 99px; color: #fff; background: rgba(24,37,54,.28); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.feature-network { align-items: center; padding: clamp(22px,3vw,34px); }
+.feature-network .network-copy { max-width: 390px; }
+.feature-network .network-copy p { margin: 11px 0 8px; }
+.feature-network .network-copy h3 { margin: 0 0 15px; font-size: clamp(24px,2.5vw,32px); }
+.feature-tag-dark { color: #6f5934; border-color: rgba(155,125,69,.32); background: rgba(255,255,255,.42); }
+.feature-network .button { min-height: 40px; }
+.feature-growth .feature-copy { padding: 25px 30px; }
+.feature-growth .feature-copy h3 { max-width: none; }
+.feature-growth .feature-copy p { max-width: 36ch; margin-bottom: 14px; }
+.feature-growth .button { min-height: 40px; }
+.feature-card:hover { transform: translateY(-4px); }
+.feature-card:hover .feature-photo { transform: scale(1.045); }
+body.theme-dark .section-heading-aside p { color: #c0c7ce; }
+body.theme-dark .section-heading-link { color: #e3cca0; }
+body.theme-dark .feature-tag-dark { color: #e3cca0; border-color: #776747; background: #303744; }
+@media (max-width: 900px) {
+  .section-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+  .section-heading-aside { max-width: 620px; justify-self: start; }
+  .feature-collaboration { min-height: 350px; }
+  .feature-stack .feature-card { min-height: 210px; }
+}
+@media (max-width: 720px) {
+  .section-heading { gap: 10px; margin-bottom: 20px; }
+  .section-heading h2 { font-size: clamp(30px,8vw,40px); }
+  .section-heading-aside p { font-size: 13px; }
+  .feature-collaboration { min-height: 330px; }
+  .feature-stack .feature-card { min-height: 220px; }
+  .feature-copy { padding: 24px; }
+  .feature-growth .feature-copy { padding: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feature-card { animation: feature-rise .65s cubic-bezier(.2,.7,.2,1) both; }
+  .feature-stack .feature-card:nth-child(2) { animation-delay: .1s; }
+  @keyframes feature-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+}
