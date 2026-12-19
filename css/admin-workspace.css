@@ -75,3 +75,183 @@ body.theme-dark .main .tab.is-active,body.theme-dark .main .tab[aria-pressed=tru
 @media(max-width:760px){.layout{display:block}.sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0;padding:12px 14px;overflow:visible}.brand{margin:0 4px 12px;padding:0 8px 12px;font-size:23px}.brand:before{width:31px;height:31px}.nav{display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.nav a{flex:0 0 auto;min-height:38px;padding:9px 12px;border-radius:9px;white-space:nowrap;font-size:12px}.nav a[aria-current=page]{box-shadow:inset 0 -2px #c6a66d}.nav--bottom{margin:4px 2px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}.main{padding:24px 16px 34px}.topbar{margin-bottom:22px!important}.topbar__actions{width:100%;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.main .card{padding:16px}.main .table-card,.main .orders-scroll{max-width:100%;overflow-x:auto}.main table{min-width:680px}}
 @media(max-width:460px){.main{padding:20px 12px 28px}.topbar h1{font-size:29px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi__icon{width:36px;height:36px}.kpi__value{font-size:21px}.topbar__actions>*{max-width:100%}.main .toolbar{align-items:stretch;flex-direction:column}.main .tabs{max-width:100%;overflow-x:auto}.main .tab{flex:0 0 auto}.main .date-range{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.layout *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ==========================================================
+   ADILI ADMIN — ALL-DEVICE RESPONSIVE PASS
+   Scoped to the admin workspace; preserves existing markup,
+   page content, navigation links and demo interactions.
+   ========================================================== */
+
+/* Wide desktop: use available space without stretching content. */
+@media (min-width: 1440px) {
+  .layout { grid-template-columns: 252px minmax(0, 1fr); }
+  .main { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: clamp(36px, 3.2vw, 64px); }
+  .kpis { gap: 18px; }
+  .row--a, .row--b, .row--dash-primary, .row--dash-secondary { gap: 20px; }
+}
+
+/* Laptop and compact desktop: prevent crowded action bars and cards. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .layout { grid-template-columns: 208px minmax(0, 1fr); }
+  .sidebar { padding-inline: 12px; }
+  .main { padding: 28px clamp(18px, 2.2vw, 28px) 38px; }
+  .topbar { align-items: flex-start; flex-wrap: wrap; }
+  .topbar__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row--a, .row--b, .row--dash-primary, .row--dash-secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .row--a > .card:first-child, .row--dash-primary > .card:first-child,
+  .row--a > .card:last-child, .row--dash-primary > .card:last-child {
+    grid-column: 1 / -1;
+  }
+  .main .card, .main .set-card, .main .billing { min-width: 0; }
+}
+
+/* Tablet and phone: turn the sidebar into a compact horizontal navigation. */
+@media (max-width: 760px) {
+  .layout { display: flex !important; flex-direction: column; min-height: 100vh; }
+  .sidebar {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 40;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    max-height: none;
+    overflow: visible !important;
+    padding: 12px 14px 8px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 5px 18px rgba(16,34,50,.08);
+  }
+  .brand { width: fit-content; margin: 0 4px 10px; padding: 0 8px 10px; font-size: 23px; }
+  .brand:before { width: 31px; height: 31px; }
+  .nav, .nav--bottom {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+    padding: 2px 2px 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav--bottom { margin-top: 2px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12); }
+  .nav a {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 10px 13px;
+    white-space: nowrap;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+  .nav a:hover { transform: none; }
+  .nav a[aria-current=page] { box-shadow: inset 0 -2px #c6a66d; }
+  .main { width: 100%; min-width: 0; padding: 24px 18px 34px !important; }
+  .topbar { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 22px !important; }
+  .topbar > div:first-child { width: 100%; }
+  .topbar h1 { font-size: clamp(27px, 5vw, 34px); overflow-wrap: anywhere; }
+  .page-subtitle { max-width: 65ch; font-size: 13px; }
+  .topbar__actions { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 9px; }
+  .topbar__actions > * { min-width: 0; max-width: 100%; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi { min-width: 0; padding: 15px; gap: 10px; }
+  .kpi__meta { min-width: 0; }
+  .kpi__value { overflow-wrap: anywhere; }
+  .row--a, .row--b, .row--dash-primary, .row--dash-secondary {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+  .row--a > .card, .row--b > .card, .row--dash-primary > .card, .row--dash-secondary > .card {
+    grid-column: auto !important;
+    min-width: 0;
+  }
+  .main .card, .main .set-card, .main .billing { min-width: 0; padding: 17px; }
+  .card__head { flex-wrap: wrap; }
+  .card__head > * { min-width: 0; }
+  .chart { min-height: 190px; }
+  .donut-wrap { flex-wrap: wrap; }
+  .main .table-card, .main .orders-scroll, .main .table-scroll, .main .table-wrap {
+    width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main table { min-width: 620px; }
+  .main :is(input, select, textarea) { max-width: 100%; }
+  .main .toolbar { flex-wrap: wrap; }
+  .main .tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .main .tab { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* Small phones: single-column forms and clean, readable dashboard cards. */
+@media (max-width: 560px) {
+  .sidebar { padding: 10px 10px 7px; }
+  .brand { margin-bottom: 8px; font-size: 21px; }
+  .nav, .nav--bottom { gap: 5px; }
+  .nav a { min-height: 40px; padding: 9px 11px; font-size: 11px; }
+  .main { padding: 20px 13px 28px !important; }
+  .topbar { gap: 12px; }
+  .topbar h1 { font-size: clamp(25px, 7vw, 30px); }
+  .page-subtitle { font-size: 12px; line-height: 1.6; }
+  .topbar__actions { align-items: stretch; }
+  .topbar__actions > *, .topbar__actions .btn, .topbar__actions .date-range {
+    flex: 1 1 100%; width: 100%; max-width: 100%;
+  }
+  .topbar__actions .date-range__btn { width: 100%; justify-content: center; }
+  .date-range__panel { left: 0; right: auto; width: min(340px, calc(100vw - 26px)); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .kpi { display: block; padding: 13px !important; }
+  .kpi__icon { width: 36px; height: 36px; margin-bottom: 9px; }
+  .kpi__label { font-size: 10px; line-height: 1.4; }
+  .kpi__value { font-size: clamp(18px, 5vw, 22px); }
+  .kpi__delta { font-size: 10px; line-height: 1.4; }
+  .main .card, .main .set-card, .main .billing { padding: 14px; border-radius: 13px; }
+  .card__head { gap: 9px; }
+  .card__head h2 { font-size: 14px; }
+  .card-note { font-size: 11px; }
+  .pill-select { min-width: 0; max-width: 100%; }
+  .chart { min-height: 170px; }
+  .donut { width: min(124px, 42%); }
+  .legend { gap: 8px; }
+  .legend li { font-size: 10px; }
+  .main .toolbar { align-items: stretch; flex-direction: column; }
+  .main .toolbar > *, .main .search { width: 100%; max-width: 100%; }
+  .main :is(button, .btn, .btn-primary) { min-height: 42px; }
+  .main .icon-action { min-width: 40px; min-height: 40px; }
+  .main .row-line { width: 100%; margin-inline: 0; padding-inline: 10px; }
+}
+
+/* Very narrow devices: avoid clipped controls and overflowing labels. */
+@media (max-width: 380px) {
+  .main { padding-inline: 10px !important; }
+  .sidebar { padding-inline: 8px; }
+  .brand { font-size: 20px; }
+  .nav a { padding-inline: 9px; font-size: 10px; }
+  .kpis { gap: 7px; }
+  .kpi { padding: 11px !important; }
+  .kpi__value { font-size: 18px; }
+  .main .card, .main .set-card, .main .billing { padding: 12px; }
+  .card__head { align-items: flex-start; }
+  .main table { min-width: 580px; }
+}
+
+/* Landscape phones: preserve usable content height and scrollable navigation. */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .sidebar { max-height: 42vh; overflow-y: auto !important; }
+  .brand { margin-bottom: 6px; }
+  .nav a { min-height: 36px; padding-block: 7px; }
+  .main { padding-top: 18px !important; }
+}
+
+/* Respect reduced-motion preferences and prevent hover-only movement on touch. */
+@media (hover: none) {
+  .main :is(button, .btn, .btn-primary):hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar *, .main * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
