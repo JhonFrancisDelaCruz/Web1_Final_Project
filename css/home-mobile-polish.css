@@ -76,8 +76,12 @@ img, input, select, button { max-width: 100%; }
   overscroll-behavior-x: contain;
 }
 .quick-filters .filter-chip { flex: 0 0 auto; white-space: nowrap; }
-.hero-note { color: #4B5563 !important; }
-body.theme-dark .hero-note { color: #9CA3AF !important; }
+.hero-note { color: #F3F4F6 !important; }
+:root[data-theme="dark"] .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]),
+html[data-theme="dark"] .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]),
+body.theme-dark .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]) {
+  color: #F9FAFB !important;
+}
 @media (max-width: 900px) {
   .topbar { min-height: 64px !important; height: auto !important; }
   .topbar > .topbar-inner {
