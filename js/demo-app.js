@@ -67,8 +67,8 @@
     new MutationObserver(() => {
       settings.dark = button.getAttribute("aria-checked") === "true";
       write("settings", settings);
+      try { localStorage.setItem("foodo.dark", settings.dark ? "true" : "false"); } catch (e) {}
       applyPreferences();
-  window.adiliToast = toast;
     }).observe(button, { attributes: true, attributeFilter: ["aria-checked"] });
   });
 

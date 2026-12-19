@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | foodo</title>
+    <title>Dashboard | Adili</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="../css/demo-app.css">
   <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/grid-advanced.css">
   <script src="../js/theme-boot.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
 
     <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
-        <a class="brand" href="dashboard.html">foodo</a>
+        <a class="brand" href="dashboard.html">Adili</a>
 
         <!-- Replace the "#" links with your real pages once they exist (products.html, ...) -->
         <nav class="nav" aria-label="Main">
@@ -34,7 +35,7 @@
 
         <nav class="nav nav--bottom" aria-label="Account">
             <a href="settings.html">Settings</a>
-            <a href="#">Logout</a>
+            <a href="login.html" id="logoutLink">Logout</a>
         </nav>
     </aside>
 
@@ -90,7 +91,7 @@
                 <span class="kpi__icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                 </span>
-                <div>
+                <div class="kpi__meta">
                     <p class="kpi__label">Total Revenue</p>
                     <p class="kpi__value">$12,450</p>
                     <p class="kpi__delta"><b>&uarr; 18.5%</b> vs last month</p>
@@ -101,7 +102,7 @@
                 <span class="kpi__icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
                 </span>
-                <div>
+                <div class="kpi__meta">
                     <p class="kpi__label">Total Orders</p>
                     <p class="kpi__value">1,045</p>
                     <p class="kpi__delta"><b>&uarr; 15.2%</b> vs last month</p>
@@ -112,7 +113,7 @@
                 <span class="kpi__icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
                 </span>
-                <div>
+                <div class="kpi__meta">
                     <p class="kpi__label">New Customers</p>
                     <p class="kpi__value">320</p>
                     <p class="kpi__delta"><b>&uarr; 12.4%</b> vs last month</p>
@@ -123,7 +124,7 @@
                 <span class="kpi__icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
                 </span>
-                <div>
+                <div class="kpi__meta">
                     <p class="kpi__label">Growth Rate</p>
                     <p class="kpi__value">18.2%</p>
                     <p class="kpi__delta"><b>&uarr; 5.7%</b> vs last month</p>
@@ -134,7 +135,7 @@
                 <span class="kpi__icon" aria-hidden="true">
                     <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </span>
-                <div>
+                <div class="kpi__meta">
                     <p class="kpi__label">Avg. Rating</p>
                     <p class="kpi__value">4.2 / 5</p>
                     <p class="kpi__delta"><b>&uarr; 2.1%</b> vs last month</p>
@@ -144,7 +145,7 @@
         </section>
 
         <!-- ============ ROW A: Sales / Revenue by Category / Recent Orders ============ -->
-        <div class="row row--a">
+        <div class="row row--dash-primary row--a">
 
             <section class="card">
                 <div class="card__head">
@@ -219,7 +220,7 @@
         </div>
 
         <!-- ============ ROW B: Top Products / Order Status / Earnings / Customers / Low Stock ============ -->
-        <div class="row row--b">
+        <div class="row row--dash-secondary row--b">
 
             <section class="card">
                 <div class="card__head">
@@ -346,6 +347,7 @@
     </main>
 </div>
 
+<script src="../js/i18n.js"></script>
 <script src="../js/demo-app.js"></script>
 <script src="../js/topbar.js"></script>
 <script src="../js/nav.js"></script>
