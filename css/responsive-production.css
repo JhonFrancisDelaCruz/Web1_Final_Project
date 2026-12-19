@@ -235,3 +235,6 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0}
  body:not(.market) .layout>.main{grid-column:1/-1;width:100%;min-width:0}
 }
+
+body:not(.market) .main :is(.card,.table-card,.set-card,.section-card,.panel,.kpi,.pstat,.admin-market-metrics article):hover{background:var(--adili-bark)!important;border-color:var(--adili-line-hover)!important}
+body:not(.market) .restaurant-card:hover,body:not(.market) .experience-card:hover,body:not(.market) .step-card:hover{background:var(--adili-bark)!important;border-color:var(--adili-line-hover)!important}
