@@ -44,6 +44,7 @@ function render(){
   if(donut){donut.setAttribute('data-center-label','Items sold');donut.setAttribute('data-center-value',String(Object.values(units).reduce((sum,value)=>sum+value,0)));}
  }
  const stats=document.querySelectorAll('.kpi__value');if(stats[0])stats[0].textContent=cats.length;if(stats[1])stats[1].textContent=ps.length;if(stats[2])stats[2].textContent=money(totalRevenue);if(stats[3])stats[3].textContent=orderRecords.length;
+ window.dispatchEvent(new CustomEvent('adili:categorydatachange'));
 }
 table.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cats.find(x=>x.id===b.dataset.toggle||x.id===b.dataset.edit||x.id===b.dataset.remove);if(!c)return;if(b.dataset.toggle){c.active=!c.active;save();render()}else if(b.dataset.edit)modal(c);else if(b.dataset.remove){const assigned=products().filter(product=>String(product.category||'').toLowerCase()===c.name.toLowerCase()).length;if(assigned){UI.toast?UI.toast('Move the '+assigned+' assigned product(s) to another category before deleting this category.','error'):alert('Move assigned products to another category before deleting.');return}if(confirm('Delete category '+c.name+'?')){cats=cats.filter(x=>x.id!==c.id);save();render()}}});
 const add=[...document.querySelectorAll('button')].find(b=>/add category/i.test(b.textContent));add?.addEventListener('click',()=>modal(null));
