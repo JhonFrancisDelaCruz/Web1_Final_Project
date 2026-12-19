@@ -353,3 +353,177 @@ body:not(.market) .main .date-range__btn > span{
   min-width:0!important;
   line-height:1.25!important;
 }
+
+
+/* Sales by Location — clearer distribution card */
+.main .row--b > .card--customers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(16, 145, 96, .075), transparent 42%),
+    var(--card, #fff);
+}
+
+.main .card--customers .card__head {
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.main .card--customers .card__head h2 {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.main .card--customers .card-note {
+  max-width: 230px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.main .card--customers .pill-select {
+  flex: 0 0 auto;
+  min-width: 104px;
+  min-height: 36px;
+  border-radius: 10px;
+}
+
+.main .card--customers .donut-wrap {
+  display: grid;
+  grid-template-columns: minmax(112px,  .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 178px;
+  padding: 8px 0 2px;
+}
+
+.main .card--customers .donut {
+  width: min(100%, 158px);
+  max-width: 158px;
+  filter: drop-shadow(0 5px 12px rgba(20, 35, 28, .08));
+}
+
+.main .card--customers .donut circle {
+  transition: stroke-dasharray .35s ease, stroke-dashoffset .35s ease;
+}
+
+.main .card--customers .dashboard-donut-value {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.main .card--customers .dashboard-donut-label {
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.main .card--customers .legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  align-content: center;
+}
+
+.main .card--customers .legend li {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid var(--card-border, rgba(30, 50, 40, .09));
+  border-radius: 10px;
+  background: rgba(128, 145, 132, .055);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.main .card--customers .legend .dot {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 14%, transparent);
+}
+
+.main .card--customers .legend__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--chart-text, #394653);
+  font-weight: 600;
+}
+
+.main .card--customers .legend__value {
+  color: var(--chart-text, #17283b);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-dark .main .card--customers {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(35, 176, 119, .12), transparent 44%),
+    #202923 !important;
+  border-color: #35443a !important;
+}
+
+body.theme-dark .main .card--customers .legend li {
+  background: rgba(255, 255, 255, .035);
+  border-color: #39483f;
+}
+
+@media (max-width: 680px) {
+  .main .row--b > .card--customers {
+    flex: 0 0 clamp(270px, 84vw, 360px) !important;
+    width: clamp(270px, 84vw, 360px) !important;
+    max-width: 88vw !important;
+    padding: 16px !important;
+  }
+
+  .main .card--customers .donut-wrap {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 150px;
+  }
+
+  .main .card--customers .donut {
+    width: 108px;
+  }
+
+  .main .card--customers .legend {
+    gap: 6px;
+  }
+
+  .main .card--customers .legend li {
+    min-height: 31px;
+    padding: 6px 7px;
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .main .card--customers .legend__value {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .main .card--customers .card__head {
+    flex-wrap: wrap;
+  }
+
+  .main .card--customers .donut-wrap {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .main .card--customers .donut {
+    width: 92px;
+  }
+}
