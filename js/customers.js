@@ -18,7 +18,7 @@
   const search = document.getElementById("customerSearch");
   const build = () => {
     const map = new Map();
-    readOrders().filter(order => String(order.status || "").toLowerCase() !== "cancelled").forEach(order => {
+    readOrders().filter(order => !['cancelled','canceled'].includes(String(order.status || '').toLowerCase())).forEach(order => {
       const name = String(order.customer || "").trim();
       if (!name) return;
       const phone = String(order.phone || "").trim();
