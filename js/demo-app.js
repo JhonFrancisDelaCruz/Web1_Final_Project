@@ -334,6 +334,10 @@
       row.dataset.index = String(Math.max(0, ...[...categoryBody.querySelectorAll("tr[data-index]")].map(item => Number(item.dataset.index) || 0)) + 1);
       const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
       if (nameCell) nameCell.textContent = name.trim();
+      const cells = row.querySelectorAll("td");
+      if (cells[1]) cells[1].textContent = "0";
+      if (cells[2]) cells[2].textContent = "₱0";
+      if (cells[3]) cells[3].textContent = "—";
       categoryBody.appendChild(row);
       const track = document.getElementById("catTrack");
       const template = track?.querySelector(".cat-card");
