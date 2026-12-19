@@ -239,7 +239,7 @@
         if (title) title.textContent = value;
         card.querySelector('button[aria-label^="Edit "]')?.setAttribute("aria-label", "Edit " + value);
         card.querySelector('button[aria-label^="Delete "]')?.setAttribute("aria-label", "Delete " + value);
-        const row = document.querySelector('#catRows tr[data-name="' + oldName.replace(/"/g, '\\"') + '"]');
+        const row = [...document.querySelectorAll("#catRows tr[data-name]")].find(item => item.dataset.name === oldName);
         if (row) {
           row.dataset.name = value;
           const name = row.querySelector(".cat-name span:last-child");
@@ -288,8 +288,14 @@
       const action = event.target.closest("[data-action]")?.dataset.action;
       if (!action || !selectedCategoryRow) return;
       if (action === "delete" && confirm("Delete this category from this browser?")) {
+        const deletedName = selectedCategoryRow.dataset.name || "";
         selectedCategoryRow.remove();
+        const card = [...(categoryTrack?.querySelectorAll(".cat-card") || [])].find(item => item.dataset.name === deletedName);
+        card?.remove();
         persistTable("catRows");
+        persistTable("catTrack");
+        document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("headerSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
         toast("Category deleted.");
       } else if (action === "edit") {
         const nameCell = selectedCategoryRow.querySelector("[data-name], td:nth-child(2), td:first-child");
@@ -298,7 +304,18 @@
         if (name && name.trim()) {
           selectedCategoryRow.dataset.name = name.trim();
           if (nameCell) nameCell.textContent = name.trim();
+          const card = [...(categoryTrack?.querySelectorAll(".cat-card") || [])].find(item => item.dataset.name === oldName);
+          if (card) {
+            card.dataset.name = name.trim();
+            const title = card.querySelector(".cat-card__name");
+            if (title) title.textContent = name.trim();
+            card.querySelector('button[aria-label^="Edit "]')?.setAttribute("aria-label", "Edit " + name.trim());
+            card.querySelector('button[aria-label^="Delete "]')?.setAttribute("aria-label", "Delete " + name.trim());
+            persistTable("catTrack");
+          }
           persistTable("catRows");
+          document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("headerSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
           toast("Category updated.");
         }
       } else if (action === "view") {
