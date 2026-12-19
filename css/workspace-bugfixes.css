@@ -1,0 +1,46 @@
+/* Targeted partner-workspace layout, contrast, and content recovery. */
+:root[data-theme="dark"] .owner-menu-page input,
+:root[data-theme="dark"] body.admin-operations input,
+:root[data-theme="dark"] body.admin-operations select,
+:root[data-theme="dark"] body.admin-operations textarea,
+:root[data-theme="dark"] .main input,
+:root[data-theme="dark"] .main select,
+:root[data-theme="dark"] .main textarea{
+ background:#211e1a!important;color:#f9fafb!important;border:1px solid #494139!important;
+}
+:root[data-theme="dark"] .main select option{background:#211e1a!important;color:#f9fafb!important}
+#ownerRestaurant,#dishName,#dishCategory,#dishPrice,#dishDescription{
+ background:var(--bg-elevated,#211e1a);color:var(--text-primary,#f9fafb);border:1px solid var(--border-subtle,#494139);border-radius:9px;
+}
+#ownerRestaurant option,#dishCategory option{background:#211e1a;color:#f9fafb}
+#changePasswordButton,#changePasswordButton span{color:#F9FAFB!important}
+:root[data-theme="light"] #changePasswordButton,
+:root[data-theme="light"] #changePasswordButton span{color:#24211d!important}
+.message-thread{background:#176b4b!important;border-color:#23845d!important;color:#fff!important}
+.message-thread strong,.message-thread span,.message-thread small{color:#fff!important}
+.message-thread:hover,.message-thread.is-active{background:#12583e!important;color:#fff!important}
+.message-thread small{opacity:.94}
+.otable .badge--ready{background:#dbeafe!important;color:#123b69!important;border:1px solid #93c5fd!important}
+:root[data-theme="dark"] .otable .badge--ready{background:#1e3a5f!important;color:#dbeafe!important;border-color:#315f91!important}
+.orders-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.orders-scroll .otable{min-width:920px;width:100%}
+.otable td,.otable th{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.status-list .status,.status-list .status__body,.status-list .status__row{min-width:0}
+.status-list .status__row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.status-list .status__row small,.status-list .status__row strong,
+.activity li,.activity li>span,.activity strong,.activity small,.activity time{
+ min-width:0;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important
+}
+.status-list .status__row small,.status-list .status__row strong,.activity time{white-space:nowrap}
+.activity li{grid-template-columns:minmax(0,1fr) auto!important;gap:12px}
+.activity li>span{display:block;white-space:normal}
+.activity strong,.activity small{display:block;white-space:normal}
+.activity strong{overflow-wrap:anywhere}
+.activity small{overflow-wrap:break-word}
+.analytics-order-id,.analytics-currency,.analytics-status{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+#catRows td{white-space:nowrap}
+.category-add-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface);color:var(--text-primary)}
+.category-add-panel p{margin:4px 0 0;color:var(--text-secondary)}
+.category-add-panel button{white-space:nowrap}
+@media(max-width:760px){.activity li{grid-template-columns:minmax(0,1fr)!important}.activity time{justify-self:start}.orders-scroll .otable{min-width:880px}}
+@media(prefers-reduced-motion:reduce){.orders-scroll{scroll-behavior:auto!important}}
