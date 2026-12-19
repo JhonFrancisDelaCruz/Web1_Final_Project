@@ -30,7 +30,7 @@
       <a href="#about">About</a>
     </nav>
     <div class="header-actions">
-      <button class="theme-chip" id="landingThemeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      <button class="theme-chip" id="landingThemeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
       <a class="sign-in" href="login.html">Sign In</a>
       <a class="button button-dark header-cta" href="signup.html">Get Started</a>
     </div>
@@ -38,7 +38,7 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-image"></div>
+      <img class="hero-image" src="../components/hero.avif" alt="" fetchpriority="high">
       <div class="hero-shade"></div>
       <div class="hero-content">
         <h1>DISCOVER. ORDER. DINE.</h1>
@@ -59,7 +59,7 @@
       </div>
 
       <div class="feature-layout">
-        <article class="feature-card feature-collaboration">
+        <article class="feature-card feature-collaboration"><img class="feature-photo" src="../components/colab.avif" alt="" loading="lazy">
           <div class="feature-overlay"></div>
           <div class="feature-copy">
             <h3>Discover local<br>restaurants</h3>
@@ -70,23 +70,21 @@
         <div class="feature-stack">
           <article class="feature-card feature-network">
             <div class="network-copy">
-              <p>Expand your connections with like-minded<br class="desktop-break">
-                entrepreneurs and industry leaders.</p>
+              <p>Browse menus from local restaurants<br class="desktop-break">
+                and discover your next favorite meal.</p>
               <h3>Order Your Favorites</h3>
               <a class="button button-dark" href="signup.html">Explore</a>
             </div>
-            <div class="network-symbol" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
+            <div class="network-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 32a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 53c0-9 9-15 20-15s20 6 20 15M9 26a7 7 0 1 0 0-14M5 48c0-6 4-10 11-12M55 26a7 7 0 1 1 0-14M59 48c0-6-4-10-11-12"/></svg></div>
           </article>
 
-          <article class="feature-card feature-growth">
+          <article class="feature-card feature-growth"><img class="feature-photo" src="../components/growth.avif" alt="" loading="lazy">
             <div class="feature-overlay"></div>
             <div class="feature-copy">
               <h3>Book a<br>Table</h3>
               <a class="button button-light" href="#how-it-works">View Insight</a>
             </div>
-            <span class="growth-symbol" aria-hidden="true">▮▮▮</span>
+            <span class="growth-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 25V7M4 25h24M9 20l6-7 5 4 8-10"/></svg></span>
           </article>
         </div>
       </div>
@@ -106,25 +104,25 @@
         <div class="steps-grid">
           <article class="step">
             <span class="step-number">1</span>
-            <div class="step-icon">♧</div>
+            <div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/></svg></div>
             <h3>Find a Restaurant</h3>
             <p>Search by restaurant, cuisine, or location and explore menus.</p>
           </article>
           <article class="step">
             <span class="step-number">2</span>
-            <div class="step-icon">◇</div>
+            <div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-1.5 14h-13L4 5Z"/><path d="M8 5a4 4 0 0 1 8 0M8 10h8"/></svg></div>
             <h3>Choose Your Food</h3>
             <p>Pick your favorite dishes and add them to your cart.</p>
           </article>
           <article class="step">
             <span class="step-number">3</span>
-            <div class="step-icon">⌕</div>
+            <div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 8h10M7 12h6M7 16h8"/></svg></div>
             <h3>Manage Your Orders</h3>
             <p>Choose delivery, pickup, or send a table reservation request.</p>
           </article>
           <article class="step">
             <span class="step-number">4</span>
-            <div class="step-icon">▤</div>
+            <div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8L12 3Z"/></svg></div>
             <h3>Enjoy Your Experience</h3>
             <p>Follow your saved orders and reservation requests in one place.</p>
           </article>
@@ -199,10 +197,10 @@
         <a class="footer-logo" href="#home"><img src="../components/logo.png" alt="Adili logo"></a>
         <p class="follow-label">Follow Us</p>
         <div class="socials">
-          <a href="#home" aria-label="Facebook">f</a>
-          <a href="#home" aria-label="Instagram">◎</a>
-          <a href="#home" aria-label="LinkedIn">in</a>
-          <a href="#home" aria-label="TikTok">♪</a>
+          <a href="#home" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 16 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8Z"/></svg></a>
+          <a href="#home" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a href="#home" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5v.01M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg></a>
+          <a href="#home" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c1 3 3 5 6 5"/></svg></a>
         </div>
       </div>
 
