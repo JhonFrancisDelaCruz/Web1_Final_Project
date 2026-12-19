@@ -55,3 +55,11 @@ body.theme-dark.admin-operations .section-head input[type="search"] { background
   body.admin-operations .section-head { align-items:stretch; }
   body.admin-operations .section-head input[type="search"] { width:100%; }
 }
+
+.admin-market-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.admin-market-metrics article{display:grid;gap:7px;padding:18px 20px;border:1px solid var(--border,#dce4de);border-radius:14px;background:var(--surface,#fff)}
+.admin-market-metrics article span{color:var(--muted,#68766d);font-size:12px;font-weight:650}
+.admin-market-metrics article strong{color:var(--text,#26352c);font-size:28px;line-height:1.1}
+body.theme-dark.admin-operations .admin-market-metrics article{background:#1c2b23;border-color:#3a5144}
+body.theme-dark.admin-operations .admin-market-metrics article strong{color:#e7eee9}
+@media(max-width:700px){.admin-market-metrics{grid-template-columns:1fr}}
