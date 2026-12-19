@@ -36,7 +36,7 @@
 
 
   // Rebuild every restaurant workspace sidebar from one canonical navigation map.
-  if (!document.body.classList.contains("admin-operations")) {
+  {
     const primaryNav = sidebar.querySelector(".nav:not(.nav--bottom)");
     const bottomNav = sidebar.querySelector(".nav--bottom");
     const customerLink = sidebar.querySelector(".sidebar-customer-link");
