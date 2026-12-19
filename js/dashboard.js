@@ -69,6 +69,10 @@
   function drawLineChart(container, dataset, description) {
     if (!container) return;
     clear(container);
+    if (!dataset || !Array.isArray(dataset.values) || !dataset.values.length || !dataset.values.some(function (value) { return Number.isFinite(Number(value)); })) {
+      container.textContent = 'No recorded data yet.';
+      return;
+    }
     var width = Math.max(container.clientWidth || 320, 260);
     var height = 232;
     var margin = { top: 16, right: 12, bottom: 32, left: 54 };
