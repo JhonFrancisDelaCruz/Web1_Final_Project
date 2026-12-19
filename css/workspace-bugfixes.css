@@ -44,8 +44,34 @@
 .activity .analytics-order-id,.activity .analytics-status,.activity .analytics-currency{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none}
 
 
-/* Messages use neutral rows in both themes; selection is shown by a subtle accent. */
-.message-thread{background:var(--bg-elevated)!important;border:1px solid var(--border-subtle)!important;color:var(--text-primary)!important}
-.message-thread :is(strong,span){color:var(--text-primary)!important}
-.message-thread small{color:var(--text-secondary)!important;opacity:1!important}
-.message-thread:hover,.message-thread.is-active{background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface))!important;border-color:var(--accent-primary)!important}
+/* Inbox rows stay neutral until a conversation is selected. */
+.message-thread{
+ background:#161F1B!important;
+ border:1px solid rgba(255,255,255,.10)!important;
+ color:#F9FAFB!important;
+ transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.message-thread :is(strong,span){color:#F9FAFB!important}
+.message-thread small{color:#D1D5DB!important;opacity:1!important}
+:root[data-theme="light"] .message-thread,
+html[data-theme="light"] .message-thread{
+ background:#FAF8F5!important;
+ border-color:rgba(35,43,38,.14)!important;
+ color:#242A26!important;
+}
+:root[data-theme="light"] .message-thread :is(strong,span),
+html[data-theme="light"] .message-thread :is(strong,span){color:#242A26!important}
+:root[data-theme="light"] .message-thread small,
+html[data-theme="light"] .message-thread small{color:#59635D!important}
+/* Hover remains neutral; emerald is reserved for the open conversation. */
+.message-thread:not(.is-active):hover{background:#202C26!important;border-color:rgba(255,255,255,.18)!important}
+:root[data-theme="light"] .message-thread:not(.is-active):hover,
+html[data-theme="light"] .message-thread:not(.is-active):hover{background:#F1EEE8!important;border-color:rgba(35,43,38,.22)!important}
+.message-thread.is-active,
+.message-thread.is-active:hover{
+ background:#087A55!important;
+ border-color:#0A9668!important;
+ color:#FFFFFF!important;
+}
+.message-thread.is-active :is(strong,span,small){color:#FFFFFF!important;opacity:1!important}
+
