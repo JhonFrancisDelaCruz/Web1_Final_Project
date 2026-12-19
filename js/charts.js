@@ -69,12 +69,27 @@
     });
     return months;
   }
+  function categoryRevenueData(){
+    var products=[];try{var storedProducts=JSON.parse(localStorage.getItem('adili.products')||'[]');if(Array.isArray(storedProducts))products=storedProducts;}catch(e){}
+    var categories=[];try{var savedCategories=JSON.parse(localStorage.getItem('adili.categories')||'[]');if(Array.isArray(savedCategories))categories=savedCategories.map(function(item){return typeof item==='string'?item:item&&item.name;}).filter(Boolean);}catch(e){}
+    products.forEach(function(product){if(product&&product.category&&!categories.includes(product.category))categories.push(product.category);});
+    var byName=new Map(products.map(function(product){return[String(product.name||'').toLowerCase(),product];}));
+    var totals=new Map(categories.map(function(name){return[name,0];}));
+    function add(name,amount){var key=String(name||'Other');totals.set(key,(totals.get(key)||0)+(Number(amount)||0));}
+    readOrders().forEach(function(order){
+      if(['cancelled','canceled'].includes(String(order.status||'').toLowerCase()))return;
+      var items=Array.isArray(order.lineItems)?order.lineItems:order.items;
+      if(Array.isArray(items)){items.forEach(function(item){var name=String(item.name||item.title||''),product=byName.get(name.toLowerCase()),qty=Math.max(1,Number(item.qty||item.quantity||1)),price=Number(item.price||item.unitPrice||product&&product.price||0);add(product&&product.category||item.category,price*qty);});}
+      else if(typeof items==='string'){var pattern=/([^,]+?)(?:\\s*[×x]\\s*(\\d+))?(?:,|$)/g,match;while((match=pattern.exec(items))!==null){var name=match[1].trim(),product=byName.get(name.toLowerCase());if(!name||!product)continue;var qty=Math.max(1,Number(match[2]||1));add(product.category,Number(product.price||0)*qty);}}
+    });
+    return Array.from(totals.entries()).filter(function(entry){return entry[1]>0;}).sort(function(a,b){return b[1]-a[1];}).map(function(entry){return{label:entry[0],value:entry[1]};});
+  }
   function setupBars(box){
     function draw(){
-      var live=box.getAttribute('data-source')==='customer-growth'?customerGrowthData():null;
+      var source=box.getAttribute('data-source');var live=source==='customer-growth'?customerGrowthData():source==='category-revenue'?categoryRevenueData():null;
       var labels=live?live.map(function(p){return p.label;}):(box.getAttribute('data-labels')||'').split(',');
       var values=live?live.map(function(p){return p.value;}):(box.getAttribute('data-values')||'').split(',').map(function(v){return Math.max(0,Number(v)||0);});
-      if(!labels.length||!values.length||!values.some(Number.isFinite)){box.textContent='No recorded data yet.';return;}
+      if(!labels.length||!values.length||!values.some(function(value){return Number(value)>0;})){box.textContent='No recorded data yet.';return;}
       var steps=Number(box.getAttribute('data-steps'))||4,color=box.getAttribute('data-color')||'#3985E8',isMoney=box.getAttribute('data-format')==='money';
       var W=Math.max(box.clientWidth||320,280),H=Number(box.getAttribute('data-height'))||190,m={top:22,right:12,bottom:34,left:42},iw=W-m.left-m.right,ih=H-m.top-m.bottom,scale=niceScale(Math.max.apply(null,values),steps),y=function(v){return m.top+ih*(1-v/scale.max);};
       box.innerHTML='';var chart=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':box.getAttribute('data-label')||'Bar chart',preserveAspectRatio:'xMidYMid meet'});addDefs(chart,'barFillGradient',color);
