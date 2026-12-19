@@ -16,7 +16,7 @@
 
   document.querySelectorAll(".nav--bottom a, a[href='login.html']").forEach((link) => {
     const text = (link.textContent || "").trim().toLowerCase();
-    if (text === "logout" || link.id === "logoutLink") {
+    if (text === "logout" || text === "log out" || link.id === "logoutLink" || link.hasAttribute("data-logout-link")) {
       link.href = "login.html";
       link.addEventListener("click", clearSession);
     }
