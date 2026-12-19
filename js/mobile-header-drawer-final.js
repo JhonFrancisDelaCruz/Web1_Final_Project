@@ -9,7 +9,7 @@
   let close=nav.querySelector(".mobile-drawer-close");
   if(!close){close=document.createElement("button");close.type="button";close.className="mobile-drawer-close";close.setAttribute("aria-label","Close navigation");close.textContent="×";nav.insertBefore(close,nav.firstChild);}
   function update(){
-   const mobile=window.matchMedia("(max-width: 900px)").matches;
+   const mobile=window.matchMedia("(max-width: 1100px)").matches;
    if(mobile&&nav.parentElement!==document.body)document.body.appendChild(nav);
    else if(!mobile&&nav.parentElement!==headerInner)headerInner.insertBefore(nav,headerInner.querySelector(".header-controls"));
    const open=nav.classList.contains("open")&&mobile;
