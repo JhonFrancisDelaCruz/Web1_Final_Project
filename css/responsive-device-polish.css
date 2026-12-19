@@ -68,22 +68,22 @@ body:not(.market) .main{min-width:0;width:100%}
 }
 /* Storefront/customer-facing pages */
 @media(max-width:900px){
- body.market :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:min(100% - 32px,100%);max-width:100%}
- body.market :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
- body.market :is(.hero,.entry-hero){min-height:0}
- body.market :is(.search-panel,.search-form,.hero-search){max-width:100%;min-width:0}
+ body:not(:has(.layout)) :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:min(100% - 32px,100%);max-width:100%}
+ body:not(:has(.layout)) :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(:has(.layout)) :is(.hero,.entry-hero){min-height:0}
+ body:not(:has(.layout)) :is(.search-panel,.search-form,.hero-search){max-width:100%;min-width:0}
 }
 @media(max-width:640px){
- body.market :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:calc(100% - 28px);margin-inline:auto}
- body.market :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid,.checkout-grid,.cart-layout){grid-template-columns:minmax(0,1fr)}
- body.market :is(.hero,.entry-hero){padding-block:clamp(28px,8vw,52px)}
- body.market :is(.hero h1,.entry-hero h1){font-size:clamp(30px,9vw,44px);line-height:1.08}
- body.market :is(.search-panel,.search-form,.hero-search){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
- body.market :is(.search-panel,.search-form,.hero-search) :is(input,select,button){width:100%;min-width:0;min-height:44px}
- body.market :is(.topbar,.navbar,.header-inner,.topbar-inner){max-width:100%;min-width:0}
- body.market :is(.restaurant-card,.product-card,.category-card,.panel,.card){min-width:0}
- body.market :is(.modal,.dialog,[role="dialog"]){width:calc(100vw - 24px)!important;max-width:520px!important;margin-inline:auto}
- body.market :is(input,select,textarea){font-size:16px}
+ body:not(:has(.layout)) :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:calc(100% - 28px);margin-inline:auto}
+ body:not(:has(.layout)) :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid,.checkout-grid,.cart-layout){grid-template-columns:minmax(0,1fr)}
+ body:not(:has(.layout)) :is(.hero,.entry-hero){padding-block:clamp(28px,8vw,52px)}
+ body:not(:has(.layout)) :is(.hero h1,.entry-hero h1){font-size:clamp(30px,9vw,44px);line-height:1.08}
+ body:not(:has(.layout)) :is(.search-panel,.search-form,.hero-search){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+ body:not(:has(.layout)) :is(.search-panel,.search-form,.hero-search) :is(input,select,button){width:100%;min-width:0;min-height:44px}
+ body:not(:has(.layout)) :is(.topbar,.navbar,.header-inner,.topbar-inner){max-width:100%;min-width:0}
+ body:not(:has(.layout)) :is(.restaurant-card,.product-card,.category-card,.panel,.card){min-width:0}
+ body:not(:has(.layout)) :is(.modal,.dialog,[role="dialog"]){width:calc(100vw - 24px)!important;max-width:520px!important;margin-inline:auto}
+ body:not(:has(.layout)) :is(input,select,textarea){font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
