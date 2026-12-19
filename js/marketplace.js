@@ -29,9 +29,13 @@ const mergeSavedRestaurants=(saved,{persist=true}={})=>{
         return [...entry.slice(0,4),entry[4]||seeded?.[4]||"photo-1547592180-85f173990554"];
       }):seed.menu};
   });
-  saved.forEach(item=>{
-    if(item&&item.slug&&!merged.some(existing=>existing.slug===item.slug)){
-      const seedMenu=Array.isArray(item.menu)?item.menu.map(entry=>Array.isArray(entry)?[...entry.slice(0,4),entry[4]||"photo-1547592180-85f173990554"]:entry):[];
+  // Bound imported local data and use a Set to avoid quadratic startup work
+  // when old browser storage contains many restaurant records.
+  const knownSlugs=new Set(merged.map(item=>item.slug));
+  saved.slice(0,200).forEach(item=>{
+    if(item&&item.slug&&!knownSlugs.has(item.slug)){
+      knownSlugs.add(item.slug);
+      const seedMenu=Array.isArray(item.menu)?item.menu.slice(0,200).map(entry=>Array.isArray(entry)?[...entry.slice(0,4),entry[4]||"photo-1547592180-85f173990554"]:entry):[];
       merged.push({...item,photo:typeof item.photo==="string"&&item.photo.trim()?item.photo:img("photo-1547592180-85f173990554"),menu:seedMenu});
     }
   });
