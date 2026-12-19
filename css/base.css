@@ -1319,7 +1319,6 @@ button, .btn, a { -webkit-tap-highlight-color:transparent; }
 }
 
 
-<<<<<<< HEAD
 /* ===== Adili whole-UI polish (global) ===== */
 :root{
   --ui-bg:#f6f4ef;
@@ -1438,7 +1437,6 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation:none !important; transition:none !important;}
 }
-=======
 
 /* =========================================================
    ADILI DESIGN SYSTEM REFRESH — Midnight Navy / Antique Gold
@@ -1501,4 +1499,3 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
 .nav a:hover { background:rgba(255,255,255,.08); }
 .topbar h1 { color:#17283b; letter-spacing:-.035em; }
 .card,.table-card,.set-card,.date-range__panel { border-radius:16px; box-shadow:var(--shadow-soft); border-color:var(--border); }
->>>>>>> 667c400ceb588f1b2e959b60676680c4802d3580
