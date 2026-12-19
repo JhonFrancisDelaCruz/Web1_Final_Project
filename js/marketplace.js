@@ -46,7 +46,7 @@ if(Array.isArray(ownerProducts)&&ownerProducts.length){
   if(ownerRestaurant){
     ownerRestaurant.menu=ownerProducts.filter(item=>item&&item.status==="active"&&Number(item.stock)>0).map(item=>{
       const category=item.category==="Drinks"?"Drinks":item.category==="Dessert"?"Desserts":"Popular";
-      return [category,item.name,Number(item.price),item.description||"Freshly prepared for you.","photo-1547592180-85f173990554"];
+      return [category,item.name,Number(item.price),item.description||"Freshly prepared for you.",item.imageId||"photo-1547592180-85f173990554"];
     });
     save("admin.restaurants",restaurants);
   }
