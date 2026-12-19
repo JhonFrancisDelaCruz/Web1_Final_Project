@@ -6,7 +6,7 @@
     const session = raw ? JSON.parse(raw) : null;
     const allowed = session && session.mode === "user" && ["partner", "admin"].includes(session.role);
     const adminPage = document.body.classList.contains("admin-operations");
-    if (!allowed || (adminPage && session.role !== "admin") || (!adminPage && session.role !== "partner")) {
+    if (!allowed || (adminPage && session.role !== "admin")) {
       window.location.replace("../login?role=" + (adminPage ? "admin" : "partner"));
     }
   } catch {
