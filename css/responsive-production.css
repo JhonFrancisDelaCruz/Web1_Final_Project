@@ -117,7 +117,7 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .topbar .signin-link{display:flex!important}
  body:not(.market) .topbar .cart-trigger{display:inline-flex!important}
  body:not(.market) .topbar .main-nav::before{content:"EXPLORE ADILI";display:block;color:var(--adili-stone);font-size:10px;letter-spacing:.16em;font-weight:800;margin:0 10px 8px}
- body:not(.market) .market-nav-open{overflow:hidden}
+ body:not(.market).market-nav-open{overflow:hidden}
  body:not(.market) .main .kpis,body:not(.market) .main .kpi-grid,body:not(.market) .main .admin-market-metrics{grid-template-columns:1fr}
  body:not(.market) .main :is(.chart-grid,.dashboard-grid,.analytics-grid){grid-template-columns:1fr}
  body:not(.market) .main .sidebar{position:fixed!important;top:0;bottom:0;left:0;z-index:1300;width:min(300px,88vw);height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 60px rgba(0,0,0,.5)}
@@ -189,3 +189,21 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .footer-brand{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Correctly bind the workspace drawer to the body state toggled by nav.js. */
+@media(max-width:1023px){
+ body:not(.market) .layout>.sidebar{position:fixed!important;top:0;bottom:0;left:0;z-index:1300;width:min(300px,88vw);height:100dvh;max-height:100dvh;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+ body:not(.market).nav-open .layout>.sidebar{transform:translateX(0)!important}
+ body:not(.market) .nav-backdrop{display:block!important;position:fixed;inset:0;z-index:1290;background:rgba(0,0,0,.64);opacity:0;visibility:hidden;pointer-events:none}
+ body:not(.market).nav-open .nav-backdrop{opacity:1;visibility:visible;pointer-events:auto}
+ body:not(.market) .main .topbar .burger{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;background:var(--adili-bark)!important;color:var(--adili-cream)!important;border:1px solid var(--adili-line)!important}
+}
+@media(min-width:1024px){body:not(.market) .main .topbar .burger{display:none!important}}
+@media(max-width:767px){
+ body:not(.market) .main .topbar{position:relative!important;top:auto!important}
+ body:not(.market) .main .topbar .burger{order:-1}
+ body:not(.market) .main .topbar__actions{display:flex;flex-wrap:wrap}
+ body:not(.market) .main .topbar__actions>*{min-height:44px}
+ body:not(.market) .main .kpis,body:not(.market) .main .kpi-grid,body:not(.market) .main .admin-market-metrics{grid-template-columns:minmax(0,1fr)!important}
+ body:not(.market) .main .sidebar .nav{display:flex;flex-direction:column;overflow:visible}
+}
