@@ -1499,3 +1499,27 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
 .nav a:hover { background:rgba(255,255,255,.08); }
 .topbar h1 { color:#17283b; letter-spacing:-.035em; }
 .card,.table-card,.set-card,.date-range__panel { border-radius:16px; box-shadow:var(--shadow-soft); border-color:var(--border); }
+
+
+/* Shared page-heading transparency: keep heading wrappers on the page surface. */
+:where(
+  .topbar,
+  .dashboard-heading,
+  .page-heading,
+  .page-header,
+  .workspace-heading,
+  .workspace-header,
+  .admin-page-header,
+  .content-heading,
+  .market-heading,
+  .heading-wrapper,
+  .title-wrapper,
+  .page-title-wrap,
+  .section-title-wrap
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
