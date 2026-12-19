@@ -1,10 +1,11 @@
 /* Browser-local restaurant menu editor shared with the diner storefront. */
 (() => {
   "use strict";
+  const UI=window.AdiliComponents||{};
   const KEY="adili.admin.restaurants";
   const $=id=>document.getElementById(id);
-  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[];}catch{return [];}};
-  const write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch{return false;}};
+  const read=()=>{const v=UI.read?UI.read(KEY,[]):(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}})();return Array.isArray(v)?v:[];};
+  const write=v=>UI.write?UI.write(KEY,v):(()=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch{return false;}})();
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let restaurants=read();
   const selector=$("ownerRestaurant"),rows=$("ownerMenuRows"),form=$("ownerMenuForm");
