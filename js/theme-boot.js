@@ -1,4 +1,4 @@
-/* Adili global theme controller: customer storefront toggle and settings-only workspace switch. */
+/* Adili global theme controller: one consistent header toggle across storefront, workspace, and static pages. */
 (function () {
   "use strict";
   if (window.__adiliThemeControllerLoaded) return;
