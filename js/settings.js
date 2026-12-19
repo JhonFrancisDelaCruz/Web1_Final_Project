@@ -36,8 +36,8 @@
 
   document.querySelectorAll('.switch').forEach(function (sw) {
     var key = sw.getAttribute('data-key');
-    var saved = key === 'dark' && typeof preferences.dark === 'boolean'
-      ? (preferences.dark ? 'true' : 'false') : load(key, null);
+    var saved = key === 'dark'
+      ? (document.documentElement.dataset.theme === 'dark' ? 'true' : 'false') : load(key, null);
     if (saved !== null) sw.setAttribute('aria-checked', saved);
     sw.addEventListener('click', function () {
       var on = sw.getAttribute('aria-checked') !== 'true';
@@ -46,10 +46,12 @@
       if (key === 'dark') {
         preferences.dark = on;
         writeShared(preferences);
-        document.body.classList.toggle('theme-dark', on);
-        document.documentElement.classList.toggle('theme-dark', on);
-        document.documentElement.style.colorScheme = on ? 'dark' : 'light';
-        try { localStorage.setItem('foodo.dark', on ? 'true' : 'false'); } catch (e) {}
+        if (window.AdiliTheme && typeof window.AdiliTheme.set === 'function') {
+          window.AdiliTheme.set(on ? 'dark' : 'light');
+        } else {
+          document.documentElement.dataset.theme = on ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = on ? 'dark' : 'light';
+        }
       }
     });
   });
