@@ -116,7 +116,8 @@
         var sort = sortBy.value;
 
         // 1) order the rows
-        rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));\n        var ordered = rows.slice();
+        rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));
+        var ordered = rows.slice();
         if (sort === 'az' || sort === 'za') {
             ordered.sort(function (a, b) {
                 var result = a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
