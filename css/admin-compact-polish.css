@@ -170,3 +170,30 @@ body.theme-dark:not(.market) .main table tbody tr:hover,
 body.theme-dark:not(.market) .main table tbody tr:hover td {
   background:transparent !important;
 }
+
+
+/* Quick return to the public customer marketplace from every admin page. */
+.sidebar .sidebar-customer-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 14px 18px;
+  padding: 10px 12px;
+  border: 1px solid rgba(23,107,75,.22);
+  border-radius: 10px;
+  color: #176b4b;
+  background: rgba(23,107,75,.07);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+.sidebar .sidebar-customer-link:hover {
+  background: rgba(23,107,75,.13);
+  transform: translateY(-1px);
+}
+body.theme-dark .sidebar .sidebar-customer-link {
+  color: #9bd8b5;
+  border-color: rgba(155,216,181,.25);
+  background: rgba(155,216,181,.08);
+}
