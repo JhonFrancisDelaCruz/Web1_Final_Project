@@ -44,7 +44,8 @@
     });
     var markup = visible.map(function (order) {
       var key = statusKey(order.status);
-      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');\n      var currentStatus = String(order.status || 'Pending');
+      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');
+      var currentStatus = String(order.status || 'Pending');
       var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : 'badge--pending';
       var id = esc(order.id);
       return '<tr data-status="' + key + '">' +
