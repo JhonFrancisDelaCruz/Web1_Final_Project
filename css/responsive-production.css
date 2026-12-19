@@ -207,3 +207,9 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .main .kpis,body:not(.market) .main .kpi-grid,body:not(.market) .main .admin-market-metrics{grid-template-columns:minmax(0,1fr)!important}
  body:not(.market) .main .sidebar .nav{display:flex;flex-direction:column;overflow:visible}
 }
+
+@media(max-width:1023px){
+ body:not(.market).market-nav-open::before{content:"";position:fixed;inset:0;z-index:1090;background:rgba(0,0,0,.58);backdrop-filter:blur(2px)}
+ body:not(.market) .topbar .main-nav{z-index:1100!important}
+ body:not(.market) .topbar .cart-trigger,body:not(.market) .topbar .mobile-menu{position:relative;z-index:1101}
+}
