@@ -15,7 +15,7 @@
     } catch (error) { return []; }
   }
   function mapMarketplaceOrders(items) {
-    return items.slice(0, 6).map(function (order) {
+    return items.map(function (order) {
       var status = String(order.status || 'Pending');
       var normalized = status.toLowerCase();
       return {
@@ -166,8 +166,8 @@
     var list = document.getElementById('recentOrders');
     if (!list) return;
     clear(list);
-    if (!orders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
-    validOrders.forEach(function (order) {
+    if (!validOrders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
+    validOrders.slice(0, 6).forEach(function (order) {
       var item = el('li', 'order-item');
       var thumb = el('span', 'thumb', order.icon);
       thumb.setAttribute('aria-hidden', 'true');
@@ -279,7 +279,7 @@
     var categoryByName = {};
     var validOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); });
     products.forEach(function (product) { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
-    orders.forEach(function (order) {
+    validOrders.forEach(function (order) {
       var text = String(order.item || '');
       var pattern = /([^,]+?)(?:\s*×\s*(\d+))?(?:,|$)/g, match;
       while ((match = pattern.exec(text)) !== null) {
