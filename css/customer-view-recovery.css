@@ -231,3 +231,18 @@ body:not(.market) .hero-note { color: #fff !important; }
   .entry-hero-visual, .entry-hero .entry-hero-visual { min-height: 250px !important; }
   .entry-hero-visual img { height: 250px !important; min-height: 250px !important; }
 }
+
+/* Dark customer storefront: remove the thin light divider under the header. */
+body.theme-dark:not(.market) > .topbar,
+:root[data-theme="dark"] body:not(.market) > .topbar,
+html[data-theme="dark"] body:not(.market) > .topbar {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+body.theme-dark:not(.market) > .topbar::before,
+body.theme-dark:not(.market) > .topbar::after,
+:root[data-theme="dark"] body:not(.market) > .topbar::before,
+:root[data-theme="dark"] body:not(.market) > .topbar::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
