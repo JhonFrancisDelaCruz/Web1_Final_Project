@@ -39,5 +39,5 @@ function render(){
 }
 table.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cats.find(x=>x.id===b.dataset.toggle||x.id===b.dataset.edit||x.id===b.dataset.remove);if(!c)return;if(b.dataset.toggle){c.active=!c.active;save();render()}else if(b.dataset.edit)modal(c);else if(b.dataset.remove&&confirm('Delete category '+c.name+'?')){cats=cats.filter(x=>x.id!==c.id);save();render()}});
 const add=[...document.querySelectorAll('button')].find(b=>/add category/i.test(b.textContent));add?.addEventListener('click',()=>modal(null));
-if(!localStorage.getItem(KEY))save();render();window.addEventListener("storage",e=>{if(e.key===PRODUCTS){render();}});
+if(!localStorage.getItem(KEY))save();render();window.addEventListener("storage",e=>{if(e.key===PRODUCTS||e.key==="adili.orders"){render();}});
 })();
