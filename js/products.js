@@ -46,7 +46,9 @@
     const stats=[...document.querySelectorAll(".pstat__value")];
     if(stats[0])stats[0].textContent=products.length;
     if(stats[1])stats[1].textContent=products.filter(p=>p.status==="active").length;
-    if(stats[2])stats[2].textContent=products.filter(p=>p.status==="inactive").length;\n    if(stats[3])stats[3].textContent=products.filter(p=>p.status==="out-of-stock").length;\n    tabs.forEach(t=>{const count=products.filter(p=>t.dataset.filter==="all"||p.status===t.dataset.filter).length;t.dataset.total=count;t.textContent=t.textContent.replace(/\\(\\d+\\)/,"("+count+")");});
+    if(stats[2])stats[2].textContent=products.filter(p=>p.status==="inactive").length;
+    if(stats[3])stats[3].textContent=products.filter(p=>p.status==="out-of-stock").length;
+    tabs.forEach(t=>{const count=products.filter(p=>t.dataset.filter==="all"||p.status===t.dataset.filter).length;t.dataset.total=count;t.textContent=t.textContent.replace(/\(\d+\)/,"("+count+")");});
   }
   function openForm(product){
     let dialog=document.getElementById("productEditor");
