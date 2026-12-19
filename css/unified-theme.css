@@ -432,3 +432,18 @@ body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.tab
 }
 body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.table-head)::before,
 body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.table-head)::after{box-shadow:none!important}
+
+/* Keep text/content wrapper boxes transparent across workspace pages.
+   Individual data widgets (KPI, charts, product and message cards) keep their surfaces. */
+body:not(.market) .main :is(.card,.panel,.section-card,.set-card,.table-card,.content-card,.content-wrapper,.section-wrapper,.text-wrapper,.text-container,.heading-wrap,.title-wrap){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.market) .main :is(.card,.panel,.section-card,.set-card,.table-card,.content-card,.content-wrapper,.section-wrapper,.text-wrapper,.text-container,.heading-wrap,.title-wrap)::before,
+body:not(.market) .main :is(.card,.panel,.section-card,.set-card,.table-card,.content-card,.content-wrapper,.section-wrapper,.text-wrapper,.text-container,.heading-wrap,.title-wrap)::after{
+  background:transparent!important;
+  box-shadow:none!important;
+}
