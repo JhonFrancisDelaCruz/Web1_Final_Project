@@ -37,3 +37,19 @@
 #ownerMenuRows td:first-child strong,#ownerMenuRows td:first-child small{display:block!important}
 #orderRows td:nth-child(3)>strong,#orderRows td:nth-child(3)>.order-restaurant-name{display:block!important}
 #orderRows .order-items-detail{display:block!important;margin-top:4px}
+
+:root:not([data-theme="light"]) .legend__name,
+:root:not([data-theme="light"]) .legend__value,
+:root:not([data-theme="light"]) #categoryDonut + .legend li,
+:root:not([data-theme="light"]) .category-insight__name{color:#E5E7EB!important}
+:root:not([data-theme="light"]) #addProfile,
+:root:not([data-theme="light"]) .profile-add{color:#34D399!important}
+:root:not([data-theme="light"]) .set-card :is(button,a[href="#"]){color:#F9FAFB}
+:root:not([data-theme="light"]) .set-card :is(.set-head,.row-line,.seg){background-color:#161F1B!important}
+:root:not([data-theme="light"]) .message-conversation{background:#161F1B!important;color:#9CA3AF!important}
+:root:not([data-theme="light"]) .message-conversation :is(p,small,.empty,.empty-state){color:#9CA3AF!important}
+@media(max-width:900px){
+  .topbar .main-nav-links>a{font-size:1.125rem!important;font-weight:500!important}
+  .topbar .main-nav-links>a,.topbar .main-nav-links>a:hover{color:#F9FAFB!important}
+  [data-theme="light"] .topbar .main-nav-links>a,[data-theme="light"] .topbar .main-nav-links>a:hover{color:#111827!important}
+}
