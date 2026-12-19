@@ -330,3 +330,56 @@ body:not(.market) .sidebar-drawer-close{border-radius:10px}
   body:not(:has(.layout)) .topbar .nav-actions{gap:5px!important}
   body:not(:has(.layout)) .topbar .nav-actions>*{padding-inline:7px!important;font-size:10px!important}
 }
+
+
+/* Workspace navigation: remove filled wrappers behind labels such as Dashboard. */
+@media (min-width:768px) and (max-width:1100px){
+  .workspace-sidebar,
+  .workspace-sidebar nav,
+  .workspace-nav,
+  .workspace-nav-list,
+  .workspace-menu,
+  .workspace-menu-list,
+  .workspace-sidebar .nav-group,
+  .workspace-sidebar .nav-section,
+  .workspace-sidebar .nav-item,
+  .workspace-nav .nav-item,
+  .workspace-menu .nav-item,
+  .workspace-sidebar a,
+  .workspace-nav a,
+  .workspace-menu a,
+  .workspace-sidebar button,
+  .workspace-nav button,
+  .workspace-menu button{
+    background-color:transparent!important;
+    box-shadow:none!important;
+  }
+  .workspace-sidebar .nav-item,
+  .workspace-nav .nav-item,
+  .workspace-menu .nav-item,
+  .workspace-sidebar a,
+  .workspace-nav a,
+  .workspace-menu a{
+    border-color:transparent!important;
+  }
+  .workspace-sidebar .nav-item:hover,
+  .workspace-nav .nav-item:hover,
+  .workspace-menu .nav-item:hover,
+  .workspace-sidebar a:hover,
+  .workspace-nav a:hover,
+  .workspace-menu a:hover{
+    background-color:rgba(23,107,75,.07)!important;
+  }
+  .workspace-sidebar .nav-item.active,
+  .workspace-nav .nav-item.active,
+  .workspace-menu .nav-item.active,
+  .workspace-sidebar a.active,
+  .workspace-nav a.active,
+  .workspace-menu a.active,
+  .workspace-sidebar [aria-current="page"],
+  .workspace-nav [aria-current="page"],
+  .workspace-menu [aria-current="page"]{
+    background-color:rgba(23,107,75,.10)!important;
+    box-shadow:none!important;
+  }
+}
