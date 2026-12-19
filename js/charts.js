@@ -34,15 +34,15 @@
     }
 
     function formatMoney(n) {
-        return '$' + n.toLocaleString('en-US');
+        return '₱' + n.toLocaleString('en-PH');
     }
 
-    // 2000 -> "$2k", 1500 -> "$1.5k", 500 -> "$500"
+    // 2000 -> "₱2k", 1500 -> "₱1.5k", 500 -> "₱500"
     function formatMoneyShort(n) {
         if (n >= 1000) {
-            return '$' + (n / 1000) + 'k';
+            return '₱' + (n / 1000) + 'k';
         }
-        return '$' + n;
+        return '₱' + n;
     }
 
     // Picks a "nice" top value and step for the y-axis (e.g. 1850 -> 2000 with step 500)
