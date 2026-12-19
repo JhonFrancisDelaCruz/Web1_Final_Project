@@ -42,7 +42,7 @@
   }
 
   // Restore browser-saved table rows before each page's own script initializes.
-  ["productRows", "catRows", "orderRows"].forEach(id => {
+  ["productRows", "catRows", "orderRows", "catTrack"].forEach(id => {
     const body = document.getElementById(id);
     const saved = read("table." + id, null);
     if (body && typeof saved === "string") body.innerHTML = saved;
@@ -222,6 +222,46 @@
   }
 
   // Category management uses the existing category rows and row action menu.
+  const categoryTrack = document.getElementById("catTrack");
+  if (categoryTrack) {
+    categoryTrack.addEventListener("click", event => {
+      const card = event.target.closest(".cat-card");
+      if (!card) return;
+      const edit = event.target.closest('button[aria-label^="Edit "]');
+      const remove = event.target.closest('button[aria-label^="Delete "]');
+      const oldName = card.dataset.name || "";
+      if (edit) {
+        const nextName = prompt("Category name:", oldName);
+        if (!nextName || !nextName.trim()) return;
+        const value = nextName.trim();
+        card.dataset.name = value;
+        const title = card.querySelector(".cat-card__name");
+        if (title) title.textContent = value;
+        card.querySelector('button[aria-label^="Edit "]')?.setAttribute("aria-label", "Edit " + value);
+        card.querySelector('button[aria-label^="Delete "]')?.setAttribute("aria-label", "Delete " + value);
+        const row = document.querySelector('#catRows tr[data-name="' + oldName.replace(/"/g, '\\"') + '"]');
+        if (row) {
+          row.dataset.name = value;
+          const name = row.querySelector(".cat-name span:last-child");
+          if (name) name.textContent = value;
+          persistTable("catRows");
+        }
+        persistTable("catTrack");
+        document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+        toast("Category updated.");
+      } else if (remove && confirm("Delete " + oldName + " from this browser?")) {
+        card.remove();
+        const row = [...document.querySelectorAll("#catRows tr[data-name]")].find(item => item.dataset.name === oldName);
+        if (row) row.remove();
+        persistTable("catTrack");
+        persistTable("catRows");
+        document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("headerSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+        toast("Category deleted.");
+      }
+    });
+  }
+
   const categoryBody = document.getElementById("catRows");
   if (categoryBody) {
     let selectedCategoryRow = null;
@@ -278,7 +318,27 @@
       const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
       if (nameCell) nameCell.textContent = name.trim();
       categoryBody.appendChild(row);
+      const track = document.getElementById("catTrack");
+      const template = track?.querySelector(".cat-card");
+      if (track && template) {
+        const card = template.cloneNode(true);
+        card.dataset.name = name.trim();
+        const title = card.querySelector(".cat-card__name");
+        if (title) title.textContent = name.trim();
+        const count = card.querySelector(".cat-card__count");
+        const revenue = card.querySelector(".cat-card__rev");
+        const growth = card.querySelector(".cat-growth span:last-child");
+        if (count) count.textContent = "0 Products";
+        if (revenue) revenue.textContent = "₱0";
+        if (growth) growth.textContent = "—";
+        card.querySelector('button[aria-label^="Edit "]')?.setAttribute("aria-label", "Edit " + name.trim());
+        card.querySelector('button[aria-label^="Delete "]')?.setAttribute("aria-label", "Delete " + name.trim());
+        track.appendChild(card);
+        persistTable("catTrack");
+        document.getElementById("headerSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+      }
       persistTable("catRows");
+      document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
       toast("Category added in this browser.");
     });
   }
