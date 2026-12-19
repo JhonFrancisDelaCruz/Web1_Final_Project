@@ -180,7 +180,7 @@
         existingRow.querySelector(".product strong").textContent = name.trim();
         existingRow.querySelector(".product small").textContent = description.trim();
         existingRow.querySelector(".chip").textContent = category.trim();
-        existingRow.children[3].textContent = "$" + Number(price).toFixed(2);
+        existingRow.children[3].textContent = "₱" + Number(price).toFixed(2);
         existingRow.querySelector(".stock").textContent = stock;
         existingRow.querySelector(".badge").textContent = status === "active" ? "Active" : "Out of Stock";
         existingRow.querySelector(".badge").className = "badge " + (status === "active" ? "badge--active" : "badge--inactive");
@@ -189,7 +189,7 @@
         row.dataset.status = status;
         row.innerHTML = '<td class="col-check"><input type="checkbox" class="row-check" aria-label="Select ' + escapeHTML(name) + '"></td>' +
           '<td><div class="product"><span class="thumb thumb--lg" aria-hidden="true">📦</span><div><strong>' + escapeHTML(name.trim()) + '</strong><small>' + escapeHTML(description.trim()) + '</small></div></div></td>' +
-          '<td><span class="chip">' + escapeHTML(category.trim()) + '</span></td><td>$' + Number(price).toFixed(2) + '</td>' +
+          '<td><span class="chip">' + escapeHTML(category.trim()) + '</span></td><td>₱' + Number(price).toFixed(2) + '</td>' +
           '<td class="stock">' + Number(stock) + '</td><td><span class="badge ' + (status === "active" ? "badge--active" : "badge--inactive") + '">' + (status === "active" ? "Active" : "Out of Stock") + '</span></td><td>0</td>' +
           '<td><div class="actions"><button class="icon-action" type="button" data-local-action="edit" aria-label="Edit ' + escapeHTML(name) + '">Edit</button><button class="icon-action" type="button" data-local-action="delete" aria-label="Delete ' + escapeHTML(name) + '">Delete</button></div></td>';
         productBody.appendChild(row);
