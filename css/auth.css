@@ -507,3 +507,35 @@ body.theme-dark .auth-shell .submit {
 @media(prefers-reduced-motion:reduce) {
   .auth-shell * { transition:none!important; }
 }
+
+
+
+/* Luxury authentication finishing */
+.auth-shell { min-height:100svh; background:#f7f4ed; }
+.auth-shell .visual {
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(210,183,127,.25),transparent 32%),
+    radial-gradient(ellipse at 8% 90%,rgba(210,183,127,.10),transparent 34%),
+    linear-gradient(145deg,#101c2a 0%,#1b3044 58%,#29445b 100%);
+}
+.auth-shell .visual h1 { max-width:620px; font-family:"Playfair Display",Georgia,serif; font-weight:600; }
+.auth-shell .visual h1 span { color:#dfc99c; }
+.auth-shell .visual p { color:#d1d8dd; }
+.auth-shell .panel { background:radial-gradient(ellipse at 100% 0%,rgba(185,154,98,.13),transparent 36%),#f7f4ed; }
+.auth-shell .card { width:min(100%,450px); padding:clamp(24px,3vw,36px)!important; border-radius:22px!important; }
+.auth-shell .card h2 { font:600 clamp(27px,3vw,34px)/1.15 "Playfair Display",Georgia,serif!important; }
+.auth-shell .card input:not([type=checkbox]) { min-height:50px!important; height:50px; border-radius:12px!important; }
+.auth-shell .submit { min-height:50px!important; border-radius:12px!important; letter-spacing:.02em; }
+.auth-shell .submit:hover { transform:translateY(-2px); }
+body.theme-dark .auth-shell, body.theme-dark .auth-shell .panel { background:#101a26; }
+body.theme-dark .auth-shell .card { background:#1b2a39!important; border-color:#3a4a59!important; }
+body.theme-dark .auth-shell .card h2 { color:#f4f0e7!important; }
+body.theme-dark .auth-shell .card input:not([type=checkbox]) { background:#142130!important; color:#f4f0e7!important; border-color:#46596b!important; }
+body.theme-dark .auth-shell .card label, body.theme-dark .auth-shell .sub,
+body.theme-dark .auth-shell .switch, body.theme-dark .auth-shell .back { color:#c4cbd1; }
+body.theme-dark .auth-shell .submit { background:linear-gradient(120deg,#ddc99e,#b99a62)!important; color:#172638!important; }
+@media(max-width:520px) {
+  .auth-shell .visual { min-height:190px; }
+  .auth-shell .panel { padding-inline:14px; }
+  .auth-shell .card { padding:22px 18px!important; }
+}
