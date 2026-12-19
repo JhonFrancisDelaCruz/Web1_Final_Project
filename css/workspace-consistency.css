@@ -38,3 +38,28 @@ input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}
 .icon-action{width:32px!important;height:32px!important}
 .theme-toggle{min-height:36px!important;padding:6px 10px!important;font-size:12px!important}
 @media(max-width:1023px){.sidebar{width:min(290px,86vw)!important;min-width:0!important;padding:18px 14px!important}}
+
+
+/* Restaurant workspace motion: subtle page entrance and interactive feedback. */
+@keyframes adiliWorkspaceRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes adiliWorkspaceFade{from{opacity:0}to{opacity:1}}
+.main>.topbar{animation:adiliWorkspaceFade .4s ease both}
+.main>.kpis>.kpi,.main>.stats-grid>.stat-card,.main .card,.main .panel,.main .table-card,.main .set-card{
+  animation:adiliWorkspaceRise .5s cubic-bezier(.2,.7,.25,1) both;
+}
+.main>.kpis>.kpi:nth-child(2),.main>.stats-grid>.stat-card:nth-child(2){animation-delay:.06s}
+.main>.kpis>.kpi:nth-child(3),.main>.stats-grid>.stat-card:nth-child(3){animation-delay:.12s}
+.main>.kpis>.kpi:nth-child(4),.main>.stats-grid>.stat-card:nth-child(4){animation-delay:.18s}
+.main button,.main a,.sidebar a,.main input,.main select{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.main button:active{transform:scale(.98)}
+.main .btn:hover,.main button:not(:disabled):hover{box-shadow:0 5px 16px rgba(0,0,0,.1)}
+.sidebar .nav a:hover{transform:translateX(3px)}
+.main .table-card tbody tr{transition:background-color .18s ease}
+.main .table-card tbody tr:hover{background:var(--bg-elevated)}
+.main .kpi,.main .stat-card,.main .card,.main .panel,.main .set-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.main .kpi:hover,.main .stat-card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
