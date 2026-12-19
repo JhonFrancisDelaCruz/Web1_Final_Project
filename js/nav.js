@@ -34,6 +34,38 @@
   }
 
 
+
+  // Keep every restaurant-owner page on the same grouped navigation structure.
+  if (!document.body.classList.contains("admin-operations")) {
+    const primaryNav = sidebar.querySelector(".nav:not(.nav--bottom)");
+    if (primaryNav && !primaryNav.querySelector(".nav-group")) {
+      const links = [...primaryNav.querySelectorAll("a")].filter(link =>
+        !link.getAttribute("href").split("?")[0].endsWith("admin-restaurants.html")
+      );
+      const groups = [
+        { label: "WORKSPACE", paths: ["dashboard.html", "analytics.html"] },
+        { label: "MENU", paths: ["owner-menu.html", "products.html", "categories.html"] },
+        { label: "OPERATIONS", paths: ["orders.html", "admin-reservations.html"] },
+        { label: "CUSTOMERS", paths: ["customers.html", "messages.html"] }
+      ];
+      primaryNav.replaceChildren();
+      groups.forEach(group => {
+        const matches = links.filter(link => group.paths.includes(link.getAttribute("href").split("?")[0]));
+        if (!matches.length) return;
+        const section = document.createElement("div");
+        section.className = "nav-group";
+        const label = document.createElement("span");
+        label.className = "nav-section-label";
+        label.textContent = group.label;
+        section.appendChild(label);
+        matches.forEach(link => section.appendChild(link));
+        primaryNav.appendChild(section);
+      });
+      links.filter(link => !groups.some(group => group.paths.includes(link.getAttribute("href").split("?")[0])))
+        .forEach(link => primaryNav.appendChild(link));
+    }
+  }
+
   // Compact role switcher keeps the diner, restaurant-owner and platform-admin
   // preview views reachable from every workspace screen.
   if (!topbar.querySelector(".demo-workspace-switcher")) {
