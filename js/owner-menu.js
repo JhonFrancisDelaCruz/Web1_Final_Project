@@ -33,7 +33,7 @@
     if(!Array.isArray(r.menu))r.menu=[];
     const name=$("dishName").value.trim(),price=Number($("dishPrice").value);
     if(!name||!Number.isFinite(price)||price<=0)return;
-    const category=$("dishCategory").value,photoUrl=$("dishImage")?.value.trim()||"",photoId=(photoUrl.match(/photo-[\\w-]+/)||[])[0]||photoForCategory(category);
+    const category=$("dishCategory").value,photoUrl=$("dishImage")?.value.trim()||"",photoId=(photoUrl.match(/photo-[a-zA-Z0-9-]+/)||[])[0]||photoForCategory(category);
     r.menu.push([category,name,price,$("dishDescription").value.trim(),photoId,true]);
     if(!write(restaurants)){alert("Could not save menu changes in this browser.");return;}
     form.reset();render();
