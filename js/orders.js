@@ -9,14 +9,33 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   if (!rowsBody || !countText || !searchBox) return;
 
-  function readOrders() {
+  var sampleOrders = [
+    {id:'SAMPLE-1048',customer:'Maria Santos',name:'Kusina Norte',items:'Chicken Inasal × 2, Halo-Halo × 1',total:493,status:'Preparing',date:'Dec 19, 2026 · 11:30 AM',phone:'09XX XXX 1048'},
+    {id:'SAMPLE-1047',customer:'Joshua Reyes',name:'Kusina Norte',items:'Pork Sisig × 1, Garlic Rice × 2',total:295,status:'Ready',date:'Dec 19, 2026 · 11:15 AM',phone:'09XX XXX 1047'},
+    {id:'SAMPLE-1046',customer:'Angela Cruz',name:'Kusina Norte',items:'Tuna Panga × 1, Iced Tea × 2',total:325,status:'Pending',date:'Dec 19, 2026 · 10:55 AM',phone:'09XX XXX 1046'},
+    {id:'SAMPLE-1045',customer:'Miguel Garcia',name:'Kusina Norte',items:'Sinigang na Baboy × 1, Rice × 2',total:280,status:'Completed',date:'Dec 18, 2026 · 7:20 PM',phone:'09XX XXX 1045'}
+  ];
+  function readActualOrders() {
     try {
       var value = JSON.parse(localStorage.getItem('adili.orders') || '[]');
       return Array.isArray(value) ? value : [];
     } catch (error) { return []; }
   }
+  function readOrders() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('adili.owner.sampleOrders') || 'null');
+      if (!Array.isArray(saved)) {
+        saved = sampleOrders;
+        localStorage.setItem('adili.owner.sampleOrders', JSON.stringify(saved));
+      }
+      return readActualOrders().concat(saved);
+    } catch (error) { return readActualOrders().concat(sampleOrders); }
+  }
   function saveOrders(items) {
-    try { localStorage.setItem('adili.orders', JSON.stringify(items)); } catch (error) {}
+    try {
+      localStorage.setItem('adili.orders', JSON.stringify(items.filter(function (order) { return !String(order.id).startsWith('SAMPLE-'); })));
+      localStorage.setItem('adili.owner.sampleOrders', JSON.stringify(items.filter(function (order) { return String(order.id).startsWith('SAMPLE-'); })));
+    } catch (error) {}
   }
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -28,7 +47,8 @@
   }
   function statusKey(value) {
     var s = String(value || '').toLowerCase();
-    if (s === 'completed' || s === 'delivered') return 'delivered';
+    if (s === 'completed' || s === 'delivered') return 'completed';
+    if (s === 'preparing') return 'preparing';
     if (s === 'ready') return 'ready';
     if (s === 'cancelled' || s === 'canceled') return 'canceled';
     return 'pending';
@@ -45,9 +65,9 @@
     });
     var markup = visible.map(function (order) {
       var key = statusKey(order.status);
-      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');
+      var label = key === 'completed' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');
       var currentStatus = String(order.status || 'Pending');
-      var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : key === 'ready' ? 'badge--ready' : 'badge--pending';
+      var badge = key === 'completed' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : key === 'ready' ? 'badge--ready' : 'badge--pending';
       var id = esc(order.id);
       return '<tr data-status="' + key + '">' +
         '<td>' + id + '</td>' +
@@ -61,7 +81,7 @@
         '<option value="Pending"' + (currentStatus === 'Pending' ? ' selected' : '') + '>Pending</option>' +
         '<option value="Preparing"' + (currentStatus === 'Preparing' ? ' selected' : '') + '>Preparing</option>' +
         '<option value="Ready"' + (currentStatus === 'Ready' ? ' selected' : '') + '>Ready</option>' +
-        '<option value="Completed"' + (key === 'delivered' ? ' selected' : '') + '>Completed</option>' +
+        '<option value="Completed"' + (key === 'completed' ? ' selected' : '') + '>Completed</option>' +
         '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
         '</select></td></tr>';
     }).join('');
