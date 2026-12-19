@@ -198,3 +198,53 @@ body.theme-dark:not(.market) .layout>.main .kpi__label{color:#b8c6cc!important}
 @media(max-width:390px){
  body:not(.market) .main .kpis,body:not(.market) .main .kpis--4,body:not(.market) .main .kpis--5{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Restaurant partner sidebar navigation hierarchy */
+body:not(.market) .layout>.sidebar .restaurant-nav {
+  gap: 4px;
+}
+body:not(.market) .layout>.sidebar .restaurant-nav .nav-section-label {
+  display: block;
+  margin: 15px 12px 5px;
+  color: rgba(226,235,239,.56);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  line-height: 1.4;
+}
+body:not(.market) .layout>.sidebar .restaurant-nav .nav-section-label:first-child {
+  margin-top: 2px;
+}
+body:not(.market) .layout>.sidebar .restaurant-nav a {
+  gap: 11px;
+}
+body:not(.market) .layout>.sidebar .restaurant-nav .nav-icon {
+  display: inline-flex;
+  flex: 0 0 20px;
+  width: 20px;
+  justify-content: center;
+  color: #c3a36b;
+  font-size: 16px;
+  line-height: 1;
+}
+body:not(.market) .layout>.sidebar .restaurant-nav a[aria-current="page"] .nav-icon {
+  color: #fff;
+}
+@media(max-width:860px) {
+  body:not(.market) .layout>.sidebar .restaurant-nav .nav-section-label {
+    flex-basis: 100%;
+    margin: 8px 5px 2px;
+  }
+}
+@media(max-width:640px) {
+  body:not(.market) .layout>.sidebar .restaurant-nav {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  body:not(.market) .layout>.sidebar .restaurant-nav .nav-section-label {
+    grid-column: 1 / -1;
+  }
+  body:not(.market) .layout>.sidebar .restaurant-nav a {
+    justify-content: flex-start;
+  }
+}
