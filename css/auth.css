@@ -381,3 +381,65 @@ input:focus {
     margin-top: 25px;
   }
 }
+
+
+/* Auth dark mode */
+body.theme-dark {
+  background: #0f1116;
+  color: #edf0f5;
+}
+body.theme-dark .auth-shell .panel {
+  background: #0f1116;
+}
+body.theme-dark .card {
+  background: #1a1e27;
+  border-color: #2c3340;
+  color: #edf0f5;
+  box-shadow: none;
+}
+body.theme-dark .card input {
+  background: #12151c;
+  border-color: #3a4350;
+  color: #edf0f5;
+}
+body.theme-dark .card label,
+body.theme-dark .sub,
+body.theme-dark .switch,
+body.theme-dark .back {
+  color: #c7ced9;
+}
+body.theme-dark .submit {
+  background: #6d4aff;
+}
+body.theme-dark .visual {
+  filter: saturate(0.95) brightness(0.92);
+}
+
+/* Tighter auth card */
+.auth-shell .card {
+  padding: 22px 22px 18px !important;
+  border-radius: 12px !important;
+  max-width: 420px;
+}
+.auth-shell .card h2 {
+  font-size: 22px !important;
+  margin-bottom: 6px !important;
+}
+.auth-shell .card input {
+  min-height: 40px !important;
+  border-radius: 8px !important;
+}
+.auth-shell .submit {
+  min-height: 42px !important;
+  border-radius: 8px !important;
+}
+
+.submit--ghost {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid rgba(127,127,127,.45) !important;
+  box-shadow: none !important;
+}
+.submit--ghost:hover {
+  background: rgba(127,127,127,.08) !important;
+}

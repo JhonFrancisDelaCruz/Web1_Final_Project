@@ -88,6 +88,25 @@
     });
   }
 
+  /* -------- Demo guest session -------- */
+  const demoBtn = document.getElementById("demoLoginBtn");
+  if (demoBtn) {
+    demoBtn.addEventListener("click", () => {
+      setSession({ email: "demo@adili.app", firstName: "Demo", lastName: "User" }, true);
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          mode: "demo",
+          email: "demo@adili.app",
+          firstName: "Demo",
+          lastName: "User",
+          startedAt: new Date().toISOString()
+        }));
+      } catch (e) {}
+      showMessage("Demo session started. Redirecting…", false);
+      setTimeout(() => { window.location.href = "dashboard.html"; }, 300);
+    });
+  }
+
   /* -------- Signup -------- */
   const signupForm = document.getElementById("signupForm");
   if (signupForm) {

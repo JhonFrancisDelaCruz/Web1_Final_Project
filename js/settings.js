@@ -1,5 +1,5 @@
 /* =====================================================
-   foodo - Settings page
+   Adili - Settings page
    1. Language dropdown (pick a language)
    2. Switches + Dashboard Layout (remembered in the browser)
    3. Profile form (Save Changes)
@@ -9,19 +9,42 @@
     'use strict';
 
     var LANGUAGES = [
-        'Filipino', 'English', 'Hindi', 'Cebuano', 'Spanish', 'Japanese',
-        'Korean', 'Chinese (Mandarin)', 'Arabic', 'French', 'German'
+        'English', 'Filipino', 'Spanish', 'Japanese', 'French',
+        'Hindi', 'Cebuano', 'Korean', 'Chinese (Mandarin)', 'Arabic', 'German'
     ];
 
-    // localStorage can be blocked (private mode, file://) - never let it break the page
+    // Unified settings store (adili.demo.settings) with legacy foodo.* fallback.
+    function readShared() {
+        try {
+            var raw = localStorage.getItem('adili.demo.settings');
+            if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+    }
+    function writeShared(obj) {
+        try { localStorage.setItem('adili.demo.settings', JSON.stringify(obj)); } catch (e) {}
+    }
     function load(key, fallback) {
         try {
+            var shared = readShared();
+            if (shared && Object.prototype.hasOwnProperty.call(shared, key) && shared[key] !== undefined && shared[key] !== null) {
+                return String(shared[key]);
+            }
             var v = window.localStorage.getItem('foodo.' + key);
             return v === null ? fallback : v;
         } catch (e) { return fallback; }
     }
     function save(key, value) {
-        try { window.localStorage.setItem('foodo.' + key, value); } catch (e) { /* ignore */ }
+        try {
+            window.localStorage.setItem('foodo.' + key, value);
+            var shared = readShared();
+            shared[key] = value;
+            // keep boolean dark in sync when string form is used
+            if (key === 'dark') shared.dark = value === true || value === 'true';
+            if (key === 'layout') shared.layout = value;
+            if (key === 'language') shared.language = value;
+            writeShared(shared);
+        } catch (e) { /* ignore */ }
     }
 
     /* ---------- 1. LANGUAGE ---------- */
@@ -30,10 +53,15 @@
     var menu = document.getElementById('langMenu');
     var list = document.getElementById('langList');
     var valueEl = document.getElementById('langValue');
-    var selected = load('language', 'English');
+    var selected = (window.AdiliI18n && window.AdiliI18n.getLanguage)
+        ? window.AdiliI18n.getLanguage()
+        : load('language', 'English');
     var focusIdx = -1;
 
-    if (LANGUAGES.indexOf(selected) === -1) { selected = 'English'; }
+    if (!selected || LANGUAGES.indexOf(selected) === -1) { selected = 'English'; }
+    if (window.AdiliI18n && window.AdiliI18n.languages) {
+        LANGUAGES = window.AdiliI18n.languages.slice();
+    }
 
     LANGUAGES.forEach(function (name, i) {
         var li = document.createElement('li');
@@ -84,6 +112,10 @@
         save('language', name);
         paint();
         close(true);
+        if (window.AdiliI18n && typeof window.AdiliI18n.applyLanguage === 'function') {
+            window.AdiliI18n.applyLanguage(name);
+        }
+        if (window.adiliToast) window.adiliToast('Language set to ' + name + ' (saved in this browser).');
     }
 
     btn.addEventListener('click', function () {
@@ -133,6 +165,7 @@
                     document.body.classList.toggle('theme-dark', on);
                     document.documentElement.classList.toggle('theme-dark', on);
                     document.documentElement.style.colorScheme = on ? 'dark' : 'light';
+                    try { localStorage.setItem('foodo.dark', on ? 'true' : 'false'); } catch (e2) {}
                 } catch (e) {}
             }
         });
@@ -154,8 +187,11 @@
     seg.addEventListener('click', function (e) {
         var b = e.target.closest('.seg__btn');
         if (!b) { return; }
-        setLayout(b.getAttribute('data-value'));
-        save('layout', b.getAttribute('data-value'));
+        var value = b.getAttribute('data-value');
+        setLayout(value);
+        save('layout', value);
+        document.body.classList.toggle('layout-compact', value === 'compact');
+        if (window.adiliToast) window.adiliToast('Layout set to ' + value + '.');
     });
 
     /* ---------- 3. PROFILE DEMO ---------- */
@@ -163,8 +199,18 @@
     var addProfile = document.getElementById('addProfile');
     var profileName = document.getElementById('profileName');
     if (addProfile && profileName) {
-        var savedName = load('profileName', profileName.textContent);
+        var sessionName = '';
+        try {
+            var raw = localStorage.getItem('adili_demo_session') || sessionStorage.getItem('adili_demo_session');
+            var session = raw ? JSON.parse(raw) : null;
+            if (session) sessionName = ((session.firstName || '') + ' ' + (session.lastName || '')).trim() || session.email || '';
+        } catch (e) {}
+        var savedName = load('profileName', sessionName || profileName.textContent);
         profileName.textContent = savedName;
+        var avatar = document.querySelector('.profile-avatar');
+        if (avatar && savedName) {
+            avatar.textContent = savedName.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+        }
         addProfile.textContent = 'Edit demo profile name';
         addProfile.addEventListener('click', function (event) {
             event.preventDefault();

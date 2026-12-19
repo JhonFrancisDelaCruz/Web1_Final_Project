@@ -1466,3 +1466,113 @@ body.theme-dark .notif__item small,
 body.theme-dark .notif__empty {
   color: #aab3c0 !important;
 }
+
+
+
+
+/* ===== UI polish (balanced, not cramped) ===== */
+body .main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body .card,
+body .set-card,
+body .table-card,
+body .billing,
+body .chart-card,
+body .stat-card,
+body .kpi,
+body .panel,
+body .msg-side,
+body .msg-main {
+  border-radius: 10px !important;
+}
+
+body .card,
+body .set-card {
+  padding: 14px 16px !important;
+}
+
+body .table-card {
+  padding: 0 !important;
+}
+
+body .kpi,
+body .stat-card {
+  padding: 14px 16px !important;
+}
+
+body .topbar h1 {
+  font-size: 24px !important;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+body .section-title {
+  font-size: 14px !important;
+  margin: 6px 0 4px !important;
+  opacity: 0.92;
+}
+
+body .kpis,
+body .grid-2,
+body .set-grid {
+  gap: 14px !important;
+}
+
+body table td,
+body table th {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+body.layout-compact .main { gap: 12px !important; }
+body.layout-compact .card,
+body.layout-compact .set-card { padding: 12px 14px !important; }
+
+body:not(.theme-dark) .card,
+body:not(.theme-dark) .set-card,
+body:not(.theme-dark) .table-card,
+body:not(.theme-dark) .billing,
+body:not(.theme-dark) .chart-card,
+body:not(.theme-dark) .kpi {
+  border-color: #e4e7ee !important;
+  box-shadow: 0 2px 10px rgba(20, 24, 35, 0.04) !important;
+}
+
+body:not(.theme-dark) .main {
+  background: #f4f5f7 !important;
+}
+
+/* Sidebar nav cleaner */
+body .sidebar .brand {
+  font-size: 20px !important;
+  letter-spacing: -0.02em;
+}
+body .sidebar .nav a {
+  text-align: left !important;
+  padding: 12px 18px !important;
+  font-size: 13.5px !important;
+}
+
+.lang-chip, .theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line-soft, #e2e6eb);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--text-main, #20242b);
+  font: 600 12px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+body.theme-dark .lang-chip,
+body.theme-dark .theme-chip {
+  background: #222731;
+  border-color: #3a4350;
+  color: #edf0f5;
+}

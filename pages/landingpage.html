@@ -12,7 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/landingpage.css">
+  <script src="../js/theme-boot.js"></script>
   <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/grid-advanced.css">
 </head>
 <body>
   <header class="site-header">
@@ -30,6 +32,8 @@
     </nav>
 
     <div class="header-actions">
+      <button class="theme-chip" id="landingThemeBtn" type="button" aria-label="Toggle dark mode" title="Dark mode">◐</button>
+      <button class="lang-chip" id="landingLangBtn" type="button" aria-label="Language" title="Language">EN</button>
       <a class="search-button" href="#features" aria-label="Explore features">⌕</a>
       <a class="sign-in" href="login.html">Sign In</a>
       <a class="button button-dark button-small" href="signup.html">Get Started</a>
@@ -220,6 +224,7 @@
     </div>
   </footer>
 
+  <script src="../js/i18n.js" defer></script>
   <script src="../js/landingpage.js" defer></script>
 </body>
 </html>

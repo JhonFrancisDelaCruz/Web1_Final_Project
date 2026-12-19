@@ -1,3 +1,4 @@
+/* Apply saved dark mode before paint to avoid a flash of the wrong theme. */
 (function () {
   try {
     var settings = JSON.parse(localStorage.getItem("adili.demo.settings") || "{}");
