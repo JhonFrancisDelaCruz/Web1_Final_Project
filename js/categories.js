@@ -127,7 +127,7 @@
                 return Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
             });
         }
-        ordered.forEach(function (row) { tbody.insertBefore(row, emptyRow); });
+        ordered.forEach(function (row) { tbody.appendChild(row); });
 
         // 2) hide the rows that do not match the search / filter
         var shown = 0;
