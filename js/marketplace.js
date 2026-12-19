@@ -63,5 +63,15 @@ document.addEventListener("error",e=>{const el=e.target;if(el instanceof HTMLIma
 document.addEventListener("click",e=>{let link=e.target.closest("a[data-link]");if(link){let href=link.getAttribute("href");if(!href||href.startsWith("#"))return;e.preventDefault();closeCart();go(href);$("#mainNav").classList.remove("open");document.body.classList.remove("market-nav-open");$("#mobileMenu").setAttribute("aria-expanded","false");$("#mobileMenu").setAttribute("aria-label","Open navigation")}let qty=e.target.closest("[data-qty]");if(qty){let i=Number(qty.dataset.qty);cart[i].qty+=Number(qty.dataset.delta);if(cart[i].qty<=0)cart.splice(i,1);save("cart",cart);renderDrawer();$("#cartBadge").textContent=cart.reduce((n,x)=>n+x.qty,0)}let rm=e.target.closest("[data-remove]");if(rm){cart.splice(Number(rm.dataset.remove),1);save("cart",cart);renderDrawer();$("#cartBadge").textContent=cart.reduce((n,x)=>n+x.qty,0)}});
 $("#signOutButton")?.addEventListener("click",()=>{session=null;save("session",null);try{localStorage.removeItem("adili_demo_session");sessionStorage.removeItem("adili_demo_session");}catch(e){}render();toast("You have signed out of this browser.");});
 window.addEventListener("popstate",()=>{const query=new URLSearchParams(location.search);if(query.has("role"))role=query.get("role")==="partner"?"partner":"diner";render()});$("#cartOpen").addEventListener("click",openCart);$("#cartClose").addEventListener("click",closeCart);$("#scrim").addEventListener("click",closeCart);$("#goCheckout").addEventListener("click",()=>{closeCart();go("/checkout")});const closeMobileNav=()=>{$("#mainNav").classList.remove("open");document.body.classList.remove("market-nav-open");$("#mobileMenu").setAttribute("aria-expanded","false");$("#mobileMenu").setAttribute("aria-label","Open navigation")};$("#mobileMenu").addEventListener("click",()=>{let open=!$("#mainNav").classList.contains("open");$("#mainNav").classList.toggle("open",open);document.body.classList.toggle("market-nav-open",open);$("#mobileMenu").setAttribute("aria-expanded",String(open));$("#mobileMenu").setAttribute("aria-label",open?"Close navigation":"Open navigation")});document.addEventListener("click",e=>{if(!document.body.classList.contains("market-nav-open"))return;if(!e.target.closest("#mainNav")&&!e.target.closest("#mobileMenu"))closeMobileNav()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeMobileNav()}});
+
+window.addEventListener("storage",function(event){
+  if(event.key==="adili.admin.restaurants"){
+    const latest=read("admin.restaurants",[]);
+    if(Array.isArray(latest)) restaurants.splice(0,restaurants.length,...latest);
+    if(path()==="/"||path()==="/restaurants"||path().startsWith("/restaurants/")) render();
+  }
+  if(event.key==="adili.orders"){orders=read("orders",[]);if(path()==="/activity")render();}
+  if(event.key==="adili.bookings"){bookings=read("bookings",[]);if(path()==="/activity")render();}
+});
 render();
 })();
