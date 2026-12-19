@@ -68,7 +68,7 @@
 
   if (!sidebar.id) sidebar.id = "app-sidebar";
 
-  const mq = window.matchMedia("(max-width: 860px)");
+  const mq = window.matchMedia("(max-width: 1023px)");
 
   function setOpen(open) {
     if (!mq.matches) open = false;
