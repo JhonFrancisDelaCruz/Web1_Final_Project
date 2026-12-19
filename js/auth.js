@@ -3,7 +3,7 @@
   "use strict";
 
   const USERS_KEY = "adili.users";
-  const SESSION_KEY = "adili_demo_session";
+  const SESSION_KEY = "adili.session";
 
   const readUsers = () => {
     try {
@@ -22,6 +22,7 @@
   const setSession = (user, remember) => {
     const payload = {
       mode: "user",
+      role: user.role || "partner",
       email: user.email,
       firstName: user.firstName || user.name || "",
       lastName: user.lastName || "",
@@ -64,7 +65,7 @@
   if (forgotLink) {
     forgotLink.addEventListener("click", (event) => {
       event.preventDefault();
-      showMessage("Password reset is unavailable in this browser-only demo. No reset email will be sent.", true);
+      showMessage("Password reset is not available offline. Please use the password saved with your account.", true);
     });
   }
 
@@ -88,35 +89,16 @@
         showMessage("Invalid email or password. Sign up first if you do not have an account.", true);
         return;
       }
-      if (user.role && user.role !== "partner" && user.role !== "admin") {
-        showMessage("This is a diner account. Use the Restaurant Partner sign-in flow for the owner workspace.", true);
+      const requestedRole = new URLSearchParams(window.location.search).get("role") || "partner";
+      if (!["partner", "admin"].includes(requestedRole) || user.role !== requestedRole) {
+        showMessage("This account does not have access to this portal.", true);
         return;
       }
-
       setSession(user, remember);
       showMessage("Signed in successfully. Redirecting…", false);
       setTimeout(() => {
-        window.location.href = "dashboard.html";
+        window.location.href = requestedRole === "admin" ? "admin-restaurants.html" : "dashboard.html";
       }, 400);
-    });
-  }
-
-  /* -------- Demo guest session -------- */
-  const demoBtn = document.getElementById("demoLoginBtn");
-  if (demoBtn) {
-    demoBtn.addEventListener("click", () => {
-      setSession({ email: "demo@adili.app", firstName: "Demo", lastName: "User" }, true);
-      try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({
-          mode: "demo",
-          email: "demo@adili.app",
-          firstName: "Demo",
-          lastName: "User",
-          startedAt: new Date().toISOString()
-        }));
-      } catch (e) {}
-      showMessage("Demo session started. Redirecting…", false);
-      setTimeout(() => { window.location.href = "dashboard.html"; }, 300);
     });
   }
 
@@ -164,7 +146,7 @@
         createdAt: new Date().toISOString()
       });
       writeUsers(users);
-      setSession({ firstName, lastName, email }, true);
+      setSession({ firstName, lastName, email, role: "partner" }, true);
       showMessage("Account created. Redirecting…", false);
       setTimeout(() => {
         window.location.href = "dashboard.html";
