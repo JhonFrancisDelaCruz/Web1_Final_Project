@@ -6,7 +6,7 @@
     style: 'currency', currency: 'PHP', maximumFractionDigits: 0
   });
   var svgNS = 'http://www.w3.org/2000/svg';
-  var palette = ['#c5a46d', '#526d82', '#829b8a', '#d7b985'];
+  var palette = ['#0F766E', '#2563EB', '#B45309', '#7C3AED', '#BE123C'];
 
   function readMarketplaceOrders() {
     try {
@@ -313,8 +313,14 @@
     var maxItem = Math.max(1, ...Object.values(itemCounts));
     bestItems = Object.keys(itemCounts).map(function (name) { return { name: name, count: itemCounts[name], share: Math.round(itemCounts[name] / maxItem * 100) }; }).sort(function (x,y) { return y.count-x.count; }).slice(0,4);
     function percentages(source) {
-      var total = Object.values(source).reduce(function (sum,value) { return sum+value; },0);
-      return Object.keys(source).map(function (label) { return { label: label, value: total ? Math.round(source[label] / total * 100) : 0 }; }).filter(function (item) { return item.value > 0; }).sort(function (x,y) { return y.value-x.value; }).slice(0,5);
+      var entries=Object.keys(source).map(function(label){return {label:label,raw:Number(source[label])||0};}).filter(function(item){return item.raw>0;}).sort(function(a,b){return b.raw-a.raw;}).slice(0,5);
+      var total=entries.reduce(function(sum,item){return sum+item.raw;},0);
+      if(!total)return [];
+      var parts=entries.map(function(item){var exact=item.raw/total*100;return {label:item.label,value:Math.floor(exact),remainder:exact-Math.floor(exact)};});
+      var remaining=100-parts.reduce(function(sum,item){return sum+item.value;},0);
+      var byRemainder=parts.slice().sort(function(a,b){return b.remainder-a.remainder;});
+      byRemainder.forEach(function(item,index){if(index<remaining)item.value++;});
+      return parts.filter(function(item){return item.value>0;}).map(function(item){return {label:item.label,value:item.value};});
     }
     categoryData = percentages(categoryCounts);
     var locations = percentages(locationCounts);
