@@ -17,7 +17,24 @@
     <link rel="stylesheet" href="../css/grid-advanced.css">
 </head>
 <body>
-  <button class="theme-float" id="landingThemeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode">◐</button>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Adili home"><img src="../components/logo.png" alt="Adili"></a>
+    <button class="menu-toggle" id="landingMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="landingNav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="restaurants.html">Restaurants</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-chip" id="landingThemeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      <a class="sign-in" href="login.html">Sign In</a>
+      <a class="button button-dark header-cta" href="signup.html">Get Started</a>
+    </div>
+  </header>
 
   <main>
     <section class="hero" id="home">
@@ -25,10 +42,9 @@
       <div class="hero-shade"></div>
       <div class="hero-content">
         <h1>DISCOVER. ORDER. DINE.</h1>
-        <p>A smart platform where you can track your<br class="desktop-break">
-          business growth, connect, and collaborate<br class="desktop-break">
-          with fellow business owners to achieve<br class="desktop-break">
-          success together.</p>
+        <p>Explore great local restaurants, discover dishes you love,<br class="desktop-break">
+          order with ease, and reserve your next table<br class="desktop-break">
+          — all in one place.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#features">Learn More</a>
           <a class="button button-dark" href="signup.html">Get Started Free</a>
@@ -38,8 +54,8 @@
 
     <section class="features section-wrap" id="features">
       <div class="section-heading">
-        <h2>Explore Our Platform Features</h2>
-        <p>Discover tools and connections designed to help you succeed.</p>
+        <h2>Everything You Need for a Better Dining Experience</h2>
+        <p>Find restaurants, order your favorites, and make plans with confidence.</p>
       </div>
 
       <div class="feature-layout">
@@ -77,13 +93,10 @@
     </section>
 
     <section class="community section-wrap" id="about">
-      <h2>Join our business community to network,<br class="desktop-break">
-        collaborate, and grow together.</h2>
+      <h2>Good food and great places are closer than you think.</h2>
       <div class="community-note">
         <a class="button button-dark button-small" href="signup.html">Learn More</a>
-        <p>Thank you for your continued support of Adili. Your<br class="desktop-break">
-          trust is valuable to us, and we hope that we have<br class="desktop-break">
-          succeeded in offering exceptional service.</p>
+        <p>Discover local spots, explore their menus, and enjoy a simpler way to dine.</p>
       </div>
     </section>
 
