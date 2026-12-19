@@ -1072,3 +1072,72 @@ button.btn:hover {
     width: 100%;
   }
 }
+
+
+/* ADILI GLOBAL DESIGN SYSTEM — Midnight Navy & Antique Gold */
+:root {
+  --ink:#202a35; --muted:#687583; --border:#e3e5e6;
+  --sidebar:#182536; --sidebar-line:#2c4054;
+  --purple:#b99a62; --purple-soft:#dfc894;
+  --green:#416b52; --radius:14px;
+  --card-pad:20px 22px;
+  --shadow-soft:0 10px 30px rgba(24,37,54,.055);
+}
+body { font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.layout { grid-template-columns:240px minmax(0,1fr); }
+.sidebar {
+  background:linear-gradient(180deg,#182536 0%,#20364b 100%);
+  border-right:1px solid rgba(255,255,255,.06);
+  padding:26px 14px 16px;
+}
+.sidebar .brand {
+  padding:0 14px 26px;
+  color:#f5f1e8;
+  font-size:21px;
+  letter-spacing:-.04em;
+}
+.sidebar .nav { gap:5px; }
+.sidebar .nav a {
+  border:0; border-radius:10px; margin:0 3px;
+  padding:12px 14px; color:#c5ced7;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.sidebar .nav a:hover {
+  background:rgba(255,255,255,.08); color:#fff; transform:translateX(2px);
+}
+.sidebar .nav a[aria-current="page"] {
+  color:#fff; background:rgba(185,154,98,.19);
+  box-shadow:inset 3px 0 0 #c7aa75;
+}
+.main {
+  padding:30px clamp(18px,3vw,42px) 42px;
+  background:#f5f3ee;
+}
+.topbar { margin-bottom:28px; align-items:center; }
+.topbar h1 {
+  color:#1d2d3d; font-size:clamp(24px,2.4vw,32px);
+  font-weight:750; letter-spacing:-.045em;
+}
+.card {
+  border:1px solid #e8e5de; border-radius:16px;
+  background:#fff; box-shadow:0 8px 28px rgba(24,37,54,.045);
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.card__head { margin-bottom:16px; }
+.card h2 { color:#263b50; font-size:15px; letter-spacing:-.015em; }
+.btn,.date-range__btn,.pill-select,.pill-static {
+  min-height:38px; border-radius:10px; border-color:#dedbd3;
+}
+.btn-primary,.btn--primary {
+  background:#263b50; color:#fff; border-color:#263b50;
+  border-radius:10px; font-weight:700;
+}
+.btn-primary:hover,.btn--primary:hover { background:#182536; }
+:focus-visible { outline-color:#b99a62; }
+@media(max-width:860px) {
+  .sidebar { padding:18px 0 12px; }
+  .main { padding:20px 16px 32px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sidebar .nav a,.card { transition:none!important; }
+}
