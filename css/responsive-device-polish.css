@@ -1,0 +1,90 @@
+/* ADILI — final responsive usability layer. Keep page-specific visual styles; fix layout behavior only. */
+:root{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip}
+body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+button,input,select,textarea{font:inherit}
+button,a,[role="button"],input,select,textarea{touch-action:manipulation}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid color-mix(in srgb,var(--accent,#b99a62) 70%,transparent);outline-offset:2px}
+:where(p,li,label,td,th,.page-subtitle,.helper-text){overflow-wrap:anywhere}
+:where(.layout,.main,.content,.container,.section,.panel,.card,.card-body,.toolbar,.topbar,.topbar__actions,.form-grid,.grid,.row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--cats,.row--dash-primary,.row--dash-secondary,.analytics-grid,.set-grid,.msg-grid,.cust-layout){min-width:0;max-width:100%}
+:where(input,select,textarea){min-width:0;max-width:100%}
+:where(button,.btn,[role="button"]){min-height:40px}
+:where(input,select){min-height:42px}
+textarea{resize:vertical}
+:where(.table-wrap,.table-scroll,.table-card,.orders-scroll){min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+:where(.table-wrap,.table-scroll,.table-card,.orders-scroll) table{max-width:none}
+:where(.chart,.chart-wrap,.chart-card,.donut-wrap){min-width:0;max-width:100%;overflow:hidden}
+:where(.chart,.chart-wrap,.chart-card) canvas,:where(.chart,.chart-wrap,.chart-card) svg{display:block;max-width:100%}
+:where(.toolbar,.topbar__actions,.card__head,.section-head,.form-actions,.filters,.filter-row){min-width:0;flex-wrap:wrap}
+:where(.modal,.dialog,.popover,.dropdown-menu,[role="dialog"]){max-width:min(100vw - 24px,720px);max-height:calc(100dvh - 24px);overflow:auto}
+body:not(.market) .layout{grid-template-columns:248px minmax(0,1fr)}
+body:not(.market) .main{min-width:0;width:100%}
+@media(max-width:1180px) and (min-width:1024px){
+ body:not(.market) .layout{grid-template-columns:210px minmax(0,1fr)}
+ body:not(.market) .main{padding-inline:clamp(16px,2.2vw,28px)}
+ body:not(.market) .main :is(.kpis--4,.kpis){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1023px){
+ body:not(.market) .layout{display:block;min-height:100dvh}
+ body:not(.market) .sidebar{position:fixed!important;inset:0 auto 0 0!important;z-index:1200!important;width:min(300px,86vw)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;transform:translateX(-105%);visibility:hidden;pointer-events:none;transition:transform .22s ease,visibility .22s ease}
+ body:not(.market).nav-open .sidebar{transform:translateX(0);visibility:visible;pointer-events:auto}
+ body:not(.market) .nav-backdrop{position:fixed;inset:0;z-index:1190;display:block;width:100%;height:100%;border:0;background:rgba(10,16,22,.48);opacity:0;visibility:hidden;pointer-events:none}
+ body:not(.market).nav-open .nav-backdrop{opacity:1;visibility:visible;pointer-events:auto}
+ body:not(.market) .burger{display:inline-flex!important;position:relative;z-index:1210;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px}
+ body:not(.market) .main{width:100%;max-width:100%;padding:clamp(18px,3vw,30px)}
+ body:not(.market) .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--cats,.row--dash-primary,.row--dash-secondary){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.market) .main .row--tables{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ body:not(.market) .main{padding:18px 14px 30px}
+ body:not(.market) .main .topbar{align-items:flex-start;flex-direction:column;gap:14px}
+ body:not(.market) .main .topbar__actions{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+ body:not(.market) .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--cats,.row--dash-primary,.row--dash-secondary,.row--tables,.analytics-grid,.set-grid,.msg-grid,.cust-layout){grid-template-columns:minmax(0,1fr)}
+ body:not(.market) .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--cats,.row--dash-primary,.row--dash-secondary)>.card{grid-column:auto}
+ body:not(.market) .main :is(.kpis,.kpis--4){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body:not(.market) .main .card{padding:16px}
+ body:not(.market) .main :is(.card__head,.section-head){align-items:flex-start;gap:10px}
+ body:not(.market) .main .topbar__actions>*{max-width:100%}
+ body:not(.market) .main .form-grid{grid-template-columns:minmax(0,1fr)}
+ body:not(.market) .main .form-grid .full{grid-column:auto}
+ body:not(.market) .main :is(.toolbar,.filters,.filter-row){align-items:stretch;gap:8px}
+ body:not(.market) .main .toolbar :is(input,select,button,.btn){max-width:100%}
+ body:not(.market) .main .tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ body:not(.market) .main .tab{flex:0 0 auto}
+}
+@media(max-width:480px){
+ body:not(.market) .main{padding:16px 11px 26px}
+ body:not(.market) .main .topbar h1{font-size:clamp(25px,7vw,32px)}
+ body:not(.market) .main :is(.kpis,.kpis--4){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body:not(.market) .main .kpi{min-width:0;padding:12px}
+ body:not(.market) .main .kpi__value{font-size:clamp(18px,5vw,23px)}
+ body:not(.market) .main :is(input,select,textarea){width:100%;font-size:16px}
+ body:not(.market) .main .topbar__actions>*{flex:1 1 auto}
+}
+@media(max-width:350px){
+ body:not(.market) .main :is(.kpis,.kpis--4){grid-template-columns:minmax(0,1fr)}
+}
+/* Storefront/customer-facing pages */
+@media(max-width:900px){
+ body.market :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:min(100% - 32px,100%);max-width:100%}
+ body.market :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.market :is(.hero,.entry-hero){min-height:0}
+ body.market :is(.search-panel,.search-form,.hero-search){max-width:100%;min-width:0}
+}
+@media(max-width:640px){
+ body.market :is(.container,.page-wrap,.section,.hero-inner,.entry-hero,.footer-inner){width:calc(100% - 28px);margin-inline:auto}
+ body.market :is(.hero-grid,.entry-hero-grid,.restaurant-grid,.category-grid,.product-grid,.feature-grid,.checkout-grid,.cart-layout){grid-template-columns:minmax(0,1fr)}
+ body.market :is(.hero,.entry-hero){padding-block:clamp(28px,8vw,52px)}
+ body.market :is(.hero h1,.entry-hero h1){font-size:clamp(30px,9vw,44px);line-height:1.08}
+ body.market :is(.search-panel,.search-form,.hero-search){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+ body.market :is(.search-panel,.search-form,.hero-search) :is(input,select,button){width:100%;min-width:0;min-height:44px}
+ body.market :is(.topbar,.navbar,.header-inner,.topbar-inner){max-width:100%;min-width:0}
+ body.market :is(.restaurant-card,.product-card,.category-card,.panel,.card){min-width:0}
+ body.market :is(.modal,.dialog,[role="dialog"]){width:calc(100vw - 24px)!important;max-width:520px!important;margin-inline:auto}
+ body.market :is(input,select,textarea){font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
