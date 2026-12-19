@@ -496,3 +496,16 @@ body:not(.market) .main > .topbar > div:not(.topbar__actions):not(.topbar-action
   content: none !important;
   display: none !important;
 }
+
+/* Explicitly clear the background color on every direct div inside workspace headers. */
+body:not(.market) .main > .topbar > div,
+body:not(.market) .main > header.topbar > div,
+body:not(.market) .main > .page-header > div,
+body:not(.market) .main > header.page-header > div,
+body:not(.market) .main > .workspace-header > div,
+body:not(.market) .main > header.workspace-header > div {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
