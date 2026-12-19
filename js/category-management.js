@@ -22,7 +22,7 @@ function render(){
  const revenue={};
  const addRevenue=(category,amount)=>{const key=String(category||'Other');revenue[key]=(revenue[key]||0)+(Number(amount)||0)};
  orderRecords.forEach(order=>{
-  const items=order.items;
+  const items=Array.isArray(order.lineItems)?order.lineItems:order.items;
   if(Array.isArray(items)){
    items.forEach(item=>{const name=String(item.name||item.title||''),product=byName.get(name.toLowerCase()),qty=Math.max(1,Number(item.qty||item.quantity||1)),price=Number(item.price||item.unitPrice||product?.price||0);addRevenue(item.category||product?.category,price*qty)});
   }else if(typeof items==='string'){
