@@ -74,7 +74,12 @@ const messages=[
 const mergeBy=(existing,incoming,key)=>{const result=Array.isArray(existing)?existing.slice():[];const known=new Set(result.map(x=>String(x&&x[key]||'').toLowerCase()));incoming.forEach(item=>{const id=String(item&&item[key]||'').toLowerCase();if(id&&!known.has(id)){result.push(item);known.add(id)}});return result};
 const oldProducts=read('products');
 if(!Array.isArray(oldProducts)||!oldProducts.length)write('products',dishes);
-else {const merged=mergeBy(oldProducts,dishes,'name');if(merged.length!==oldProducts.length)write('products',merged);}
+else {
+const merged=mergeBy(oldProducts,dishes,'name');
+const byName=new Map(dishes.map(item=>[item.name.toLowerCase(),item]));
+merged.forEach(item=>{const seed=byName.get(String(item&&item.name||'').toLowerCase());if(seed){if(!item.image)item.image=seed.image;if(!item.imageId)item.imageId=seed.imageId;if(!item.emoji)item.emoji=seed.emoji;}});
+if(merged.length!==oldProducts.length||merged.some((item,index)=>item!==oldProducts[index]))write('products',merged);
+}
 const oldCategories=read('categories');
 if(!Array.isArray(oldCategories)||!oldCategories.length)write('categories',categories);
 else {const merged=oldCategories.slice();const known=new Set(merged.map(x=>String(x&&x.name||'').toLowerCase()));categories.forEach(x=>{if(!known.has(x.name.toLowerCase()))merged.push(x)});if(merged.length!==oldCategories.length)write('categories',merged);}
@@ -92,6 +97,8 @@ else {
 if(!current.photo)current.photo=seed.photo;
 if(!current.location)current.location=seed.location;
 if(!Array.isArray(current.menu))current.menu=[];
+const dishByName=new Map(dishes.map(item=>[item.name.toLowerCase(),item]));
+current.menu=current.menu.map(item=>{if(!Array.isArray(item))return item;const match=dishByName.get(String(item[1]||'').toLowerCase());if(match&&(!item[4]||item[4]==='photo-1547592180-85f173990554'))item[4]=match.imageId;if(item[5]===undefined)item[5]=true;return item;});
 const existingNames=new Set(current.menu.map(item=>String(Array.isArray(item)?item[1]:item&&item.name||'').toLowerCase()));
 seed.menu.forEach(item=>{if(!existingNames.has(String(item[1]).toLowerCase()))current.menu.push(item)});
 }
