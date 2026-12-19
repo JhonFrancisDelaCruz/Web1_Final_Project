@@ -16,8 +16,8 @@
       var id=esc(b.id),status=String(b.status||'Pending');
       return '<tr><td>'+id+'</td><td>'+esc(b.customer||'Marketplace guest')+'</td><td>'+esc(b.phone||'—')+'</td><td>'+esc(b.name||'—')+'</td><td>'+esc(b.date||'—')+' '+esc(b.time||'')+'</td><td>'+esc(b.guests||'—')+'</td><td><select aria-label="Status for reservation '+id+'" data-booking-status="'+id+'"><option'+(status==='Pending'?' selected':'')+'>Pending</option><option'+(status==='Confirmed'?' selected':'')+'>Confirmed</option><option'+(status==='Completed'?' selected':'')+'>Completed</option><option'+(status==='Cancelled'?' selected':'')+'>Cancelled</option></select></td><td><button type="button" class="btn btn-small" data-delete-booking="'+id+'">Delete</button></td></tr>';
     }).join('');
-    if(!rows.length) body.innerHTML='<tr><td colspan="8" class="empty">No reservation requests found. Requests submitted from the customer marketplace on this browser will appear here.</td></tr>';
-    count.textContent='Showing '+rows.length+' of '+bookings.length+' saved reservation requests';
+    if(!rows.length) body.innerHTML='<tr><td colspan="8" class="empty">No reservation requests found. New customer reservation requests will appear here.</td></tr>';
+    count.textContent='Showing '+rows.length+' of '+bookings.length+' reservation requests';
   }
   search.addEventListener('input',render);
   body.addEventListener('change',function(e){var el=e.target.closest('[data-booking-status]');if(!el)return;var item=bookings.find(function(b){return String(b.id)===el.dataset.bookingStatus;});if(item){item.status=el.value;write(bookings);render();}});
