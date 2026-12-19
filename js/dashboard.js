@@ -269,12 +269,53 @@
     });
   }
 
+  function buildInsights() {
+    var itemCounts = {}, categoryCounts = {}, locationCounts = {};
+    var products = []; var listings = [];
+    try { products = JSON.parse(localStorage.getItem('adili.products') || '[]'); } catch (error) {}
+    try { listings = JSON.parse(localStorage.getItem('adili.admin.restaurants') || '[]'); } catch (error) {}
+    var categoryByName = {};
+    products.forEach(function (product) { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
+    orders.forEach(function (order) {
+      var text = String(order.item || '');
+      var pattern = /([^,]+?)(?:\\s*×\\s*(\\d+))?(?:,|$)/g, match;
+      while ((match = pattern.exec(text)) !== null) {
+        var name = match[1].trim(); if (!name) continue;
+        var quantity = Math.max(1, Number(match[2] || 1));
+        itemCounts[name] = (itemCounts[name] || 0) + quantity;
+        var categoryName = categoryByName[name.toLowerCase()] || 'Other';
+        categoryCounts[categoryName] = (categoryCounts[categoryName] || 0) + quantity;
+      }
+      var listing = listings.find(function (entry) { return entry.name === order.name; });
+      var location = listing && listing.location ? listing.location : 'Unspecified location';
+      locationCounts[location] = (locationCounts[location] || 0) + 1;
+    });
+    var maxItem = Math.max(1, ...Object.values(itemCounts));
+    bestItems = Object.keys(itemCounts).map(function (name) { return { name: name, count: itemCounts[name], share: Math.round(itemCounts[name] / maxItem * 100) }; }).sort(function (x,y) { return y.count-x.count; }).slice(0,4);
+    function percentages(source) {
+      var total = Object.values(source).reduce(function (sum,value) { return sum+value; },0);
+      return Object.keys(source).map(function (label) { return { label: label, value: total ? Math.round(source[label] / total * 100) : 0 }; }).filter(function (item) { return item.value > 0; }).sort(function (x,y) { return y.value-x.value; }).slice(0,5);
+    }
+    categoryData = percentages(categoryCounts);
+    var locations = percentages(locationCounts);
+    locationSets = { week: locations, month: locations };
+    var byDate = {};
+    orders.forEach(function (order) {
+      var date = new Date(order.date);
+      var key = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+      byDate[key] = (byDate[key] || 0) + 1;
+    });
+    var dates = Object.keys(byDate);
+    growthSets = { week: { labels: dates, values: dates.map(function (key) { return byDate[key]; }) }, month: { labels: dates, values: dates.map(function (key) { return byDate[key]; }) } };
+  }
+
   function render() {
     orders = getDashboardOrders();
+    buildInsights();
     var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
     var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
     var values = orders.slice(0, 7).reverse();
-    var revenueData = { labels: values.map(function (o, i) { return 'Order ' + (i + 1); }), values: values.map(function (o) { return o.amount; }) };
+    var revenueData = { labels: values.map(function (o, i) { return o.id || ('Order ' + (i + 1)); }), values: values.map(function (o) { return o.amount; }) };
     var kpis = document.querySelectorAll('.kpi__value');
     if (kpis[0]) kpis[0].textContent = money.format(totalSales);
     if (kpis[1]) kpis[1].textContent = String(orders.length);
@@ -285,17 +326,16 @@
     var growth = document.getElementById('growthChart');
     var category = document.getElementById('categoryDonut');
     var locations = document.getElementById('stateDonut');
-    if (orders.length) {
-      drawLineChart(revenue, revenueData, 'Recorded order totals');
-      if (growth) growth.textContent = 'Customer trend data will appear as dated orders accumulate.';
-    } else {
-      if (revenue) revenue.textContent = 'No order data yet. Completed and active orders will appear here.';
-      if (growth) growth.textContent = 'No customer trend data yet.';
-    }
-    if (category) category.textContent = 'No category sales data available yet.';
-    if (locations) locations.textContent = 'No location sales data available yet.';
-    renderLegend(document.querySelector('#categoryDonut + .legend'), []);
-    renderLegend(document.querySelector('#stateDonut + .legend'), []);
+    if (orders.length) drawLineChart(revenue, revenueData, 'Recorded order totals');
+    else if (revenue) revenue.textContent = 'No order data yet. Recorded orders will appear here.';
+    if (growthSets.week.values.length) drawLineChart(growth, growthSets.week, 'Orders by recorded date');
+    else if (growth) growth.textContent = 'No customer trend data yet.';
+    if (categoryData.length) drawDonut(category, categoryData, 'Categories');
+    else if (category) category.textContent = 'No category sales data available yet.';
+    if (locationSets.week.length) drawDonut(locations, locationSets.week, 'Locations');
+    else if (locations) locations.textContent = 'No location sales data available yet.';
+    renderLegend(document.querySelector('#categoryDonut + .legend'), categoryData);
+    renderLegend(document.querySelector('#stateDonut + .legend'), locationSets.week);
     renderCategoryInsight();
     renderOrders();
     renderBestItems();
