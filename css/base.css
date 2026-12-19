@@ -1319,6 +1319,7 @@ button, .btn, a { -webkit-tap-highlight-color:transparent; }
 }
 
 
+<<<<<<< HEAD
 /* ===== Adili whole-UI polish (global) ===== */
 :root{
   --ui-bg:#f6f4ef;
@@ -1437,3 +1438,67 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation:none !important; transition:none !important;}
 }
+=======
+
+/* =========================================================
+   ADILI DESIGN SYSTEM REFRESH — Midnight Navy / Antique Gold
+   Visual-only layer: preserves existing markup and behavior.
+   ========================================================= */
+:root {
+  --adili-navy: #17283b;
+  --adili-navy-deep: #101d2c;
+  --adili-gold: #c5a46d;
+  --adili-gold-light: #e5d2a8;
+  --adili-ivory: #f7f4ed;
+  --adili-paper: #fffdf8;
+  --adili-ink: #202a35;
+  --adili-muted: #727b84;
+  --adili-line: rgba(31, 47, 64, .12);
+  --adili-shadow: 0 14px 38px rgba(18, 31, 46, .08);
+  --adili-shadow-hover: 0 20px 46px rgba(18, 31, 46, .14);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]) {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s cubic-bezier(.2,.7,.2,1), filter .22s ease;
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+  filter: brightness(1.035);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):active {
+  transform: translateY(1px) scale(.985);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):focus-visible,
+:where(a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--adili-gold) !important;
+  outline-offset: 3px;
+}
+:where(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--adili-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 164, 109, .16);
+}
+:where(.card, .stat-card, .kpi-card, .metric-card, .panel, .table-card,
+       .set-card, .analytics-card, .restaurant-card, .menu-card,
+       .order-card, .reservation-card, .settings-card) {
+  border-radius: 16px;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .button, [role="button"], input, select, textarea, .card, .panel) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Shared dashboard foundation — premium neutral surfaces */
+:root { --ink:#202a35; --muted:#727b84; --border:rgba(23,40,59,.13); --sidebar:#101d2c; --sidebar-line:rgba(229,210,168,.14); --purple:#b9965c; --purple-soft:#e5d2a8; --radius:14px; --shadow-soft:0 12px 32px rgba(18,31,46,.07); }
+.main { background:linear-gradient(180deg,#f7f4ed 0%,#f0ede5 100%); }
+.sidebar { background:linear-gradient(180deg,#101d2c,#17283b); }
+.nav a[aria-current="page"] { background:rgba(197,164,109,.16); box-shadow:inset 3px 0 0 #c5a46d; color:#f1dfb8; }
+.nav a:hover { background:rgba(255,255,255,.08); }
+.topbar h1 { color:#17283b; letter-spacing:-.035em; }
+.card,.table-card,.set-card,.date-range__panel { border-radius:16px; box-shadow:var(--shadow-soft); border-color:var(--border); }
+>>>>>>> 667c400ceb588f1b2e959b60676680c4802d3580

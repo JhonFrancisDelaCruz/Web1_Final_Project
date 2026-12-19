@@ -4,26 +4,26 @@ Adili is a multi-restaurant discovery, food-ordering, and table-reservation webs
 
 ## Project structure
 
-```
+```text
 .
-├── assets/                 # Static media and shared assets
-├── components/             # Reusable visual assets/components
-├── css/                    # Page and shared stylesheets
-│   ├── customer.css        # Customer marketplace UI
-│   └── ...
-├── js/                     # Browser interaction scripts
-│   ├── customer.js         # Customer discovery, cart, booking UI
-│   └── ...
-├── services/               # Data access and business logic adapters
-│   └── restaurant-service.js
-├── pages/                  # HTML pages
-│   ├── restaurants.html
-│   ├── restaurant-details.html
-│   ├── cart.html
-│   ├── reservations.html
-│   ├── my-orders.html
-│   └── my-reservations.html
-└── index.html
+??? assets/                 # Static media and shared assets
+??? components/             # Reusable visual assets/components
+??? css/                    # Page and shared stylesheets
+?   ??? customer.css        # Customer marketplace UI
+?   ??? ...
+??? js/                     # Browser interaction scripts
+?   ??? customer.js         # Customer discovery, cart, booking UI
+?   ??? ...
+??? services/               # Data access and business logic adapters
+?   ??? restaurant-service.js
+??? pages/                  # HTML pages
+?   ??? restaurants.html
+?   ??? restaurant-details.html
+?   ??? cart.html
+?   ??? reservations.html
+?   ??? my-orders.html
+?   ??? my-reservations.html
+??? index.html
 ```
 
 ## Customer features

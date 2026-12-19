@@ -10,13 +10,25 @@
     {id:"forno-pizza",name:"Forno Pizza Co.",cuisine:"Italian",location:"Davao City",area:"Bajada",price:"₱₱₱",rating:4.9,delivery:35,open:false,featured:true,description:"Stone-baked pizzas and handmade Italian classics.",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=85",hours:"12:00 PM – 10:00 PM",menu:[{id:"fp-margherita",name:"Margherita Pizza",category:"Pizza",price:420,description:"Tomato, mozzarella, basil."},{id:"fp-pasta",name:"Creamy Truffle Pasta",category:"Pasta",price:360,description:"Cream sauce, mushroom, parmesan."}]},
     {id:"bowl-lab",name:"Bowl Lab",cuisine:"Healthy",location:"Davao City",area:"Ecoland",price:"₱",rating:4.5,delivery:18,open:true,featured:false,description:"Fresh rice bowls, salads, and balanced meals.",image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=85",hours:"9:00 AM – 9:00 PM",menu:[{id:"bl-chicken",name:"Teriyaki Chicken Bowl",category:"Rice Bowls",price:195,description:"Grilled chicken, rice, greens."},{id:"bl-salad",name:"Garden Power Salad",category:"Salads",price:175,description:"Seasonal vegetables and citrus dressing."}]}
   ];
-  const read = () => { try { const value=JSON.parse(localStorage.getItem(KEY)); return value && Array.isArray(value.restaurants) ? value : {restaurants:seed,orders:[],reservations:[],cart:[]}; } catch { return {restaurants:seed,orders:[],reservations:[],cart:[]}; } };
+  const fresh = () => ({restaurants:seed.slice(),orders:[],reservations:[],cart:[]});
+  const read = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(KEY));
+      if (value && Array.isArray(value.restaurants)) {
+        if (!Array.isArray(value.orders)) value.orders = [];
+        if (!Array.isArray(value.reservations)) value.reservations = [];
+        if (!Array.isArray(value.cart)) value.cart = [];
+        return value;
+      }
+    } catch { /* ignore corrupt storage and reset to demo seed */ }
+    return fresh();
+  };
   const save = data => { try { localStorage.setItem(KEY,JSON.stringify(data)); return true; } catch { return false; } };
   const api = {
-    all(){const data=read(); if(!data.restaurants.length){data.restaurants=seed;save(data);} return data.restaurants;},
+    all(){const data=read(); if(!data.restaurants.length){data.restaurants=seed.slice();save(data);} return data.restaurants;},
     get(id){return this.all().find(item=>item.id===id)||null;},
     cart(){return read().cart||[];},
-    addToCart(restaurantId,itemId,quantity=1){const data=read(),restaurant=data.restaurants.find(r=>r.id===restaurantId),item=restaurant?.menu.find(m=>m.id===itemId);if(!item)return false;if(data.cart.length&&data.cart.some(x=>x.restaurantId!==restaurantId))return false;let line=data.cart.find(x=>x.restaurantId===restaurantId&&x.itemId===itemId);if(line)line.quantity+=quantity;else data.cart.push({restaurantId,itemId,restaurantName:restaurant.name,name:item.name,price:item.price,quantity});return save(data);},
+    addToCart(restaurantId,itemId,quantity=1){const data=read(),restaurant=data.restaurants.find(r=>r.id===restaurantId),item=restaurant?.menu.find(m=>m.id===itemId);if(!item)return false;if(!Array.isArray(data.cart))data.cart=[];if(data.cart.length&&data.cart.some(x=>x.restaurantId!==restaurantId))return false;let line=data.cart.find(x=>x.restaurantId===restaurantId&&x.itemId===itemId);if(line)line.quantity+=quantity;else data.cart.push({restaurantId,itemId,restaurantName:restaurant.name,name:item.name,price:item.price,quantity});return save(data);},
     updateCart(index,quantity){const data=read();if(!data.cart[index])return false;if(quantity<=0)data.cart.splice(index,1);else data.cart[index].quantity=quantity;return save(data);},
     placeOrder(details){const data=read();if(!data.cart.length)return null;const order={id:"AD-"+Date.now().toString().slice(-7),createdAt:new Date().toISOString(),status:"Received",...details,items:data.cart,total:data.cart.reduce((s,x)=>s+x.price*x.quantity,0)};data.orders.unshift(order);data.cart=[];save(data);return order;},
     orders(){return read().orders||[];},
