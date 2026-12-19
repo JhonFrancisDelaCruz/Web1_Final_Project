@@ -415,3 +415,13 @@ body.theme-dark .topbar .main-nav-links > a.active { background: #294235 !import
 .search-panel>select#heroPrice{flex:0 0 140px!important;min-width:140px!important}
 .search-panel>button[type=submit]{flex:0 0 auto!important;white-space:nowrap!important}
 @media(max-width:760px){.search-panel{flex-direction:column!important;align-items:stretch!important;max-width:100%!important}.search-panel .search-field:first-child,.search-panel .search-field:nth-child(2),.search-panel>select#heroPrice,.search-panel>button[type=submit]{width:100%!important;min-width:0!important;flex:1 1 auto!important}}
+
+@media (min-width:1101px) {
+  .role-workspace-links { display:flex; align-items:center; gap:24px; white-space:nowrap; }
+  .role-workspace-links a { flex:0 0 auto; white-space:nowrap; font-size:13px; font-weight:650; color:#536158; }
+  .role-workspace-links a:hover { color:var(--green); }
+}
+@media (max-width:1100px) {
+  .role-workspace-links { display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+  .role-workspace-links a { display:flex; align-items:center; min-height:48px; padding:12px 14px; border-radius:12px; font-weight:700; }
+}
