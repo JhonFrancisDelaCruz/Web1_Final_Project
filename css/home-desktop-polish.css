@@ -126,8 +126,8 @@
 
   .search-panel {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(105px, 0.65fr) auto !important;
-    gap: 10px !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(125px, 0.8fr) auto !important;
+    gap: 8px !important;
   }
 
   .search-panel .search-field:first-child { flex: 1.5 1 0 !important; }
