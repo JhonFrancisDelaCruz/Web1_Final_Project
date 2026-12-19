@@ -121,8 +121,7 @@ body :is(.drawer-head,.drawer-foot,.footer-bottom){border-color:var(--border-sub
 body .footer{background:var(--bg-surface)!important;color:var(--text-primary)!important}
 body .footer :is(a,h3,.wordmark-light){color:var(--text-primary)!important}
 body .footer :is(p,small,.footer-bottom){color:var(--text-secondary)!important}
-[data-theme="light"] .hero{background-image:none!important}
-[data-theme="light"] .hero::before{background:transparent!important}
+/* Keep the same hero photo in both themes; theme-specific text and overlay styling remains in the homepage polish styles. */
 [data-theme="light"] .hero-content{color:#181613!important}
 [data-theme="light"] .hero-kicker{border-color:#A8B7A9!important;color:#276347!important}
 [data-theme="light"] .hero-note{color:#5C564E!important}
