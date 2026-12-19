@@ -23,7 +23,8 @@ if(Array.isArray(savedRestaurantListings)){
 }
 let cart=read("cart",[]),orders=read("orders",initialOrders),bookings=read("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
 let session=read("session",null),users=read("users",[]);
-restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});\nlet menuCategory="Popular",fulfillment="Delivery",payment="GCash",role=new URLSearchParams(location.search).get("role")==="partner"?"partner":"diner",partnerPreview=false;
+restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
+let menuCategory="Popular",fulfillment="Delivery",payment="GCash",role=new URLSearchParams(location.search).get("role")==="partner"?"partner":"diner",partnerPreview=false;
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const path=()=>location.pathname.replace(/\/+$/,"")||"/";
 const go=(url)=>{history.pushState({},"",url);const query=new URLSearchParams(location.search);if(path()==="/login"||path()==="/register"){if(query.has("role"))role=query.get("role")==="partner"?"partner":"diner";}render();window.scrollTo(0,0);if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView({behavior:"smooth"}),60);};
