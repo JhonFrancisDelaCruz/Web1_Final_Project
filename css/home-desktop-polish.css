@@ -101,7 +101,7 @@
   color: #276347 !important;
   border-color: rgba(39, 99, 71, 0.38) !important;
 }
-[data-theme="light"] .hero-note { color: #4B5563 !important; }
+[data-theme="light"] .hero-note { color: #F3F4F6 !important; }
 
 [data-theme="dark"] .hero::before {
   background: linear-gradient(90deg, rgba(13, 30, 21, 0.88) 0%, rgba(13, 30, 21, 0.62) 55%, rgba(13, 30, 21, 0.18) 100%) !important;
@@ -109,7 +109,7 @@
 [data-theme="dark"] .hero-content { color: #FFFFFF !important; }
 [data-theme="dark"] .hero h1 { color: #FFFFFF !important; }
 [data-theme="dark"] .hero p { color: #EEF2ED !important; }
-[data-theme="dark"] .hero-note { color: #E5E7EB !important; }
+[data-theme="dark"] .hero-note { color: #F3F4F6 !important; }
 
 /* Wider desktop search fields with enough room for both placeholders. */
 .search-panel {
