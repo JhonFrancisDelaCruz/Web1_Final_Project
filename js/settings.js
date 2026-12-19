@@ -103,17 +103,40 @@
     });
   }
 
-  document.querySelectorAll('.row-line--btn').forEach(function (button) {
-    if (button.id === 'logoutAll') return;
-    button.addEventListener('click', function () {
-      if (button.textContent.toLowerCase().indexOf('password') !== -1) {
-        window.alert('Password changes are not available in offline account storage.');
-      }
+  var changePasswordButton = document.getElementById('changePasswordButton');
+  if (changePasswordButton) {
+    changePasswordButton.addEventListener('click', function () {
+      document.getElementById('passwordEditor') && document.getElementById('passwordEditor').remove();
+      var dialog = document.createElement('dialog');
+      dialog.id = 'passwordEditor';
+      dialog.className = 'product-editor';
+      dialog.innerHTML = '<form method="dialog"><button type="button" class="product-editor-close" aria-label="Close">×</button><p class="eyebrow">ACCOUNT SECURITY</p><h2>Change password</h2><label>Current password<input name="current" type="password" autocomplete="current-password" required></label><label>New password<input name="next" type="password" minlength="6" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="6" autocomplete="new-password" required></label><button class="btn btn-primary btn-block" type="submit">Save new password</button></form>';
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      dialog.querySelector('.product-editor-close').onclick = function () { dialog.close(); };
+      dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', function () { dialog.remove(); });
+      dialog.querySelector('form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var current = form.elements.current.value;
+        var next = form.elements.next.value;
+        var confirm = form.elements.confirm.value;
+        var session = null, users = [];
+        try {
+          session = JSON.parse(localStorage.getItem('adili.session') || sessionStorage.getItem('adili.session') || 'null');
+          users = JSON.parse(localStorage.getItem('adili.users') || '[]');
+        } catch (error) {}
+        if (!session || !session.email || !Array.isArray(users)) { window.alert('The signed-in account could not be found.'); return; }
+        if (next.length < 6 || next !== confirm) { window.alert('Enter matching passwords with at least six characters.'); return; }
+        var account = users.find(function (item) { return String(item.email || '').toLowerCase() === String(session.email).toLowerCase(); });
+        if (!account || account.password !== current) { window.alert('Your current password is incorrect.'); return; }
+        account.password = next;
+        try { localStorage.setItem('adili.users', JSON.stringify(users)); } catch (error) { window.alert('The new password could not be saved.'); return; }
+        dialog.close();
+        if (window.adiliToast) window.adiliToast('Your password has been updated.');
+        else window.alert('Your password has been updated.');
+      });
     });
-  });
-  document.querySelectorAll('.billing button').forEach(function (button) {
-    button.addEventListener('click', function () {
-      window.alert('Billing and plan upgrades are not available in offline mode.');
-    });
-  });
+  }
 })();
