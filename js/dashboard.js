@@ -117,6 +117,24 @@
     container.appendChild(caption);
   }
 
+  function renderCategoryInsight() {
+    var panel = document.getElementById('categoryInsight');
+    if (!panel) return;
+    var top = categoryData.reduce(function (best, item) {
+      return item.value > best.value ? item : best;
+    }, categoryData[0]);
+    var totalSales = 8250;
+    var amount = Math.round(totalSales * top.value / 100);
+    var name = panel.querySelector('.category-insight__name');
+    var meta = panel.querySelector('.category-insight__meta');
+    var amountNode = panel.querySelector('.category-insight__amount strong');
+    var track = panel.querySelector('.category-insight__track span');
+    if (name) name.textContent = top.label;
+    if (meta) meta.textContent = top.value + '% of category sales';
+    if (amountNode) amountNode.textContent = money.format(amount);
+    if (track) track.style.width = top.value + '%';
+  }
+
   function renderLegend(list, data) {
     if (!list) return;
     clear(list);
@@ -252,6 +270,7 @@
     var locationData = locationSets[stateRange && stateRange.value] || locationSets.week;
     drawDonut(document.getElementById('stateDonut'), locationData, 'Locations');
     renderLegend(document.querySelector('#categoryDonut + .legend'), categoryData);
+    renderCategoryInsight();
     renderLegend(document.querySelector('#stateDonut + .legend'), locationData);
     renderOrders();
     renderBestItems(bestRange && bestRange.value);
