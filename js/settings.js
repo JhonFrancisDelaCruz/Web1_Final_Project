@@ -1,4 +1,4 @@
-/* Adili - Settings page: appearance, layout, and demo profile preferences. */
+/* Adili workspace settings and local account preferences. */
 (function () {
   'use strict';
   function readShared() {
@@ -78,24 +78,24 @@
     });
   }
 
-  // Profile editing is intentionally limited to the local demonstration profile.
+  // Profile details are read from the signed-in browser session.
   var addProfile = document.getElementById('addProfile');
   var profileName = document.getElementById('profileName');
   if (addProfile && profileName) {
     var sessionName = '';
     try {
-      var raw = localStorage.getItem('adili_demo_session') || sessionStorage.getItem('adili_demo_session');
+      var raw = localStorage.getItem('adili.session') || sessionStorage.getItem('adili.session');
       var session = raw ? JSON.parse(raw) : null;
-      if (session) sessionName = ((session.firstName || '') + ' ' + (session.lastName || '')).trim() || session.email || '';
+      if (session) sessionName = session.name || ((session.firstName || '') + ' ' + (session.lastName || '')).trim() || session.email || '';
     } catch (e) {}
     var savedName = load('profileName', sessionName || profileName.textContent);
     profileName.textContent = savedName;
     var avatar = document.querySelector('.profile-avatar');
     if (avatar && savedName) avatar.textContent = savedName.split(' ').map(function (word) { return word.charAt(0); }).join('').slice(0, 2).toUpperCase();
-    addProfile.textContent = 'Edit demo profile name';
+    addProfile.textContent = 'Edit profile name';
     addProfile.addEventListener('click', function (event) {
       event.preventDefault();
-      var nextName = window.prompt('Demo profile name:', profileName.textContent);
+      var nextName = window.prompt('Profile name:', profileName.textContent);
       if (nextName && nextName.trim()) {
         profileName.textContent = nextName.trim();
         save('profileName', nextName.trim());
@@ -107,13 +107,13 @@
     if (button.id === 'logoutAll') return;
     button.addEventListener('click', function () {
       if (button.textContent.toLowerCase().indexOf('password') !== -1) {
-        window.alert('Password changes are unavailable in this static demo. No passwords are stored.');
+        window.alert('Password changes are not available in offline account storage.');
       }
     });
   });
   document.querySelectorAll('.billing button').forEach(function (button) {
     button.addEventListener('click', function () {
-      window.alert('Plan upgrades and payments are not connected in this static demo.');
+      window.alert('Billing and plan upgrades are not available in offline mode.');
     });
   });
 })();
