@@ -1,480 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Categories | Adili</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/categories.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Manage restaurant menu categories on Adili.">
+  <title>Categories | Adili</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/categories.css">
   <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/grid-advanced.css">
+  <link rel="stylesheet" href="../css/grid-advanced.css">
   <script src="../js/theme-boot.js"></script>
   <link rel="stylesheet" href="../css/ui-polish.css">
   <link rel="stylesheet" href="../css/admin-responsive-recovery.css">
   <link rel="stylesheet" href="../css/admin-workspace-redesign.css">
   <link rel="stylesheet" href="../css/admin-compact-polish.css">
   <link rel="stylesheet" href="../css/signature-theme.css">
-<link rel="stylesheet" href="../css/responsive-production.css">
-<link rel="stylesheet" href="../css/workspace-consistency.css">
-<link rel="stylesheet" href="../components/components.css">
-<link rel="stylesheet" href="../css/final-accessibility-fixes.css">
-<link rel="stylesheet" href="../css/workspace-bugfixes.css">
-<link rel="stylesheet" href="../css/unified-theme.css">
-<link rel="stylesheet" href="../css/responsive-universal-fix.css">
-<link rel="stylesheet" href="../css/responsive-device-polish.css">
+  <link rel="stylesheet" href="../css/responsive-production.css">
+  <link rel="stylesheet" href="../css/workspace-consistency.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <link rel="stylesheet" href="../css/final-accessibility-fixes.css">
+  <link rel="stylesheet" href="../css/workspace-bugfixes.css">
+  <link rel="stylesheet" href="../css/unified-theme.css">
+  <link rel="stylesheet" href="../css/responsive-universal-fix.css">
+  <link rel="stylesheet" href="../css/responsive-device-polish.css">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="layout">
+  <aside class="sidebar">
+    <a class="brand adili-wordmark" href="dashboard.html" aria-label="Adili dashboard"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong><small>THE DINING EXPERIENCE</small></span></a>
+    <a class="sidebar-customer-link" href="../index.html"><span aria-hidden="true">↗</span><span>View Customer Website</span></a>
+    <nav class="nav restaurant-nav" aria-label="Restaurant workspace">
+      <div class="nav-group"><span class="nav-section-label">WORKSPACE</span><a href="dashboard.html">⌂ Dashboard</a><a href="analytics.html">▥ Analytics</a></div>
+      <div class="nav-group"><span class="nav-section-label">MENU</span><a href="owner-menu.html">☷ Storefront Menu</a><a href="products.html">▦ Products</a><a href="categories.html" aria-current="page">▤ Categories</a></div>
+      <div class="nav-group"><span class="nav-section-label">OPERATIONS</span><a href="orders.html">▣ Orders</a><a href="owner-reservations.html">▦ Reservations</a></div>
+      <div class="nav-group"><span class="nav-section-label">CUSTOMERS</span><a href="customers.html">♙ Customers</a><a href="messages.html">✉ Messages</a></div>
+    </nav>
+    <nav class="nav nav--bottom" aria-label="Account"><a href="settings.html">Settings</a><a href="login.html" id="logoutLink" data-logout-link>Log out</a></nav>
+  </aside>
 
-    <!-- ================= SIDEBAR ================= -->
-    <aside class="sidebar">
-        <a class="brand adili-wordmark" href="dashboard.html" aria-label="Adili dashboard"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong><small>THE DINING EXPERIENCE</small></span></a>
-        <a class="sidebar-customer-link" href="../index.html"><span aria-hidden="true">↗</span><span>View Customer Website</span></a>
+  <main class="main categories-page" id="mainContent">
+    <header class="topbar">
+      <div class="categories-heading">
+        <p class="market-eyebrow">MENU MANAGEMENT</p>
+        <h1>Categories</h1>
+        <p class="page-subtitle">Organize your menu and keep every dish easy to discover.</p>
+      </div>
+      <div class="topbar__actions">
+        <label class="search search--header categories-header-search"><input type="search" id="headerSearch" placeholder="Find a category..." aria-label="Find a category"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></label>
+        <div class="notif" data-notif><button class="btn btn--icon" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true" data-notif-btn><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><div class="notif__panel" hidden role="menu" aria-label="Notifications"><p class="notif__title">Notifications</p><div data-notif-list><p class="muted">No new notifications.</p></div></div></div>
+        <span class="me" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      </div>
+    </header>
 
-        <!-- Replace the "#" links with your real pages once they exist (orders.html, ...) -->
-        <nav class="nav restaurant-nav" aria-label="Restaurant workspace">
-<div class="nav-group"><span class="nav-section-label">WORKSPACE</span><a href="dashboard.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a><a href="analytics.html"><span class="nav-icon" aria-hidden="true">▥</span><span>Analytics</span></a></div>
-<div class="nav-group"><span class="nav-section-label">MENU</span><a href="owner-menu.html"><span class="nav-icon" aria-hidden="true">☷</span><span>Storefront Menu</span></a><a href="products.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Products</span></a><a href="categories.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span><span>Categories</span></a></div>
-<div class="nav-group"><span class="nav-section-label">OPERATIONS</span><a href="orders.html"><span class="nav-icon" aria-hidden="true">▣</span><span>Orders</span></a><a href="owner-reservations.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Reservations</span></a></div>
-<div class="nav-group"><span class="nav-section-label">CUSTOMERS</span><a href="customers.html"><span class="nav-icon" aria-hidden="true">♙</span><span>Customers</span></a><a href="messages.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Messages</span></a></div></nav>
+    <section class="categories-overview" aria-label="Category overview">
+      <div class="categories-intro"><div><span class="categories-kicker">OVERVIEW</span><h2>Your menu, organized.</h2><p>See how your categories and products are performing.</p></div><button class="category-add-button" id="addCategoryButton" type="button"><span aria-hidden="true">＋</span> Add category</button></div>
+      <div class="category-stats">
+        <article class="category-stat"><span class="category-stat__icon">▦</span><div><span>Total categories</span><strong class="kpi__value" id="statCategories">0</strong><small>Saved menu groups</small></div></article>
+        <article class="category-stat"><span class="category-stat__icon">◈</span><div><span>Total products</span><strong class="kpi__value" id="statProducts">0</strong><small>Across all categories</small></div></article>
+        <article class="category-stat"><span class="category-stat__icon">₱</span><div><span>Recorded revenue</span><strong class="kpi__value" id="statRevenue">₱0</strong><small>From saved orders</small></div></article>
+        <article class="category-stat"><span class="category-stat__icon">↗</span><div><span>Items sold</span><strong class="kpi__value" id="statItemsSold">0</strong><small>From order line items</small></div></article>
+      </div>
+    </section>
 
-        <nav class="nav nav--bottom" aria-label="Account">
-            <a href="settings.html">Settings</a>
-            <a href="login.html" id="logoutLink" data-logout-link>Log out</a>
-        </nav>
-    </aside>
+    <section class="category-collection" aria-labelledby="featuredCategoriesTitle">
+      <div class="category-section-heading"><div><span class="categories-kicker">YOUR MENU STRUCTURE</span><h2 id="featuredCategoriesTitle">All category groups</h2><p>Quickly review, edit, and maintain your menu sections.</p></div><div class="category-carousel-controls"><button class="category-arrow" type="button" id="catPrev" aria-label="Scroll categories left">‹</button><button class="category-arrow" type="button" id="catNext" aria-label="Scroll categories right">›</button></div></div>
+      <div class="cat-track" id="catTrack" aria-label="Category cards" tabindex="0"></div>
+      <div class="category-empty" id="cardsEmpty" hidden><span>▤</span><strong>No categories found</strong><p>Try another search or add a new category.</p></div>
+    </section>
 
-    <!-- ================= MAIN ================= -->
-    <main class="main" id="mainContent">
+    <section class="category-insights" aria-label="Category sales insights">
+      <article class="category-panel category-revenue-panel"><div class="category-panel__heading"><div><span class="categories-kicker">SALES PERFORMANCE</span><h2>Revenue by category</h2><p>Based on saved order items with category details.</p></div><span class="category-panel-tag">Saved orders</span></div><div class="chart category-chart" data-bar-chart data-source="category-revenue" data-color="#B58B4B" data-steps="4" data-format="money" data-label="Revenue by category from saved orders"></div></article>
+      <article class="category-panel"><div class="category-panel__heading"><div><span class="categories-kicker">PRODUCT ACTIVITY</span><h2>Top-selling categories</h2><p>Ranked by recorded item quantities.</p></div></div><div class="category-donut-wrap"><svg class="donut category-donut" viewBox="0 0 160 160" role="img" aria-label="Top selling categories" data-legend="topCatLegend" data-center-label="Items sold" data-center-value="0" data-value-first></svg><ul class="legend legend--right category-legend" id="topCatLegend"><li class="empty">No category sales recorded yet.</li></ul></div></article>
+      <article class="category-panel category-health-panel"><div class="category-panel__heading"><div><span class="categories-kicker">CATALOG STATUS</span><h2>Category health</h2><p>Current availability across your menu.</p></div></div><div id="categoryHealth" class="category-health"><p class="category-health-empty">Category status will appear here.</p></div></article>
+    </section>
 
-        <header class="topbar">
-            <div>
-                <p class="market-eyebrow">Restaurant workspace</p>
-                <h1>Categories</h1>
-                <p class="page-subtitle">Organize menu categories and keep the catalog easy to browse.</p>
-            </div>
-
-            <div class="topbar__actions">
-                <div class="search search--header">
-                    <input type="search" id="headerSearch" placeholder="Search" aria-label="Search categories">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                </div>
-                                <div class="notif" data-notif>
-                    <button class="btn btn--icon" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true" data-notif-btn>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                    </button>
-                    <div class="notif__panel" hidden role="menu" aria-label="Notifications">
-                        <p class="notif__title">Notifications</p>
-                        <div data-notif-list><p class="muted">No new notifications.</p></div>
-                    </div>
-                </div>
-                <span class="me" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            </div>
-        </header>
-
-        <div class="page-actions">
-            <button class="btn-primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Add Category</span></button>
-        </div>
-
-        <!-- ============ STAT CARDS ============ -->
-        <section class="kpis kpis--4" aria-label="Category numbers">
-            <article class="card kpi kpi--tile" style="--tint:#e0d7ff;--accent:#5b4fd6">
-                <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
-                <div>
-                    <p class="kpi__label">Total Categories</p>
-                    <p class="kpi__value">16</p>
-                    <p class="kpi__delta">Live totals from saved records</p>
-                </div>
-            </article>
-
-            <article class="card kpi kpi--tile" style="--tint:#d6f3e3;--accent:#1f9d3a">
-                <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
-                <div>
-                    <p class="kpi__label">Total Products</p>
-                    <p class="kpi__value">1,143</p>
-                    <p class="kpi__delta">Live totals from saved records</p>
-                </div>
-            </article>
-
-            <article class="card kpi kpi--tile" style="--tint:#fdebd0;--accent:#d9822b">
-                <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
-                <div>
-                    <p class="kpi__label">Total Revenue</p>
-                    <p class="kpi__value">₱20,345</p>
-                    <p class="kpi__delta">Live totals from saved records</p>
-                </div>
-            </article>
-
-            <article class="card kpi kpi--tile" style="--tint:#fadcea;--accent:#d6336c">
-                <span class="kpi__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
-                <div>
-                    <p class="kpi__label">Non-cancelled Orders</p>
-                    <p class="kpi__value">+12.50%</p>
-                    <p class="kpi__delta">Live totals from saved records</p>
-                </div>
-            </article>
-        </section>
-
-        <!-- ============ CATEGORY CARDS (carousel) ============ -->
-        <div class="carousel-bar">
-            <a class="btn-sm btn-sm--link" href="#all-categories">View All</a>
-            <button class="round-btn" type="button" id="catPrev" aria-label="Previous categories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button class="round-btn" type="button" id="catNext" aria-label="Next categories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-
-        <section aria-label="Category cards">
-            <div class="cat-track" id="catTrack" tabindex="0">
-                <article class="cat-card" data-name="Bibimbap">
-                    <span class="cat-card__img" aria-hidden="true">🍲</span>
-                    <p class="cat-card__name">Bibimbap</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Bibimbap">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Bibimbap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Coffee">
-                    <span class="cat-card__img" aria-hidden="true">☕</span>
-                    <p class="cat-card__name">Coffee</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Coffee">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Burgers">
-                    <span class="cat-card__img" aria-hidden="true">🍔</span>
-                    <p class="cat-card__name">Burgers</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Burgers">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Burgers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Takoyaki">
-                    <span class="cat-card__img" aria-hidden="true">🐙</span>
-                    <p class="cat-card__name">Takoyaki</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Takoyaki">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Drinks">
-                    <span class="cat-card__img" aria-hidden="true">🍹</span>
-                    <p class="cat-card__name">Drinks</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Drinks">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Drinks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-                <article class="cat-card" data-name="Donuts">
-                    <span class="cat-card__img" aria-hidden="true">🍩</span>
-                    <p class="cat-card__name">Donuts</p>
-                    <p class="cat-card__count">150 Products</p>
-                    <p class="cat-card__rev">₱20,500</p>
-                    <p class="cat-growth"><span class="cat-growth__bar" aria-hidden="true"></span><span>&uarr; 25%</span></p>
-                    <div class="cat-actions">
-                        <button class="btn-sm" type="button" aria-label="Edit Donuts">Edit</button>
-                        <button class="btn-sq" type="button" aria-label="Delete Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                    </div>
-                </article>
-            </div>
-            <p class="cards-empty" id="cardsEmpty" hidden>No categories match your search.</p>
-        </section>
-
-        <!-- ============ CHART CARDS ============ -->
-        <div class="row row--cats">
-
-            <section class="card">
-                <div class="card__head">
-                    <h2>Revenue By Categories</h2>
-                    <span class="pill-static pill-static--menu">Monthly</span>
-                </div>
-                <div class="chart" data-bar-chart data-source="category-revenue" data-color="#0F9F82" data-steps="3" data-format="money" data-label="Revenue by category from saved orders"></div>
-            </section>
-
-            <section class="card">
-                <div class="card__head">
-                    <h2>Top Selling Categories</h2>
-                </div>
-                <div class="donut-wrap">
-                    <svg class="donut" viewBox="0 0 140 140" role="img"
-                         aria-label="Donut chart of top selling categories"
-                         data-legend="topCatLegend" data-center-label="Items sold" data-center-value="0" data-value-first></svg>
-
-                    <!-- data-value = share (%), data-slice = the order the slices are drawn -->
-                    <ul class="legend legend--right" id="topCatLegend"><li class="empty">No category sales recorded yet.</li></ul>
-                </div>
-            </section>
-
-            <section class="card">
-                <div class="card__head">
-                    <h2>Most Viewed Categories</h2>
-                    <span class="pill-static pill-static--menu">Monthly</span>
-                </div>
-                <ol class="viewed" id="categoryViews"><li class="empty">Category view tracking is not available yet.</li></ol>
-            </section>
-
-        </div>
-
-        <!-- ============ ALL CATEGORIES (table) ============ -->
-        <section id="all-categories" aria-labelledby="allTitle">
-            <div class="section-head">
-                <h2 id="allTitle">All Categories</h2>
-
-                <div class="tools">
-                    <div class="search">
-                        <input type="search" id="tableSearch" placeholder="Search" aria-label="Search the table">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    </div>
-                    <label class="tool">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                        <select id="filterStatus" aria-label="Filter by status">
-                            <option value="all">Filter</option>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </label>
-                    <label class="tool">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
-                        <select id="sortBy" aria-label="Sort categories">
-                            <option value="">Sort</option>
-                            <option value="az">Name A&ndash;Z</option>
-                            <option value="za">Name Z&ndash;A</option>
-                        </select>
-                    </label>
-                </div>
-            </div>
-
-            <div class="table-card">
-                <div class="table-scroll table-scroll--tall">
-                    <table class="ctable">
-                        <thead>
-                            <tr>
-                                <th scope="col">Category</th>
-                                <th scope="col">Products</th>
-                                <th scope="col">Revenue</th>
-                                <th scope="col">Revenue Share</th>
-                                <th scope="col">Status</th>
-                                <th scope="col">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="catRows">
-                        <tr data-name="Bibimbap" data-status="active" data-index="0">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">🍲</span>
-                                    <span>Bibimbap</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Bibimbap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Bibimbap" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-name="Coffee" data-status="active" data-index="1">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">☕</span>
-                                    <span>Coffee</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Coffee" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-name="Burgers" data-status="active" data-index="2">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">🍔</span>
-                                    <span>Burgers</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Burgers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Burgers" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-name="Takoyaki" data-status="active" data-index="3">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">🐙</span>
-                                    <span>Takoyaki</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Takoyaki" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-name="Drinks" data-status="active" data-index="4">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">🍹</span>
-                                    <span>Drinks</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Drinks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Drinks" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-name="Donuts" data-status="active" data-index="5">
-                            <td>
-                                <div class="cat-name">
-                                    <span class="thumb thumb--tbl" aria-hidden="true">🍩</span>
-                                    <span>Donuts</span>
-                                </div>
-                            </td>
-                            <td>150</td>
-                            <td>₱20,500</td>
-                            <td class="up">&uarr; 25%</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action icon-action--box" type="button" aria-label="Edit Donuts"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action js-more" type="button" aria-label="More options for Donuts" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                            <tr id="catEmpty" hidden>
-                                <td colspan="6" class="empty">No categories found.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-</div>
-
-<!-- 3-dots menu (shared by every row; positioned by categories.js) -->
-<div class="row-menu" id="rowMenu" role="menu" aria-label="Category actions" hidden>
-    <div class="row-menu__title">Menu</div>
-    <button class="row-menu__item" type="button" role="menuitem" data-action="view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>View Information</button>
-    <button class="row-menu__item" type="button" role="menuitem" data-action="add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add Product</button>
-    <button class="row-menu__item" type="button" role="menuitem" data-action="edit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Edit</button>
-    <button class="row-menu__item" type="button" role="menuitem" data-action="delete"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M10 11v6M14 11v6"/></svg>Delete</button>
+    <section class="category-table-section" id="all-categories" aria-labelledby="allTitle">
+      <div class="category-section-heading category-table-heading"><div><span class="categories-kicker">MANAGE YOUR MENU</span><h2 id="allTitle">Category directory</h2><p>Search, sort, update availability, or manage a category.</p></div><div class="category-table-tools"><label class="category-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="tableSearch" placeholder="Search categories..." aria-label="Search category directory"></label><select id="filterStatus" aria-label="Filter categories by status"><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select><select id="sortBy" aria-label="Sort categories"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="products">Most products</option><option value="revenue">Highest revenue</option></select></div></div>
+      <div class="category-table-card"><div class="category-table-scroll"><table class="ctable"><thead><tr><th scope="col">Category</th><th scope="col">Products</th><th scope="col">Revenue</th><th scope="col">Revenue share</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="catRows"><tr><td colspan="6" class="category-table-empty">Loading categories...</td></tr></tbody></table></div><div class="category-table-foot" id="categoryTableFoot">Loading category records...</div></div>
+    </section>
+  </main>
 </div>
 
 <script src="../js/i18n.js"></script>
-
 <script src="../js/topbar.js"></script>
 <script src="../components/ui.js"></script>
 <script src="../js/sample-data.js"></script>
@@ -484,6 +95,6 @@
 <script src="../js/categories.js"></script>
 <script src="../js/category-management.js"></script>
 <script src="../js/logout.js"></script>
-  <script src="../js/auth-guard.js" defer></script>
+<script src="../js/auth-guard.js" defer></script>
 </body>
 </html>
