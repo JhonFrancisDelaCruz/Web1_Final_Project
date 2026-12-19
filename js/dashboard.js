@@ -139,7 +139,8 @@
       return;
     }
     var top = categoryData.reduce(function (best, item) { return item.value > best.value ? item : best; }, categoryData[0]);
-    var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
+    var billableOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); });
+    var totalSales = billableOrders.reduce(function (sum, order) { return sum + order.amount; }, 0);
     var amount = Math.round(totalSales * top.value / 100);
     if (name) name.textContent = top.label;
     if (meta) meta.textContent = top.value + '% of recorded sales';
@@ -166,7 +167,7 @@
     if (!list) return;
     clear(list);
     if (!orders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
-    orders.forEach(function (order) {
+    validOrders.forEach(function (order) {
       var item = el('li', 'order-item');
       var thumb = el('span', 'thumb', order.icon);
       thumb.setAttribute('aria-hidden', 'true');
@@ -276,6 +277,7 @@
     try { products = JSON.parse(localStorage.getItem('adili.products') || '[]'); } catch (error) {}
     try { listings = JSON.parse(localStorage.getItem('adili.admin.restaurants') || '[]'); } catch (error) {}
     var categoryByName = {};
+    var validOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); });
     products.forEach(function (product) { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
     orders.forEach(function (order) {
       var text = String(order.item || '');
@@ -301,7 +303,7 @@
     var locations = percentages(locationCounts);
     locationSets = { week: locations, month: locations };
     var byDate = {};
-    orders.forEach(function (order) {
+    validOrders.forEach(function (order) {
       var date = new Date(order.date);
       var key = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
       byDate[key] = (byDate[key] || 0) + 1;
@@ -315,7 +317,7 @@
     buildInsights();
     var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
     var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
-    var values = orders.slice(0, 7).reverse();
+    var values = billableOrders.slice(0, 7).reverse();
     var revenueData = { labels: values.map(function (o, i) { return o.id || ('Order ' + (i + 1)); }), values: values.map(function (o) { return o.amount; }) };
     var kpis = document.querySelectorAll('.kpi__value');
     if (kpis[0]) kpis[0].textContent = money.format(totalSales);
