@@ -1,0 +1,103 @@
+/* Dashboard-only layout correction. Loaded after the shared admin workspace styles. */
+body:not(.market) .main .row--a {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .9fr) minmax(270px, 1fr) !important;
+  align-items: stretch;
+  gap: 18px !important;
+}
+body:not(.market) .main .row--b {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 18px !important;
+}
+body:not(.market) .main .row--a > .card,
+body:not(.market) .main .row--b > .card {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+body:not(.market) .main .row--a > .card,
+body:not(.market) .main .row--b > .card {
+  overflow: hidden;
+}
+body:not(.market) .main .row--a .card__head,
+body:not(.market) .main .row--b .card__head {
+  min-width: 0;
+}
+body:not(.market) .main .row--a .card__head > div,
+body:not(.market) .main .row--b .card__head > div {
+  min-width: 0;
+}
+body:not(.market) .main .chart {
+  width: 100%;
+  min-width: 0;
+  min-height: 220px;
+}
+body:not(.market) .main .chart svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+body:not(.market) .main .donut-wrap {
+  justify-content: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 14px;
+}
+body:not(.market) .main .legend {
+  min-width: 0;
+}
+body:not(.market) .main .order-item__details,
+body:not(.market) .main .order-item__side,
+body:not(.market) .main .rank-item__details {
+  min-width: 0;
+}
+body:not(.market) .main .order-item__meta,
+body:not(.market) .main .rank-item__name {
+  overflow-wrap: anywhere;
+}
+body:not(.market) .main .order-item__side {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+body:not(.market) .main .order-item__side .badge {
+  white-space: nowrap;
+}
+body:not(.market) .main .category-insight {
+  margin-top: 16px;
+}
+@media (max-width: 1280px) {
+  body:not(.market) .main .row--a,
+  body:not(.market) .main .row--b {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body:not(.market) .main .row--a > .card:last-child,
+  body:not(.market) .main .row--b > .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 860px) {
+  body:not(.market) .main .row--a,
+  body:not(.market) .main .row--b {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body:not(.market) .main .row--a > .card,
+  body:not(.market) .main .row--b > .card {
+    grid-column: auto !important;
+  }
+}
+@media (max-width: 560px) {
+  body:not(.market) .main .card {
+    padding: 16px !important;
+  }
+  body:not(.market) .main .card__head {
+    align-items: flex-start;
+  }
+  body:not(.market) .main .date-range__btn {
+    max-width: 100%;
+    gap: 7px;
+    font-size: 11px;
+  }
+}
