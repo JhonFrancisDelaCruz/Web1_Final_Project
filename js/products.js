@@ -25,7 +25,7 @@
       const list=Array.isArray(listings)?listings:[];
       let restaurant=list.find(x=>x.slug==="kusina-norte");
       if(!restaurant){restaurant={slug:"kusina-norte",name:"Kusina Norte",cuisine:"Filipino",location:"Davao City",address:"F. Torres Street, Davao City",hours:"10:00 AM – 10:00 PM",price:"₱₱",rating:4.8,status:"active",desc:"Comforting Filipino favorites and home-style classics.",photo:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"};list.unshift(restaurant);}
-      restaurant.menu=products.filter(p=>p.status==="active"&&Number(p.stock)>0).map(p=>[p.category==="Filipino"?"Popular":p.category,p.name,Number(p.price),p.description||"Freshly prepared for you.",p.imageId||"photo-1547592180-85f173990554",true]);
+      restaurant.menu=products.filter(p=>p.status==="active"&&Number(p.stock)>0).map(p=>[p.category==="Filipino"?"Filipino":p.category,p.name,Number(p.price),p.description||"Freshly prepared for you.",p.imageId||"photo-1547592180-85f173990554",true]);
       try{localStorage.setItem("adili.admin.restaurants",JSON.stringify(list));}catch(e){}
     }catch(e){}
   }
