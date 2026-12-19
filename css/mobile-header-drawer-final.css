@@ -1160,3 +1160,43 @@ html.theme-light body .page-wrap :is(
   }
   body.market #mainNav .nav-actions .hidden { display:none!important; }
 }
+
+
+/* Landing-page theme control: keep it at the far right of the navbar controls. */
+body:not(.market) .topbar .header-controls #cartOpen{order:1!important}
+body:not(.market) .topbar .header-controls>[data-theme-toggle]{
+  order:2!important;
+  position:static!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:42px!important;
+  min-height:40px!important;
+  padding:8px 12px!important;
+  margin:0!important;
+  border:1px solid var(--adili-line,rgba(128,128,128,.3))!important;
+  border-radius:999px!important;
+  background:var(--surface,#211E1A)!important;
+  color:var(--ink,#F9FAFB)!important;
+  cursor:pointer!important;
+  white-space:nowrap!important;
+}
+body:not(.market) .topbar .header-controls>[data-theme-toggle] svg{
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+body:not(.market) .topbar .header-controls #mobileMenu{order:3!important}
+html[data-theme="light"] body:not(.market) .topbar .header-controls>[data-theme-toggle]{
+  background:#FFFFFF!important;color:#26332C!important;border-color:#D7DED9!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar .header-controls>[data-theme-toggle]{
+  background:#211E1A!important;color:#F9FAFB!important;border-color:#494139!important;
+}
