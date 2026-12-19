@@ -73,9 +73,6 @@
     button.type = "button";
     button.className = "switch theme-toggle theme-preference-switch";
     button.setAttribute("data-theme-toggle", "");
-    button.addEventListener("click", function () {
-      applyTheme(root.dataset.theme === "light" ? "dark" : "light");
-    });
     return button;
   }
 
