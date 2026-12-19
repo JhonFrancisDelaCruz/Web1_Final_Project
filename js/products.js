@@ -1,55 +1,70 @@
-/* Product list filters and selection, including rows added during this demo. */
+/* Browser-local product management for the Adili restaurant-owner workspace. */
 (() => {
   "use strict";
-  const body = document.getElementById("productRows");
-  const tabs = [...document.querySelectorAll(".tab[data-filter]")];
-  const empty = document.getElementById("emptyRow");
-  const showing = document.getElementById("showingText");
-  const selectAll = document.getElementById("selectAll");
-  const search = document.querySelector(".adili-table-tools input");
-  if (!body || !selectAll) return;
-
-  let filter = "all";
-  const rows = () => [...body.querySelectorAll("tr[data-status]")];
-  const checks = () => rows().filter(row => !row.hidden)
-    .map(row => row.querySelector(".row-check")).filter(Boolean);
-
-  function update() {
-    const query = search ? search.value.trim().toLowerCase() : "";
-    let visible = 0;
-    rows().forEach(row => {
-      const matchesFilter = filter === "all" || row.dataset.status === filter;
-      const matchesSearch = row.textContent.toLowerCase().includes(query);
-      row.hidden = !(matchesFilter && matchesSearch);
-      if (!row.hidden) visible++;
-      const check = row.querySelector(".row-check");
-      if (check && row.hidden) check.checked = false;
-    });
-    if (empty) empty.hidden = visible > 0;
-    if (showing) showing.textContent = "Showing " + visible + " products";
-    const selected = checks();
-    const count = selected.filter(check => check.checked).length;
-    selectAll.checked = selected.length > 0 && count === selected.length;
-    selectAll.indeterminate = count > 0 && count < selected.length;
-    tabs.forEach(tab => {
-      const active = tab.dataset.filter === filter;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-pressed", String(active));
-    });
+  const body=document.getElementById("productRows");
+  const addButton=document.getElementById("addProductButton");
+  if(!body||!addButton)return;
+  const KEY="adili.products";
+  const seed=[
+    {id:"p-1",name:"Chicken Inasal",description:"Grilled chicken, garlic rice and atchara",category:"Filipino",price:189,stock:24,status:"active",sales:86,emoji:"🍗"},
+    {id:"p-2",name:"Pork Sisig",description:"Sizzling pork sisig with calamansi",category:"Filipino",price:175,stock:18,status:"active",sales:74,emoji:"🍳"},
+    {id:"p-3",name:"Tuna Panga",description:"Grilled tuna jaw with house marinade",category:"Seafood",price:265,stock:12,status:"active",sales:51,emoji:"🐟"},
+    {id:"p-4",name:"Sinigang na Baboy",description:"Tamarind broth with vegetables",category:"Filipino",price:220,stock:0,status:"out-of-stock",sales:43,emoji:"🍲"},
+    {id:"p-5",name:"Halo-Halo",description:"Shaved ice, leche flan and ube",category:"Dessert",price:115,stock:30,status:"active",sales:68,emoji:"🍧"},
+    {id:"p-6",name:"Ube Latte",description:"Espresso with creamy ube milk",category:"Drinks",price:145,stock:4,status:"inactive",sales:22,emoji:"🥤"}
+  ];
+  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:seed.slice();}catch(e){return seed.slice();}};
+  let products=read();
+  if(!localStorage.getItem(KEY))save();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){} syncMenu();}
+  function syncMenu(){
+    try{
+      const listings=JSON.parse(localStorage.getItem("adili.admin.restaurants")||"[]");
+      const list=Array.isArray(listings)?listings:[];
+      let restaurant=list.find(x=>x.slug==="kusina-norte");
+      if(!restaurant){restaurant={slug:"kusina-norte",name:"Kusina Norte",cuisine:"Filipino",location:"Davao City",address:"F. Torres Street, Davao City",hours:"10:00 AM – 10:00 PM",price:"₱₱",rating:4.8,status:"active",desc:"Comforting Filipino favorites and home-style classics.",photo:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"};list.unshift(restaurant);}
+      restaurant.menu=products.filter(p=>p.status==="active"&&Number(p.stock)>0).map(p=>[p.category==="Filipino"?"Popular":p.category,p.name,Number(p.price),p.description||"Freshly prepared for you.","photo-1547592180-85f173990554"]);
+      try{localStorage.setItem("adili.admin.restaurants",JSON.stringify(list));}catch(e){}
+    }catch(e){}
   }
-
-  tabs.forEach(tab => tab.addEventListener("click", () => {
-    filter = tab.dataset.filter;
-    update();
-  }));
-  if (search) search.addEventListener("input", update);
-  selectAll.addEventListener("change", () => {
-    checks().forEach(check => { check.checked = selectAll.checked; });
-    update();
-  });
-  body.addEventListener("change", event => {
-    if (event.target.matches(".row-check")) update();
-  });
-  new MutationObserver(update).observe(body, { childList: true, subtree: true });
-  update();
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money=v=>"₱"+Number(v||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+  let filter="all";
+  const tabs=[...document.querySelectorAll(".tab[data-filter]")];
+  const search=document.querySelector(".adili-table-tools input");
+  const empty=document.getElementById("emptyRow");
+  const showing=document.getElementById("showingText");
+  const selectAll=document.getElementById("selectAll");
+  function render(){
+    const q=search?search.value.trim().toLowerCase():"";
+    const visible=products.filter(p=>(filter==="all"||p.status===filter)&&[p.name,p.description,p.category].join(" ").toLowerCase().includes(q));
+    body.innerHTML=visible.map(p=>'<tr data-status="'+esc(p.status)+'"><td class="col-check"><input type="checkbox" class="row-check" aria-label="Select '+esc(p.name)+'"></td><td><div class="product"><span class="thumb thumb--lg">'+esc(p.emoji||"🍽️")+'</span><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.description)+'</small></div></div></td><td><span class="chip">'+esc(p.category)+'</span></td><td>'+money(p.price)+'</td><td class="stock">'+Number(p.stock)+'</td><td><span class="badge '+(p.status==="active"?"badge--active":p.status==="out-of-stock"?"badge--pending":"badge--canceled")+'">'+(p.status==="active"?"Active":p.status==="out-of-stock"?"Out of stock":"Inactive")+'</span></td><td>'+Number(p.sales||0)+'</td><td><div class="actions"><button class="icon-action" type="button" data-edit-product="'+esc(p.id)+'" aria-label="Edit '+esc(p.name)+'">✎</button><button class="icon-action" type="button" data-delete-product="'+esc(p.id)+'" aria-label="Delete '+esc(p.name)+'">×</button></div></td></tr>').join("");
+    if(empty)empty.hidden=visible.length>0;
+    if(showing)showing.textContent="Showing "+visible.length+" products";
+    if(selectAll){selectAll.checked=false;selectAll.indeterminate=false;}
+    tabs.forEach(t=>{t.classList.toggle("is-active",t.dataset.filter===filter);t.setAttribute("aria-pressed",String(t.dataset.filter===filter));});
+    const stats=[...document.querySelectorAll(".pstat__value")];
+    if(stats[0])stats[0].textContent=products.length;
+    if(stats[1])stats[1].textContent=products.filter(p=>p.status==="active").length;
+    if(stats[2])stats[2].textContent=products.filter(p=>p.status==="inactive"||p.status==="out-of-stock").length;
+  }
+  function openForm(product){
+    let dialog=document.getElementById("productEditor");
+    if(dialog)dialog.remove();
+    dialog=document.createElement("dialog");dialog.id="productEditor";dialog.className="product-editor";
+    const p=product||{name:"",description:"",category:"Filipino",price:"",stock:0,status:"active",emoji:"🍽️"};
+    dialog.innerHTML='<form method="dialog" id="productEditorForm"><button type="button" class="product-editor-close" aria-label="Close">×</button><p class="eyebrow">RESTAURANT MENU</p><h2>'+(product?"Edit product":"Add product")+'</h2><label>Product name<input name="name" required maxlength="70" value="'+esc(p.name)+'"></label><label>Description<textarea name="description" rows="3" maxlength="180">'+esc(p.description)+'</textarea></label><div class="product-editor-grid"><label>Category<select name="category"><option '+(p.category==="Filipino"?"selected":"")+'>Filipino</option><option '+(p.category==="Seafood"?"selected":"")+'>Seafood</option><option '+(p.category==="Drinks"?"selected":"")+'>Drinks</option><option '+(p.category==="Dessert"?"selected":"")+'>Dessert</option><option '+(p.category==="Snacks"?"selected":"")+'>Snacks</option></select></label><label>Price (₱)<input name="price" type="number" min="1" step="0.01" required value="'+esc(p.price)+'"></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" required value="'+esc(p.stock)+'"></label><label>Availability<select name="status"><option value="active" '+(p.status==="active"?"selected":"")+'>Active</option><option value="inactive" '+(p.status==="inactive"?"selected":"")+'>Inactive</option></select></label></div><button class="btn btn-primary btn-block" type="submit">'+(product?"Save changes":"Add product")+'</button><p class="micro-note">Changes are saved in this browser and update the Kusina Norte sample storefront menu.</p></form>';
+    document.body.appendChild(dialog);dialog.showModal();
+    dialog.querySelector(".product-editor-close").addEventListener("click",()=>dialog.close());
+    dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+    dialog.addEventListener("close",()=>dialog.remove());
+    dialog.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget),record={id:product?product.id:"p-"+Date.now(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim(),category:String(fd.get("category")),price:Number(fd.get("price")),stock:Number(fd.get("stock")),status:String(fd.get("status")),sales:product?Number(product.sales||0):0,emoji:product?product.emoji:"🍽️"};if(!record.name||!Number.isFinite(record.price)||record.price<=0)return;const idx=products.findIndex(x=>x.id===record.id);if(idx>=0)products[idx]=record;else products.unshift(record);save();dialog.close();render();});
+  }
+  addButton.addEventListener("click",()=>openForm(null));
+  tabs.forEach(t=>t.addEventListener("click",()=>{filter=t.dataset.filter;render();}));
+  if(search)search.addEventListener("input",render);
+  body.addEventListener("click",e=>{const edit=e.target.closest("[data-edit-product]"),del=e.target.closest("[data-delete-product]");if(edit){const p=products.find(x=>x.id===edit.dataset.editProduct);if(p)openForm(p);}if(del){const p=products.find(x=>x.id===del.dataset.deleteProduct);if(p&&confirm("Delete "+p.name+" from this sample menu?")){products=products.filter(x=>x.id!==p.id);save();render();}}});
+  if(selectAll)selectAll.addEventListener("change",()=>body.querySelectorAll(".row-check").forEach(c=>c.checked=selectAll.checked));
+  window.addEventListener("storage",e=>{if(e.key===KEY){products=read();render();}});
+  render();
 })();
