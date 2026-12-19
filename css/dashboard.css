@@ -252,3 +252,40 @@ body.theme-dark .date-range__apply--primary { background: #c5a46d; border-color:
 
 
 :root { --chart-track: #eee8dd; --chart-text: #26384a; --chart-label: #78828d; --chart-grid: #e9e4da; }
+
+
+/* Sales by Category — use the card's remaining space for a useful sales insight. */
+.row--a { grid-template-columns: minmax(0, 1.15fr) minmax(310px, 1.1fr) minmax(280px, 1fr); }
+.category-donut-wrap { justify-content: space-around; gap: 14px; min-height: 150px; }
+.category-donut-wrap .donut { width: min(150px, 46%); }
+.category-donut-wrap .legend { flex: 1 1 120px; }
+.category-insight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px 12px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 13px 14px;
+  border: 1px solid #e9e2d5;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #f8f4eb, #fffdf8);
+}
+.category-insight__copy, .category-insight__amount { display: grid; gap: 4px; min-width: 0; }
+.category-insight__eyebrow { color: #9a8258; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
+.category-insight__name { color: #17283b; font-size: 13px; }
+.category-insight__meta, .category-insight__amount span { color: #78828d; font-size: 10px; }
+.category-insight__amount { text-align: right; }
+.category-insight__amount strong { color: #17283b; font-size: 14px; font-variant-numeric: tabular-nums; }
+.category-insight__track { grid-column: 1 / -1; height: 5px; overflow: hidden; border-radius: 99px; background: #e9e2d5; }
+.category-insight__track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b99a62, #dfc99f); transition: width .25s ease; }
+body.theme-dark .category-insight { background: #243546; border-color: #405467; }
+body.theme-dark .category-insight__name, body.theme-dark .category-insight__amount strong { color: #f4f0e7; }
+body.theme-dark .category-insight__meta, body.theme-dark .category-insight__amount span { color: #b8c2ca; }
+body.theme-dark .category-insight__track { background: #405467; }
+@media (max-width: 1120px) {
+  .row--a { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .row--a { grid-template-columns: minmax(0, 1fr); }
+  .category-donut-wrap { justify-content: space-evenly; }
+}
