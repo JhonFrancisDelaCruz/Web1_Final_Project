@@ -358,3 +358,16 @@ html[data-theme="light"] #signOutButton,
 html[data-theme="light"] #signOutButton span,
 html[data-theme="light"] .topbar #signOutButton,
 html[data-theme="light"] .topbar #signOutButton span{color:#FFFFFF!important}
+
+html[data-theme="light"] .cart-drawer .empty-state,
+html[data-theme="light"] .cart-drawer .drawer-empty,
+html[data-theme="light"] .cart-drawer .empty-cart{
+  background:#FFFFFF!important;color:#111827!important;border:1px solid #E5E7EB!important;border-radius:14px!important;
+  box-shadow:0 4px 14px rgba(17,24,39,.04)!important;padding:20px 16px!important;
+}
+html[data-theme="light"] .cart-drawer .empty-state :is(h2,h3,p,strong,span),
+html[data-theme="light"] .cart-drawer .drawer-empty :is(h2,h3,p,strong,span),
+html[data-theme="light"] .cart-drawer .empty-cart :is(h2,h3,p,strong,span){color:#111827!important}
+html[data-theme="dark"] .cart-drawer .empty-state,
+html[data-theme="dark"] .cart-drawer .drawer-empty,
+html[data-theme="dark"] .cart-drawer .empty-cart{background:#211E1A!important;color:#F9FAFB!important;border-color:#494139!important}
