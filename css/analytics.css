@@ -786,3 +786,96 @@
 @media (prefers-reduced-motion: reduce) {
   .analytics-page *, .analytics-page *::before, .analytics-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Final alignment + chart sizing correction (overrides earlier conflicting rules). */
+.analytics-page,
+.analytics-page * { box-sizing: border-box; }
+.analytics-page { width:100%; overflow-x:hidden; }
+.analytics-page .layout { width:100%; min-width:0; }
+.analytics-page .main {
+  width:calc(100% - var(--sidebar-width, 0px));
+  max-width:none;
+  min-width:0 !important;
+  overflow-x:clip;
+  padding:clamp(18px,2.4vw,34px) !important;
+  gap:20px !important;
+}
+.analytics-page .main > section,
+.analytics-page .main > .row,
+.analytics-page .main > header { width:100%; max-width:100%; min-width:0; }
+.analytics-page .kpis,
+.analytics-page .kpis--4 { width:100%; grid-template-columns:repeat(4,minmax(0,1fr)) !important; align-items:stretch; }
+.analytics-page .kpi { width:100%; min-width:0; align-items:center; }
+.analytics-page .kpi > div { flex:1 1 auto; min-width:0; }
+.analytics-page .main .row--sales { width:100%; grid-template-columns:minmax(0,1.4fr) minmax(320px,.9fr) !important; align-items:stretch; }
+.analytics-page .main .row--insights { width:100%; grid-template-columns:repeat(3,minmax(0,1fr)) !important; align-items:stretch; }
+.analytics-page .main .row--tables { width:100%; grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr) !important; align-items:stretch; }
+.analytics-page .main .row > .card { width:100%; min-width:0; height:100%; }
+.analytics-page .rank-list--large > li {
+  grid-template-columns:26px 38px minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:9px !important;
+  padding:11px 0 !important;
+}
+.analytics-page .rank-list--large .thumb {
+  display:grid; place-items:center; width:38px; height:38px;
+  border-radius:11px; background:var(--bg-elevated); font-size:19px;
+}
+.analytics-page .rank-list--large .rank-info { min-width:0; }
+.analytics-page .rank-list--large .price { max-width:100%; font-size:11px; }
+.analytics-page .chart {
+  display:block; width:100% !important; max-width:100%; min-width:0;
+  min-height:0; overflow:hidden; position:relative;
+}
+.analytics-page #salesChart { min-height:220px; }
+.analytics-page .chart svg {
+  display:block; width:100% !important; max-width:100%; height:auto !important;
+  min-width:0; overflow:visible;
+}
+.analytics-page .donut-wrap {
+  display:grid !important;
+  grid-template-columns:minmax(120px, 160px) minmax(0,1fr) !important;
+  align-items:center !important; justify-content:stretch !important;
+  gap:clamp(12px,2vw,22px) !important; width:100%; min-width:0;
+}
+.analytics-page .row--sales .donut {
+  display:block; width:100% !important; max-width:160px; height:auto !important;
+  aspect-ratio:1; flex:none;
+}
+.analytics-page .legend { min-width:0; width:100%; }
+.analytics-page .legend li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:8px; }
+.analytics-page .legend li > span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.analytics-page .table-wrap { min-width:0; }
+.analytics-page .activity { min-width:0; }
+.analytics-page .activity li > span:nth-child(2) { min-width:0; }
+
+@media (max-width:1280px) {
+  .analytics-page .main .row--sales { grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr) !important; }
+  .analytics-page .main .row--insights { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .analytics-page .main .row--insights > :last-child { grid-column:1/-1; }
+  .analytics-page .main .row--tables { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-width:900px) {
+  .analytics-page .main { width:100%; padding:20px 18px !important; }
+  .analytics-page .kpis,.analytics-page .kpis--4 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .analytics-page .main .row--sales,
+  .analytics-page .main .row--insights,
+  .analytics-page .main .row--tables { grid-template-columns:minmax(0,1fr) !important; }
+  .analytics-page .main .row--insights > :last-child { grid-column:auto; }
+  .analytics-page .main .row > .card { height:auto; }
+}
+@media (max-width:560px) {
+  .analytics-page .main { padding:16px 12px 24px !important; gap:14px !important; }
+  .analytics-page .kpis,.analytics-page .kpis--4 { grid-template-columns:minmax(0,1fr) !important; gap:10px !important; }
+  .analytics-page .kpi { min-height:88px !important; }
+  .analytics-page .main .row > .card { padding:15px !important; border-radius:15px !important; }
+  .analytics-page .donut-wrap { grid-template-columns:112px minmax(0,1fr) !important; gap:12px !important; }
+  .analytics-page .row--sales .donut { max-width:112px; }
+  .analytics-page .legend li { grid-template-columns:7px minmax(0,1fr); row-gap:2px; font-size:10px; }
+  .analytics-page .legend li > span:last-child { grid-column:2; white-space:normal; }
+  .analytics-page .rank-list--large > li { grid-template-columns:24px 34px minmax(0,1fr) auto !important; gap:7px !important; }
+  .analytics-page .rank-list--large .thumb { width:34px; height:34px; }
+  .analytics-page .rank-list--large .price { font-size:10px; }
+  .analytics-page #salesChart { min-height:185px; }
+}
