@@ -451,3 +451,180 @@ body.theme-dark .hero .quick-filters .filter-chip:not(.active):not([aria-pressed
 }
 @media(max-width:600px){#mainNav.main-nav{top:70px!important;right:10px!important;width:min(340px,calc(100vw - 20px))!important;max-height:calc(100dvh - 84px)!important}}
 @media(prefers-reduced-motion:reduce){#mainNav.main-nav,#mobile-backdrop{transition:none!important}}
+
+
+/* =========================================================
+   STOREFRONT DARK MODE — navigation, menu pages and fields
+   Fixes legacy hard-coded white surfaces that ignored theme.
+   ========================================================= */
+html[data-theme="dark"] body.market,
+body.theme-dark.market {
+  --surface: #171512;
+  --bg: #0E0D0B;
+  --ink: #F5F1E9;
+  --muted: #AAA196;
+  --line: #39332B;
+}
+
+/* Mobile/desktop navigation popup and its interactive rows. */
+html[data-theme="dark"] #mainNav.main-nav,
+html[data-theme="dark"] .topbar > .topbar-inner > #mainNav.main-nav,
+body.theme-dark #mainNav.main-nav {
+  background: #171512 !important;
+  color: #F5F1E9 !important;
+  border: 1px solid #39332B !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.48) !important;
+}
+html[data-theme="dark"] #mainNav .main-nav-links > a,
+body.theme-dark #mainNav .main-nav-links > a {
+  color: #E9E2D8 !important;
+  background: transparent !important;
+}
+html[data-theme="dark"] #mainNav .main-nav-links > a:hover,
+html[data-theme="dark"] #mainNav .main-nav-links > a:focus-visible,
+body.theme-dark #mainNav .main-nav-links > a:hover,
+body.theme-dark #mainNav .main-nav-links > a:focus-visible {
+  color: #FFFFFF !important;
+  background: rgba(255,255,255,.075) !important;
+}
+html[data-theme="dark"] #mainNav .main-nav-links::before,
+body.theme-dark #mainNav .main-nav-links::before {
+  color: #A8A095 !important;
+  border-bottom-color: #39332B !important;
+}
+html[data-theme="dark"] #mainNav .nav-actions,
+body.theme-dark #mainNav .nav-actions {
+  border-top-color: #39332B !important;
+}
+html[data-theme="dark"] #mainNav .nav-actions #cartOpen,
+html[data-theme="dark"] #mainNav .nav-actions [data-theme-toggle],
+body.theme-dark #mainNav .nav-actions #cartOpen,
+body.theme-dark #mainNav .nav-actions [data-theme-toggle] {
+  background: #211E1A !important;
+  border-color: #494139 !important;
+  color: #F5F1E9 !important;
+}
+
+/* Inputs, selects and textareas across every customer-facing page. */
+html[data-theme="dark"] body.market :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+  select, textarea, .control, .form-control, .filter-bar select
+),
+body.theme-dark.market :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+  select, textarea, .control, .form-control, .filter-bar select
+) {
+  color-scheme: dark !important;
+  color: #F5F1E9 !important;
+  background-color: #211E1A !important;
+  border: 1px solid #494139 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body.market :is(input,textarea)::placeholder,
+body.theme-dark.market :is(input,textarea)::placeholder {
+  color: #A8A095 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body.market :is(input,select,textarea):focus,
+body.theme-dark.market :is(input,select,textarea):focus {
+  background-color: #211E1A !important;
+  color: #FFFFFF !important;
+  border-color: #10B981 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.16) !important;
+}
+html[data-theme="dark"] body.market select option,
+body.theme-dark.market select option {
+  color: #F5F1E9 !important;
+  background: #211E1A !important;
+}
+html[data-theme="dark"] body.market input:-webkit-autofill,
+html[data-theme="dark"] body.market input:-webkit-autofill:hover,
+html[data-theme="dark"] body.market input:-webkit-autofill:focus,
+body.theme-dark.market input:-webkit-autofill {
+  -webkit-text-fill-color: #F5F1E9 !important;
+  box-shadow: 0 0 0 1000px #211E1A inset !important;
+  caret-color: #F5F1E9 !important;
+}
+
+/* Hero search fields previously had a hard-coded white background. */
+html[data-theme="dark"] body.market .hero .search-panel,
+body.theme-dark.market .hero .search-panel {
+  background: rgba(23,21,18,.94) !important;
+  border: 1px solid #494139 !important;
+  box-shadow: 0 14px 38px rgba(0,0,0,.34) !important;
+}
+html[data-theme="dark"] body.market .hero .search-panel .search-field,
+body.theme-dark.market .hero .search-panel .search-field {
+  background: #211E1A !important;
+  border: 1px solid #494139 !important;
+  color: #A8A095 !important;
+}
+html[data-theme="dark"] body.market .hero .search-panel .search-field input,
+body.theme-dark.market .hero .search-panel .search-field input {
+  background: transparent !important;
+  border: 0 !important;
+  color: #F5F1E9 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body.market .hero .search-panel .search-field input::placeholder,
+body.theme-dark.market .hero .search-panel .search-field input::placeholder {
+  color: #A8A095 !important;
+}
+html[data-theme="dark"] body.market .hero .search-panel #heroPrice,
+body.theme-dark.market .hero .search-panel #heroPrice {
+  background-color: #211E1A !important;
+  color: #F5F1E9 !important;
+  border: 1px solid #494139 !important;
+}
+
+/* Restaurant menu tabs and item cards use the active theme too. */
+html[data-theme="dark"] body.market :is(.menu-tabs,.menu-tab,.menu-item,.filter-bar,.panel,.activity-card,.empty-state),
+body.theme-dark.market :is(.menu-tabs,.menu-tab,.menu-item,.filter-bar,.panel,.activity-card,.empty-state) {
+  background-color: #171512 !important;
+  color: #F5F1E9 !important;
+  border-color: #39332B !important;
+}
+html[data-theme="dark"] body.market .menu-tab,
+body.theme-dark.market .menu-tab {
+  background: #211E1A !important;
+  color: #D8CFC2 !important;
+}
+html[data-theme="dark"] body.market .menu-tab.active,
+body.theme-dark.market .menu-tab.active {
+  background: #087A55 !important;
+  border-color: #10B981 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] body.market :is(.menu-item h3,.menu-item-bottom strong,.panel h2,.activity-card h3,.empty-state h3),
+body.theme-dark.market :is(.menu-item h3,.menu-item-bottom strong,.panel h2,.activity-card h3,.empty-state h3) {
+  color: #F5F1E9 !important;
+}
+html[data-theme="dark"] body.market :is(.menu-item p,.activity-card p,.empty-state p,.field label),
+body.theme-dark.market :is(.menu-item p,.activity-card p,.empty-state p,.field label) {
+  color: #AAA196 !important;
+}
+
+/* Restore clean light surfaces when the user switches back to Light Mode. */
+html[data-theme="light"] body.market :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,.control,.form-control),
+body.theme-light.market :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,.control,.form-control) {
+  color-scheme: light !important;
+  color: #202923 !important;
+  background-color: #FFFFFF !important;
+  border-color: #DCE5DE !important;
+}
+html[data-theme="light"] body.market .hero .search-panel,
+body.theme-light.market .hero .search-panel {
+  background: #FFFFFF !important;
+  border-color: #E6ECE7 !important;
+}
+html[data-theme="light"] body.market .hero .search-panel .search-field,
+body.theme-light.market .hero .search-panel .search-field {
+  background: #FFFFFF !important;
+  border-color: #D5DDD7 !important;
+}
+html[data-theme="light"] body.market .hero .search-panel .search-field input,
+body.theme-light.market .hero .search-panel .search-field input {
+  color: #202923 !important;
+  background: transparent !important;
+}
