@@ -142,3 +142,19 @@ body.layout-compact .main{gap:12px}
 }
 :focus-visible{outline-color:var(--accent-primary)!important}
 .sidebar :focus-visible{outline-color:var(--accent-primary)!important}
+
+/* Adili contrast and semantic status tokens — shared by both themes. */
+:root,[data-theme="dark"]{--accent-primary:#047857;--accent-hover:#065F46;--status-pending:#B45309;--status-preparing:#1D4ED8;--status-ready:#0F766E;--status-completed:#15803D;--status-cancelled:#B91C1C}
+:root[data-theme="light"]{--accent-primary:#047857;--accent-hover:#065F46;--status-pending:#92400E;--status-preparing:#1D4ED8;--status-ready:#0F766E;--status-completed:#166534;--status-cancelled:#B91C1C}
+body :is(.btn-primary,.button-primary,.is-primary,.accent-button,.btn--primary){background:var(--accent-primary)!important;color:#fff!important}
+body :is(a,.text-link,.link-accent):not(.btn):not(.button):not(.sidebar a){color:var(--accent-primary)}
+body :is(.nav a[aria-current="page"],.nav a.active) .nav-icon{color:var(--accent-primary)!important}
+body .nav .nav-icon{color:var(--text-secondary)!important}
+body :is(.badge--pending,.status-pending){background:color-mix(in srgb,var(--status-pending) 18%,var(--bg-surface));color:var(--status-pending)!important}
+body :is(.badge--preparing,.status-preparing){background:color-mix(in srgb,var(--status-preparing) 16%,var(--bg-surface));color:var(--status-preparing)!important}
+body :is(.badge--ready,.status-ready){background:color-mix(in srgb,var(--status-ready) 16%,var(--bg-surface));color:var(--status-ready)!important}
+body :is(.badge--delivered,.badge--completed,.status-completed){background:color-mix(in srgb,var(--status-completed) 16%,var(--bg-surface));color:var(--status-completed)!important}
+body :is(.badge--canceled,.badge--cancelled,.status-cancelled){background:color-mix(in srgb,var(--status-cancelled) 14%,var(--bg-surface));color:var(--status-cancelled)!important}
+body :is(.legend,.rank-list,.status-list) li{min-width:0;overflow-wrap:break-word;word-break:normal}
+body :is(.status__row,.rank-info,.rank-info small){min-width:0;overflow-wrap:break-word;word-break:normal}
+body :is(table th,table td){overflow-wrap:break-word;word-break:normal}
