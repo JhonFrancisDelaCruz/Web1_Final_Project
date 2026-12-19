@@ -1,0 +1,45 @@
+/* Browser-local restaurant menu editor shared with the diner storefront. */
+(() => {
+  "use strict";
+  const KEY="adili.admin.restaurants";
+  const $=id=>document.getElementById(id);
+  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[];}catch{return [];}};
+  const write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch{return false;}};
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let restaurants=read();
+  const selector=$("ownerRestaurant"),rows=$("ownerMenuRows"),form=$("ownerMenuForm");
+  function selected(){return restaurants.find(r=>r.slug===selector.value);}
+  function render(){
+    restaurants=read();
+    const current=selector.value;
+    selector.innerHTML=restaurants.filter(r=>r.status!=="suspended").map(r=>'<option value="'+esc(r.slug)+'">'+esc(r.name)+'</option>').join("");
+    if(restaurants.some(r=>r.slug===current))selector.value=current;
+    const r=selected();
+    if(!r){rows.innerHTML='<tr><td colspan="5" class="empty">No active restaurant listings found. Add or approve a restaurant first.</td></tr>';$("ownerMenuCount").textContent="0 menu items";return;}
+    if(!Array.isArray(r.menu))r.menu=[];
+    rows.innerHTML=r.menu.map((item,i)=>{
+      const enabled=item[5]!==false;
+      return '<tr><td><strong>'+esc(item[1])+'</strong><small>'+esc(item[3]||"")+'</small></td><td>'+esc(item[0])+'</td><td>₱'+Number(item[2]||0).toLocaleString("en-PH")+'</td><td><span class="status '+(enabled?'completed':'cancelled')+'">'+(enabled?'Available':'Unavailable')+'</span></td><td><button class="btn btn-small" type="button" data-toggle-item="'+i+'">'+(enabled?'Mark unavailable':'Make available')+'</button></td></tr>';
+    }).join("")||'<tr><td colspan="5" class="empty">No menu items yet. Add the first dish above.</td></tr>';
+    $("ownerMenuCount").textContent=r.menu.length+" menu items · "+r.menu.filter(x=>x[5]!==false).length+" available";
+  }
+  selector.addEventListener("change",render);
+  form.addEventListener("submit",e=>{
+    e.preventDefault();const r=selected();if(!r)return;
+    if(!Array.isArray(r.menu))r.menu=[];
+    const name=$("dishName").value.trim(),price=Number($("dishPrice").value);
+    if(!name||!Number.isFinite(price)||price<=0)return;
+    r.menu.push([$ ("dishCategory").value,name,price,$("dishDescription").value.trim(),"photo-1547592180-85f173990554",true]);
+    if(!write(restaurants)){alert("Could not save menu changes in this browser.");return;}
+    form.reset();render();
+  });
+  rows.addEventListener("click",e=>{
+    const button=e.target.closest("[data-toggle-item]");if(!button)return;
+    const r=selected(),item=r&&r.menu[Number(button.dataset.toggleItem)];if(!item)return;
+    item[5]=item[5]===false?true:false;
+    if(!write(restaurants)){alert("Could not save menu changes in this browser.");return;}
+    render();
+  });
+  window.addEventListener("storage",e=>{if(e.key===KEY)render();});
+  render();
+})();
