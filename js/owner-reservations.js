@@ -6,7 +6,7 @@
   var count = document.getElementById('reservationCount');
   if (!body || !search || !count) return;
   function read() { try { var v=JSON.parse(localStorage.getItem('adili.bookings')||'[]'); return Array.isArray(v)?v:[]; } catch(e) { return []; } }
-  function write(v) { try { localStorage.setItem('adili.bookings',JSON.stringify(v)); } catch(e) {} }
+  function write(v) { try { localStorage.setItem('adili.bookings',JSON.stringify(v)); return true; } catch(e) { return false; } }
   function esc(v) { return String(v==null?'':v).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
   var bookings=read();
   function render() {
@@ -20,8 +20,8 @@
     count.textContent='Showing '+rows.length+' of '+bookings.length+' reservation requests';
   }
   search.addEventListener('input',render);
-  body.addEventListener('change',function(e){var el=e.target.closest('[data-booking-status]');if(!el)return;var item=bookings.find(function(b){return String(b.id)===el.dataset.bookingStatus;});if(item){item.status=el.value;write(bookings);render();}});
-  body.addEventListener('click',function(e){var el=e.target.closest('[data-delete-booking]');if(!el)return;bookings=bookings.filter(function(b){return String(b.id)!==el.dataset.deleteBooking;});write(bookings);render();});
+  body.addEventListener('change',function(e){var el=e.target.closest('[data-booking-status]');if(!el)return;var item=bookings.find(function(b){return String(b.id)===el.dataset.bookingStatus;});if(item){var previous=item.status;item.status=el.value;if(!write(bookings)){item.status=previous;window.alert('The reservation status could not be saved. Please try again.');}render();}});
+  body.addEventListener('click',function(e){var el=e.target.closest('[data-delete-booking]');if(!el)return;var previous=bookings;bookings=bookings.filter(function(b){return String(b.id)!==el.dataset.deleteBooking;});if(!write(bookings)){bookings=previous;window.alert('The reservation could not be deleted. Please try again.');}render();});
   window.addEventListener('storage',function(e){if(e.key==='adili.bookings'){bookings=read();render();}});
   render();
 })();
