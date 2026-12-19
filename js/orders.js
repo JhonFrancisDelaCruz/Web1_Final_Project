@@ -66,7 +66,7 @@
         '</select></td></tr>';
     }).join('');
     rowsBody.innerHTML = markup || '<tr><td colspan="7" class="empty">No orders have been received yet.</td></tr>';
-    countText.textContent = 'Showing ' + visible.length + ' of ' + orders.length + ' orders saved in this browser';
+    countText.textContent = 'Showing ' + visible.length + ' of ' + orders.length + ' orders';
     if (scrollBox) scrollBox.scrollTop = 0;
   }
 
