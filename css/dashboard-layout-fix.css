@@ -1,103 +1,234 @@
-/* Dashboard-only layout correction. Loaded after the shared admin workspace styles. */
-body:not(.market) .main .row--a {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1.2fr) minmax(250px, .9fr) minmax(270px, 1fr) !important;
-  align-items: stretch;
-  gap: 18px !important;
+/* ADILI DASHBOARD — stable responsive layout
+   This file is loaded last by pages/dashboard.html.
+   Keep the dashboard readable at every viewport; never force narrow cards. */
+
+body:not(.market) .main .kpis,
+body:not(.market) .main .kpis--4 {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  align-items:stretch;
 }
+body:not(.market) .main .kpi {
+  min-width:0;
+  height:100%;
+}
+body:not(.market) .main .kpi__meta,
+body:not(.market) .main .kpi__value {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+/* Two balanced columns are the default desktop layout.
+   Third card gets its own full-width row instead of being squeezed. */
+body:not(.market) .main .row--a,
 body:not(.market) .main .row--b {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  align-items: stretch;
-  gap: 18px !important;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:18px !important;
+  align-items:stretch;
+  min-width:0;
 }
 body:not(.market) .main .row--a > .card,
 body:not(.market) .main .row--b > .card {
-  min-width: 0;
-  width: 100%;
-  height: 100%;
+  grid-column:auto !important;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:100%;
+  overflow:hidden;
 }
-body:not(.market) .main .row--a > .card,
-body:not(.market) .main .row--b > .card {
-  overflow: hidden;
+body:not(.market) .main .row--a > .card:last-child,
+body:not(.market) .main .row--b > .card:last-child {
+  grid-column:1 / -1 !important;
 }
-body:not(.market) .main .row--a .card__head,
-body:not(.market) .main .row--b .card__head {
-  min-width: 0;
+body:not(.market) .main .card,
+body:not(.market) .main .card__head,
+body:not(.market) .main .card__head > div,
+body:not(.market) .main .chart,
+body:not(.market) .main .donut-wrap,
+body:not(.market) .main .order-list,
+body:not(.market) .main .rank-list {
+  min-width:0;
+  max-width:100%;
 }
-body:not(.market) .main .row--a .card__head > div,
-body:not(.market) .main .row--b .card__head > div {
-  min-width: 0;
+body:not(.market) .main .card__head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+body:not(.market) .main .card__head .pill-select {
+  flex:0 1 auto;
+  min-width:105px;
+  max-width:100%;
 }
 body:not(.market) .main .chart {
-  width: 100%;
-  min-width: 0;
-  min-height: 220px;
+  width:100%;
+  min-height:220px;
+  overflow:hidden;
 }
 body:not(.market) .main .chart svg {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
 }
 body:not(.market) .main .donut-wrap {
-  justify-content: center;
-  flex-wrap: wrap;
-  min-width: 0;
-  gap: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+body:not(.market) .main .donut {
+  flex:0 1 148px;
+  width:min(148px,100%);
+  max-width:100%;
 }
 body:not(.market) .main .legend {
-  min-width: 0;
+  min-width:0;
+  max-width:100%;
+}
+body:not(.market) .main .order-item,
+body:not(.market) .main .rank-item {
+  min-width:0;
 }
 body:not(.market) .main .order-item__details,
 body:not(.market) .main .order-item__side,
 body:not(.market) .main .rank-item__details {
-  min-width: 0;
+  min-width:0;
 }
+body:not(.market) .main .order-item__name,
 body:not(.market) .main .order-item__meta,
-body:not(.market) .main .rank-item__name {
-  overflow-wrap: anywhere;
+body:not(.market) .main .rank-item__name,
+body:not(.market) .main .rank-item__count {
+  overflow-wrap:anywhere;
 }
 body:not(.market) .main .order-item__side {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
+  flex:0 0 auto;
+  display:grid;
+  justify-items:end;
+  gap:6px;
 }
 body:not(.market) .main .order-item__side .badge {
-  white-space: nowrap;
+  white-space:nowrap;
 }
 body:not(.market) .main .category-insight {
-  margin-top: 16px;
+  min-width:0;
+  margin-top:16px;
 }
-@media (max-width: 1280px) {
+
+/* Extra-wide screens can show the three cards in a single balanced row. */
+@media (min-width:1600px) {
   body:not(.market) .main .row--a,
   body:not(.market) .main .row--b {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
   }
   body:not(.market) .main .row--a > .card:last-child,
   body:not(.market) .main .row--b > .card:last-child {
-    grid-column: 1 / -1;
+    grid-column:auto !important;
   }
 }
-@media (max-width: 860px) {
+
+/* Tablet: two KPI columns and one content column; sidebar wraps naturally. */
+@media (max-width:1180px) {
+  body:not(.market) .main .kpis,
+  body:not(.market) .main .kpis--4 {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
   body:not(.market) .main .row--a,
   body:not(.market) .main .row--b {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns:minmax(0,1fr) !important;
   }
-  body:not(.market) .main .row--a > .card,
-  body:not(.market) .main .row--b > .card {
-    grid-column: auto !important;
+  body:not(.market) .main .row--a > .card:last-child,
+  body:not(.market) .main .row--b > .card:last-child {
+    grid-column:auto !important;
   }
 }
-@media (max-width: 560px) {
+
+/* Phone: compact spacing, controls wrap, charts stay inside their cards. */
+@media (max-width:640px) {
+  body:not(.market) .layout > .main {
+    padding:18px 12px 26px !important;
+    gap:14px !important;
+  }
+  body:not(.market) .main .topbar {
+    align-items:stretch;
+    flex-direction:column;
+    gap:14px;
+  }
+  body:not(.market) .main .topbar__actions {
+    display:flex;
+    width:100%;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  body:not(.market) .main .topbar__actions > * {
+    min-width:0;
+    max-width:100%;
+  }
+  body:not(.market) .main .date-range {
+    flex:1 1 100%;
+    min-width:0;
+  }
+  body:not(.market) .main .date-range__btn,
+  body:not(.market) .main .topbar__actions > .btn {
+    width:100%;
+    justify-content:center;
+  }
+  body:not(.market) .main .date-range__panel {
+    left:0;
+    right:auto;
+    max-width:calc(100vw - 24px);
+  }
   body:not(.market) .main .card {
-    padding: 16px !important;
+    padding:15px !important;
+    border-radius:13px !important;
   }
   body:not(.market) .main .card__head {
-    align-items: flex-start;
+    align-items:flex-start;
   }
-  body:not(.market) .main .date-range__btn {
-    max-width: 100%;
-    gap: 7px;
-    font-size: 11px;
+  body:not(.market) .main .card__head .pill-select {
+    width:auto;
+    max-width:100%;
+  }
+  body:not(.market) .main .kpis,
+  body:not(.market) .main .kpis--4 {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  body:not(.market) .main .kpi {
+    align-items:flex-start;
+    gap:9px;
+    padding:13px !important;
+  }
+  body:not(.market) .main .kpi__icon {
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+  }
+  body:not(.market) .main .kpi__value {
+    font-size:clamp(17px,5vw,22px);
+  }
+  body:not(.market) .main .chart {
+    min-height:180px;
+  }
+  body:not(.market) .main .donut-wrap {
+    justify-content:space-evenly;
+    gap:12px;
+  }
+  body:not(.market) .main .legend {
+    flex:1 1 130px;
+  }
+  body:not(.market) .main .order-item {
+    gap:8px;
+  }
+}
+@media (max-width:360px) {
+  body:not(.market) .main .kpis,
+  body:not(.market) .main .kpis--4 {
+    grid-template-columns:minmax(0,1fr) !important;
   }
 }
