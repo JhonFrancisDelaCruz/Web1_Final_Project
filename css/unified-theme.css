@@ -33,7 +33,7 @@ body :is(.empty,.empty-state,.empty-state-container,.cust-empty,.analytics-empty
 .theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--border-subtle)!important;border-radius:12px;background:var(--bg-elevated)!important;color:var(--text-primary)!important;font:600 13px inherit;cursor:pointer;white-space:nowrap}
 .theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [data-theme="light"] .topbar,[data-theme="light"] .topbar-inner{background:rgba(250,248,245,.92)!important}
-[data-theme="light"] .hero,[data-theme="light"] .hero-card,.hero-section{background:linear-gradient(135deg,#F3EFEA 0%,#E7F0EA 100%)!important;color:#181613!important}
+[data-theme="light"] .hero,[data-theme="light"] .hero-card,.hero-section{color:#181613!important}
 [data-theme="light"] :is(.hero h1,.hero h2,.hero p,.hero-card h1,.hero-card h2,.hero-card p,.hero-section h1,.hero-section p){color:#181613!important}
 .search-bar,.search-panel,.search-controls{width:min(100%,860px);max-width:860px}
 input[placeholder="Search restaurants or dishes..."]{min-width:min(230px,100%);background:var(--bg-surface)!important}
