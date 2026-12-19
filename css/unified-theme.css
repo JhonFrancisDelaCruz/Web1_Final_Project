@@ -701,3 +701,160 @@ body.theme-dark:not(.market) .layout>.main :is(h1,h2,h3,h4,strong,.section-title
 body.theme-dark:not(.market) .layout>.main :is(p,small,label,.muted,.page-subtitle,.kpi__label,.stat-label){
   color:var(--text-secondary)!important;
 }
+
+
+
+/* =========================================================
+   LIGHT MODE REFINEMENT — warm Capiz surfaces, clear contrast,
+   consistent forms, navigation, tables and workspace widgets.
+   Dark mode is intentionally untouched.
+   ========================================================= */
+:root[data-theme="light"],
+html[data-theme="light"],
+body.theme-light,
+body[data-theme="light"]{
+  color-scheme:light;
+  --bg-canvas:#FAF8F5;
+  --bg-surface:#FFFFFF;
+  --bg-elevated:#F3EFEA;
+  --border-subtle:#E2DBD1;
+  --text-primary:#181613;
+  --text-secondary:#5C564E;
+  --accent-primary:#047857;
+  --accent-hover:#065F46;
+  --accent-gold:#D97706;
+  --surface-shadow:0 8px 24px rgba(44,35,24,.055);
+  --chart-grid:#E5DED4;
+  --chart-track:#EEE9E1;
+  --chart-axis:#756E63;
+}
+html[data-theme="light"] body,
+body.theme-light,
+body[data-theme="light"]{
+  background:var(--bg-canvas)!important;
+  color:var(--text-primary)!important;
+}
+html[data-theme="light"] body :is(.layout,.main,.main-content,.content,.workspace,.dashboard,.settings-page,.page-wrap),
+body.theme-light :is(.layout,.main,.main-content,.content,.workspace,.dashboard,.settings-page,.page-wrap){
+  background-color:var(--bg-canvas)!important;
+  color:var(--text-primary)!important;
+}
+/* Calm white cards with warm, visible outlines — no blue/gray cast. */
+html[data-theme="light"] body :is(.sidebar,.card,.panel,.set-card,.table-card,.content-card,.chart-card,.stat-card,.kpi,.billing,.msg-side,.msg-main,.message-list,.message-conversation,.activity-card,.restaurant-card,.product-card,.auth-card,.modal,.modal-content,dialog,.cart-drawer,.cart-panel,.filter-bar,.partner-mock,.success-card,.empty-state),
+body.theme-light :is(.sidebar,.card,.panel,.set-card,.table-card,.content-card,.chart-card,.stat-card,.kpi,.billing,.msg-side,.msg-main,.message-list,.message-conversation,.activity-card,.restaurant-card,.product-card,.auth-card,.modal,.modal-content,dialog,.cart-drawer,.cart-panel,.filter-bar,.partner-mock,.success-card,.empty-state){
+  background-color:var(--bg-surface)!important;
+  background-image:none;
+  color:var(--text-primary)!important;
+  border-color:var(--border-subtle)!important;
+  box-shadow:var(--surface-shadow);
+}
+/* Header and navigation remain visually light and unobstructed. */
+html[data-theme="light"] body :is(.topbar,.topbar-inner,.page-header,.workspace-header),
+body.theme-light :is(.topbar,.topbar-inner,.page-header,.workspace-header){
+  background:rgba(250,248,245,.96)!important;
+  background-image:none!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-subtle)!important;
+  box-shadow:none!important;
+}
+html[data-theme="light"] body :is(.sidebar a,.nav a,.main-nav-links a,.wordmark,.brand-lockup strong),
+body.theme-light :is(.sidebar a,.nav a,.main-nav-links a,.wordmark,.brand-lockup strong){
+  color:var(--text-primary)!important;
+}
+html[data-theme="light"] body :is(.sidebar a:hover,.nav a:hover,.main-nav-links a:hover),
+body.theme-light :is(.sidebar a:hover,.nav a:hover,.main-nav-links a:hover){
+  background:rgba(4,120,87,.07)!important;
+  color:#065F46!important;
+}
+html[data-theme="light"] body :is(.sidebar a.active,.sidebar a[aria-current="page"],.nav a.active,.nav a[aria-current="page"]),
+body.theme-light :is(.sidebar a.active,.sidebar a[aria-current="page"],.nav a.active,.nav a[aria-current="page"]){
+  background:#E7F0EA!important;
+  color:#065F46!important;
+  border-color:#D5E5DA!important;
+}
+/* Text contrast and hierarchy. */
+html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,strong,b,.section-title,.page-title,.profile-name,.product-name,.kpi__value,.stat-value),
+body.theme-light :is(h1,h2,h3,h4,h5,h6,strong,b,.section-title,.page-title,.profile-name,.product-name,.kpi__value,.stat-value){
+  color:var(--text-primary)!important;
+}
+html[data-theme="light"] body :is(p,small,label,.muted,.text-muted,.page-subtitle,.kpi__label,.stat-label,.market-eyebrow,.helper-text),
+body.theme-light :is(p,small,label,.muted,.text-muted,.page-subtitle,.kpi__label,.stat-label,.market-eyebrow,.helper-text){
+  color:var(--text-secondary);
+}
+/* Inputs are white, not beige-filled blocks; focus is clearly visible. */
+html[data-theme="light"] body :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.control,.form-control,.filter-control),
+body.theme-light :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.control,.form-control,.filter-control){
+  background:#FFFFFF!important;
+  color:var(--text-primary)!important;
+  border:1px solid #D8D0C5!important;
+  box-shadow:none!important;
+}
+html[data-theme="light"] body :is(input,select,textarea)::placeholder,
+body.theme-light :is(input,select,textarea)::placeholder{
+  color:#756E63!important;opacity:1!important;
+}
+html[data-theme="light"] body :is(input,select,textarea):focus,
+body.theme-light :is(input,select,textarea):focus{
+  border-color:#047857!important;
+  outline:0!important;
+  box-shadow:0 0 0 3px rgba(4,120,87,.13)!important;
+}
+html[data-theme="light"] body select option,
+body.theme-light select option{
+  background:#FFFFFF!important;color:#181613!important;
+}
+/* Tables: clean header tint, readable row separators and restrained hover. */
+html[data-theme="light"] body table,
+body.theme-light table{color:var(--text-primary)!important;background:transparent!important}
+html[data-theme="light"] body :is(th,thead th),
+body.theme-light :is(th,thead th){
+  background:#F3EFEA!important;color:#5C564E!important;border-color:#E2DBD1!important;
+}
+html[data-theme="light"] body :is(td,tbody td),
+body.theme-light :is(td,tbody td){
+  color:#181613!important;border-color:#EAE4DB!important;
+}
+html[data-theme="light"] body tbody tr,
+body.theme-light tbody tr{background:#FFFFFF!important}
+html[data-theme="light"] body tbody tr:nth-child(even),
+body.theme-light tbody tr:nth-child(even){background:#FCFAF7!important}
+html[data-theme="light"] body tbody tr:hover,
+body.theme-light tbody tr:hover{background:#F0F6F1!important}
+/* Buttons and controls use consistent green actions and warm neutral secondary states. */
+html[data-theme="light"] body :is(.btn-primary,.button-primary,.is-primary,.accent-button,.btn--primary),
+body.theme-light :is(.btn-primary,.button-primary,.is-primary,.accent-button,.btn--primary){
+  background:#047857!important;color:#FFFFFF!important;border-color:#047857!important;
+}
+html[data-theme="light"] body :is(.btn-secondary,.button-secondary,.btn:not(.btn-primary):not(.button-primary)),
+body.theme-light :is(.btn-secondary,.button-secondary,.btn:not(.btn-primary):not(.button-primary)){
+  border-color:#D8D0C5;
+}
+html[data-theme="light"] body .theme-toggle,
+body.theme-light .theme-toggle{
+  background:#FFFFFF!important;color:#181613!important;border-color:#E2DBD1!important;
+}
+/* Homepage hero retains its food photography with a warm, readable overlay. */
+html[data-theme="light"] body .hero,
+body.theme-light .hero{color:#181613!important}
+html[data-theme="light"] body .hero::before,
+body.theme-light .hero::before{
+  background:linear-gradient(90deg,rgba(250,248,245,.94),rgba(250,248,245,.78),rgba(250,248,245,.25))!important;
+}
+html[data-theme="light"] body .hero :is(h1,h2,p,.hero-note),
+body.theme-light .hero :is(h1,h2,p,.hero-note){color:#181613!important}
+html[data-theme="light"] body .hero .hero-note,
+body.theme-light .hero .hero-note{color:#4B5563!important}
+/* Light drawer should be opaque and warm; only its backdrop may be blurred. */
+@media(max-width:1100px){
+  html[data-theme="light"] body #mainNav.main-nav,
+  body.theme-light #mainNav.main-nav{
+    background:#FAF8F5!important;color:#111827!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  html[data-theme="light"] body #mainNav .main-nav-links>a,
+  body.theme-light #mainNav .main-nav-links>a{color:#111827!important}
+  html[data-theme="light"] body #mainNav .main-nav-links::before,
+  body.theme-light #mainNav .main-nav-links::before{color:#6B7280!important}
+}
+html[data-theme="light"] body :focus-visible,
+body.theme-light :focus-visible{outline-color:#047857!important}
