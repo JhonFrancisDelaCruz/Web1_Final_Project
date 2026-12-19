@@ -259,6 +259,7 @@
       const row = categoryBody.querySelector("tr[data-name]")?.cloneNode(true);
       if (!row) { toast("Category template is unavailable."); return; }
       row.dataset.name = name.trim();
+      row.dataset.index = String(Math.max(0, ...[...categoryBody.querySelectorAll("tr[data-index]")].map(item => Number(item.dataset.index) || 0)) + 1);
       const nameCell = row.querySelector("[data-name], td:nth-child(2), td:first-child");
       if (nameCell) nameCell.textContent = name.trim();
       categoryBody.appendChild(row);
