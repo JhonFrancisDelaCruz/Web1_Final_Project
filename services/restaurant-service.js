@@ -16,7 +16,7 @@
     all(){const data=read(); if(!data.restaurants.length){data.restaurants=seed;save(data);} return data.restaurants;},
     get(id){return this.all().find(item=>item.id===id)||null;},
     cart(){return read().cart||[];},
-    addToCart(restaurantId,itemId,quantity=1){const data=read(),restaurant=data.restaurants.find(r=>r.id===restaurantId),item=restaurant?.menu.find(m=>m.id===itemId);if(!item)return false;let line=data.cart.find(x=>x.restaurantId===restaurantId&&x.itemId===itemId);if(line)line.quantity+=quantity;else data.cart.push({restaurantId,itemId,restaurantName:restaurant.name,name:item.name,price:item.price,quantity});return save(data);},
+    addToCart(restaurantId,itemId,quantity=1){const data=read(),restaurant=data.restaurants.find(r=>r.id===restaurantId),item=restaurant?.menu.find(m=>m.id===itemId);if(!item)return false;if(data.cart.length&&data.cart.some(x=>x.restaurantId!==restaurantId))return false;let line=data.cart.find(x=>x.restaurantId===restaurantId&&x.itemId===itemId);if(line)line.quantity+=quantity;else data.cart.push({restaurantId,itemId,restaurantName:restaurant.name,name:item.name,price:item.price,quantity});return save(data);},
     updateCart(index,quantity){const data=read();if(!data.cart[index])return false;if(quantity<=0)data.cart.splice(index,1);else data.cart[index].quantity=quantity;return save(data);},
     placeOrder(details){const data=read();if(!data.cart.length)return null;const order={id:"AD-"+Date.now().toString().slice(-7),createdAt:new Date().toISOString(),status:"Received",...details,items:data.cart,total:data.cart.reduce((s,x)=>s+x.price*x.quantity,0)};data.orders.unshift(order);data.cart=[];save(data);return order;},
     orders(){return read().orders||[];},
