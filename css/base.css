@@ -1322,8 +1322,8 @@ button, .btn, a { -webkit-tap-highlight-color:transparent; }
 /* ===== Adili whole-UI polish (global) ===== */
 :root{
   --ui-bg:#f6f4ef;
-  --ui-surface:#ffffff;
-  --ui-surface-soft:#fbfaf7;
+  --ui-surface:var(--bg-surface);
+  --ui-surface-soft:var(--bg-elevated);
   --ui-line:#e7e2d9;
   --ui-line-strong:#d8d1c3;
   --ui-text:#223245;
