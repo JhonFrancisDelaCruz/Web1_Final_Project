@@ -1,0 +1,40 @@
+/* Final mobile header and drawer layout. The drawer is moved to body by the companion script. */
+.header-controls{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;min-width:0!important;margin-left:auto!important}
+.header-controls>#cartOpen,.header-controls>[data-theme-toggle],.header-controls>#mobileMenu{position:static!important;transform:none!important;flex:0 0 auto!important;flex-shrink:0!important}
+.header-controls>#mobileMenu.mobile-menu{width:40px!important;height:40px!important;padding:8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:1px solid rgba(156,163,175,.35)!important;border-radius:10px!important;background:var(--surface,#fff)!important;color:var(--ink,#202923)!important;font-size:22px!important;line-height:1!important}
+.mobile-menu-icon{display:block!important;width:20px!important;height:20px!important;line-height:20px!important;text-align:center!important;font-size:22px!important;font-weight:500!important}
+#mainNav .mobile-drawer-close{display:none}
+#mobile-backdrop{display:none}
+@media(max-width:900px){
+ .topbar{z-index:100!important;overflow:visible!important}
+ .topbar>.topbar-inner{display:flex!important;align-items:center!important;gap:8px!important;padding-inline:12px!important}
+ .topbar>.topbar-inner>.wordmark{flex:1 1 auto!important;min-width:0!important;margin-right:0!important}
+ .header-controls{gap:8px!important}
+ .header-controls>#cartOpen{min-height:38px!important;padding:0 9px!important;font-size:12px!important}
+ .header-controls>[data-theme-toggle]{min-height:38px!important;padding:0 9px!important;font-size:11px!important}
+ #mobileMenu.mobile-menu{width:40px!important;height:40px!important;flex:0 0 40px!important;padding:8px!important}
+ #mainNav.main-nav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;z-index:100!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:min(82vw,340px)!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;padding:68px 20px 24px!important;border:0!important;border-radius:0!important;background:#0E1512!important;color:#F9FAFB!important;box-shadow:-16px 0 44px rgba(0,0,0,.28)!important;filter:none!important;opacity:1!important;transform:translateX(105%)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;isolation:isolate!important}
+ #mainNav.main-nav.open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #mainNav .mobile-drawer-close{position:absolute!important;top:14px!important;right:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;padding:0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:10px!important;background:rgba(255,255,255,.08)!important;color:#F9FAFB!important;font-size:26px!important;line-height:1!important}
+ #mobile-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:90!important;background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s ease,visibility .2s ease!important}
+ body.market-nav-open #mobile-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ body.market-nav-open{overflow:hidden!important}
+ #mainNav .main-nav-links{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:100%!important;padding:0 0 14px!important}
+ #mainNav .main-nav-links::before{content:"EXPLORE ADILI";display:block;padding:8px 12px 10px;margin-bottom:4px;color:#9CA3AF!important;border-bottom:1px solid rgba(255,255,255,.14);font-size:10px;font-weight:800;letter-spacing:1.5px}
+ #mainNav .main-nav-links>a{display:flex!important;align-items:center!important;min-height:48px!important;padding:11px 12px!important;color:#F9FAFB!important;font-size:1.125rem!important;font-weight:500!important;white-space:nowrap!important;background:transparent!important}
+ #mainNav .nav-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.14)!important}
+ #mainNav .nav-actions>*{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;color:#FFFFFF!important}
+ #mainNav .nav-actions .hidden{display:none!important}
+ [data-theme="light"] #mainNav.main-nav{background:#FAF8F5!important;color:#111827!important}
+ [data-theme="light"] #mainNav .mobile-drawer-close{background:#fff!important;border-color:rgba(17,24,39,.16)!important;color:#111827!important}
+ [data-theme="light"] #mainNav .main-nav-links>a{color:#111827!important}
+ [data-theme="light"] #mainNav .main-nav-links::before{color:#6B7280!important;border-bottom-color:rgba(17,24,39,.14)!important}
+ #mainNav .nav-actions #signInLink,#mainNav .nav-actions #getStartedLink,#mainNav .nav-actions #signOutButton{background:#176B4B!important;border:1px solid #176B4B!important;border-radius:10px!important;color:#FFFFFF!important}
+ #mainNav .nav-actions #cartOpen,#mainNav .nav-actions [data-theme-toggle]{background:#25352D!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:10px!important;color:#FFFFFF!important}
+ [data-theme="light"] #mainNav .nav-actions #cartOpen,[data-theme="light"] #mainNav .nav-actions [data-theme-toggle]{background:#FFFFFF!important;border-color:rgba(17,24,39,.14)!important;color:#111827!important}
+ .search-panel #heroQuery{font-size:.9rem!important;padding-left:36px!important;padding-right:12px!important;min-width:0!important}
+}
+@media(max-width:399px){
+ .search-panel #heroQuery{font-size:.875rem!important;padding-left:34px!important;padding-right:10px!important}
+}
+@media(prefers-reduced-motion:reduce){#mainNav.main-nav,#mobile-backdrop{transition:none!important}}
