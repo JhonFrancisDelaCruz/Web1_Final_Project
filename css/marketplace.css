@@ -427,3 +427,91 @@ body.theme-dark .topbar>.main-nav a:hover{background:#294333;color:#d6f0df}
 body.theme-dark .topbar .cart-trigger{background:#203629;border-color:#405947;color:#eff5f0}
 body.theme-dark .topbar .activity-link,body.theme-dark .topbar .signin-link{color:#d2e0d5}
 body.theme-dark .header-location{color:#a5b6aa}
+
+
+/* MINIMALIST ADILI HEADER — remove decorative layers and restore calm hierarchy */
+@media (min-width: 1101px) {
+  .topbar {
+    height: 70px !important;
+    min-height: 70px !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    gap: 28px !important;
+    padding: 0 max(28px, calc((100% - 1200px) / 2)) !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--line) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .topbar > .wordmark { gap: 8px !important; }
+  .topbar .brand-mark {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+    background: var(--green) !important;
+    box-shadow: none !important;
+    font-size: 21px !important;
+  }
+  .topbar .brand-lockup strong { font-size: 22px !important; letter-spacing: -1px !important; }
+  .topbar .brand-lockup small { display: none !important; }
+  .topbar > .main-nav {
+    padding: 0 !important;
+    gap: 24px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .topbar > .main-nav a {
+    min-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #59665d !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transform: none !important;
+  }
+  .topbar > .main-nav a:hover,
+  .topbar > .main-nav a.active {
+    color: var(--green) !important;
+    background: transparent !important;
+    box-shadow: inset 0 -2px var(--green) !important;
+  }
+  .topbar > .main-nav a[href="/pages/login.html"] {
+    font-size: 13px !important;
+    padding-inline: 0 !important;
+  }
+  .topbar > .main-nav a[href="/pages/login.html"]:before { content: none !important; }
+  .topbar > .nav-actions { gap: 16px !important; }
+  .header-location { display: none !important; }
+  .topbar .cart-trigger {
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .topbar .cart-trigger:hover { transform: none !important; box-shadow: none !important; }
+  .topbar .nav-cta {
+    min-height: 38px !important;
+    padding: 0 15px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+  .topbar .nav-cta:after { content: none !important; }
+}
+@media (min-width: 781px) and (max-width: 1100px) {
+  .topbar {
+    background: #fff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .topbar .brand-mark { box-shadow: none !important; border-radius: 8px !important; }
+  .topbar .brand-lockup small, .header-location { display: none !important; }
+  .topbar > .main-nav { background: transparent !important; border: 0 !important; padding: 0 !important; }
+}
+body.theme-dark .topbar { box-shadow: none !important; }
+body.theme-dark .topbar > .main-nav a.active { box-shadow: inset 0 -2px #79bd91 !important; }
