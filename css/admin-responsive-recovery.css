@@ -142,3 +142,26 @@ body:not(.market) .main :is(.table-wrap, .table-scroll) {
     max-width: 100%;
   }
 }
+
+
+/* Recovery layer: prevent narrow-screen overflow without changing page structure */
+body:not(.market) { overflow-x:clip; }
+body:not(.market) .layout { min-width:0; }
+body:not(.market) .sidebar { overscroll-behavior:contain; }
+body:not(.market) .main :is(.card,.kpi,.set-card,.table-card,.panel,.topbar) { min-width:0; }
+body:not(.market) .main :is(h1,h2,h3,p,a,button,span,td,th) { overflow-wrap:anywhere; }
+body:not(.market) .main :is(input,select,textarea,button) { max-width:100%; }
+body:not(.market) .main :is(.table-wrap,.table-scroll) { scrollbar-width:thin; }
+body:not(.market) .main :is(.table-wrap,.table-scroll) table { min-width:560px; }
+@media (max-width:860px) {
+  body:not(.market) .sidebar { box-shadow:12px 0 35px rgba(15,28,42,.18); }
+  body:not(.market) .main { min-height:100vh; }
+}
+@media (max-width:640px) {
+  body:not(.market) .main .topbar__actions .btn { flex:1 1 auto; }
+  body:not(.market) .main .date-range { max-width:100%; }
+  body:not(.market) .main .date-range__btn { max-width:100%; }
+  body:not(.market) .main .date-range__panel { width:min(340px,calc(100vw - 28px)); }
+  body:not(.market) .main .kpi { padding:14px; }
+  body:not(.market) .main .kpi__value { font-size:clamp(18px,5vw,23px); }
+}
