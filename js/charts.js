@@ -14,11 +14,7 @@
     /* ---------- DATA (edit these numbers to change the line chart) ---------- */
 
     // Sales for each day of May 2024 (31 values)
-    var dailySales = [
-        260, 380, 450, 640, 620, 690, 830, 900, 980, 760, 820,
-        1050, 1150, 1230, 1180, 1420, 1290, 1100, 1010, 880, 1180,
-        1320, 1250, 1200, 1350, 1480, 1540, 1600, 1700, 1790, 1850
-    ];
+    var dailySales = []; // Sales are read from saved Adili orders, never demo constants.
 
     var SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -218,6 +214,7 @@
 
         var items = Array.prototype.slice.call(legend.children);
         var total = items.reduce(function (sum, li) { return sum + Number(li.dataset.value); }, 0);
+        if (!items.length || total <= 0) { svg.innerHTML = ''; var empty = svgEl('text', { x: 70, y: 74, 'text-anchor': 'middle', 'class': 'donut-center-label' }); empty.textContent = 'No data'; svg.appendChild(empty); return; }
 
         // Optional: data-slice="0,1,2..." on the legend items sets the order the slices are drawn
         // (clockwise from 12 o'clock). Without it, the legend order is used.
@@ -237,7 +234,9 @@
 
         drawOrder.forEach(function (li) {
             var length = (Number(li.dataset.value) / total) * circumference;
-            var name = li.querySelector('.legend__name').textContent;
+            var nameNode = li.querySelector('.legend__name');
+            if (!nameNode) return;
+            var name = nameNode.textContent.trim();
             var amount = li.children.length > 1
                 ? li.lastElementChild.textContent
                 : Math.round((Number(li.dataset.value) / total) * 100) + '%';
@@ -345,17 +344,19 @@
 
     function setupExport(button) {
         button.addEventListener('click', function () {
-            var rows = ['Date,Sales (USD)'];
-            dailySales.forEach(function (value, i) {
-                var day = String(i + 1).padStart(2, '0');
-                rows.push('2024-05-' + day + ',' + value);
+            var orders = [];
+            try { var saved = JSON.parse(localStorage.getItem('adili.orders') || '[]'); orders = Array.isArray(saved) ? saved : []; } catch (error) {}
+            var rows = ['Order ID,Date,Customer,Status,Revenue (PHP)'];
+            orders.slice().sort(function (a, b) { return new Date(a.date || 0) - new Date(b.date || 0); }).forEach(function (order) {
+                var values = [order.id || '', order.date || '', order.customer || '', order.status || '', Number(order.total ?? order.amount) || 0];
+                rows.push(values.map(function (value) { return '"' + String(value).replace(/"/g, '""') + '"'; }).join(','));
             });
 
             var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
             var url = URL.createObjectURL(blob);
             var link = document.createElement('a');
             link.href = url;
-            link.download = 'foodo-sales-may-2024.csv';
+            link.download = 'adili-sales-report.csv';
             document.body.appendChild(link);
             link.click();
             link.remove();
