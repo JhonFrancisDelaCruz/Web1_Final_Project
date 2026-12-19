@@ -1,0 +1,147 @@
+/* Desktop homepage polish: balanced header, readable hero, and a wider search row. */
+@media (min-width: 901px) {
+  .topbar > .topbar-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    height: 72px !important;
+    min-height: 72px !important;
+  }
+
+  .topbar > .topbar-inner > .wordmark {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  .topbar > .topbar-inner > #mainNav.main-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+  }
+
+  .topbar .main-nav-links {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 24px !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar .main-nav-links > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: auto !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar .nav-actions > *,
+  .topbar > .topbar-inner > #cartOpen,
+  .topbar > .topbar-inner > [data-theme-toggle] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  .topbar > .topbar-inner > [data-theme-toggle] {
+    width: auto !important;
+    min-width: fit-content !important;
+    min-height: 40px !important;
+    padding: 8px 16px !important;
+    flex-shrink: 0 !important;
+    border-radius: 999px !important;
+  }
+
+  .topbar #signOutButton,
+  .topbar #signOutButton:hover,
+  .topbar #signOutButton:focus-visible {
+    color: #FFFFFF !important;
+  }
+}
+
+/* Keep the original food photograph in both themes. */
+[data-theme="light"] .hero {
+  background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=88") !important;
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+[data-theme="light"] .hero::before {
+  background: linear-gradient(90deg, rgba(250, 248, 245, 0.94) 0%, rgba(250, 248, 245, 0.78) 55%, rgba(250, 248, 245, 0.25) 100%) !important;
+}
+
+[data-theme="light"] .hero-content { color: #181613 !important; }
+[data-theme="light"] .hero h1 { color: #181613 !important; }
+[data-theme="light"] .hero p { color: #374151 !important; }
+[data-theme="light"] .hero-kicker {
+  color: #276347 !important;
+  border-color: rgba(39, 99, 71, 0.38) !important;
+}
+[data-theme="light"] .hero-note { color: #4B5563 !important; }
+
+[data-theme="dark"] .hero::before {
+  background: linear-gradient(90deg, rgba(13, 30, 21, 0.88) 0%, rgba(13, 30, 21, 0.62) 55%, rgba(13, 30, 21, 0.18) 100%) !important;
+}
+[data-theme="dark"] .hero-content { color: #FFFFFF !important; }
+[data-theme="dark"] .hero h1 { color: #FFFFFF !important; }
+[data-theme="dark"] .hero p { color: #EEF2ED !important; }
+[data-theme="dark"] .hero-note { color: #E5E7EB !important; }
+
+/* Wider desktop search fields with enough room for both placeholders. */
+.search-panel {
+  width: 100% !important;
+  max-width: 760px !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 761px) {
+  .hero-content {
+    width: 100% !important;
+    max-width: 1000px !important;
+  }
+
+  .search-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(105px, 0.65fr) auto !important;
+    gap: 10px !important;
+  }
+
+  .search-panel .search-field:first-child { flex: 1.5 1 0 !important; }
+  .search-panel .search-field:nth-child(2) { flex: 1.2 1 0 !important; }
+  .search-panel .search-field input {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .search-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
