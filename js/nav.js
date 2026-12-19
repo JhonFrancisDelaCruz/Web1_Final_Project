@@ -66,42 +66,6 @@
     }
   }
 
-  // Compact role switcher keeps the diner, restaurant-owner and platform-admin
-  // preview views reachable from every workspace screen.
-  if (!topbar.querySelector(".demo-workspace-switcher")) {
-    const wrap = document.createElement("label");
-    wrap.className = "demo-workspace-switcher";
-    wrap.innerHTML = '<span>Demo View</span><select aria-label="Switch Adili demo view"><option value="diner">Diner</option><option value="partner">Restaurant Owner</option><option value="admin">Admin</option></select>';
-    const select = wrap.querySelector("select");
-    select.value = document.body.classList.contains("admin-operations") ? "admin" : "partner";
-    select.addEventListener("change", () => {
-      const role = select.value;
-      try { localStorage.setItem("adili.demoRole", role); } catch (error) {}
-      if (role === "diner") { try { localStorage.removeItem("adili_demo_session"); } catch (error) {} window.location.href = "../index.html"; }
-      else if (role === "partner") window.location.href = "dashboard.html?demo=1";
-      else window.location.href = "admin-restaurants.html?demo=1";
-    });
-    topbar.appendChild(wrap);
-  }
-
-
-  // Explicit demo entry links establish a browser-only preview session before auth-guard runs.
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("demo") === "1") {
-    const admin = document.body.classList.contains("admin-operations");
-    try {
-      localStorage.setItem("adili_demo_session", JSON.stringify({
-        mode: "demo", role: admin ? "admin" : "partner",
-        email: admin ? "admin@adili.local" : "owner@adili.local",
-        firstName: admin ? "Adili" : "Restaurant", lastName: admin ? "Admin" : "Owner",
-        startedAt: new Date().toISOString()
-      }));
-      params.delete("demo");
-      const query = params.toString();
-      history.replaceState({}, "", location.pathname + (query ? "?" + query : "") + location.hash);
-    } catch (error) {}
-  }
-
   if (!sidebar.id) sidebar.id = "app-sidebar";
 
   const mq = window.matchMedia("(max-width: 860px)");
