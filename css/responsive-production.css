@@ -213,3 +213,10 @@ body:not(.market) .main .chart-grid,body:not(.market) .main .dashboard-grid,body
  body:not(.market) .topbar .main-nav{z-index:1100!important}
  body:not(.market) .topbar .cart-trigger,body:not(.market) .topbar .mobile-menu{position:relative;z-index:1101}
 }
+
+/* Touch target sizing for dense controls and table actions. */
+@media(max-width:1023px){
+ body:not(.market) .qty-control button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+ body:not(.market) .icon-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ body:not(.market) .main .table-wrap button,body:not(.market) .main .table-scroll button{min-height:44px}
+}
