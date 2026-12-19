@@ -99,7 +99,8 @@
       box.appendChild(chart);
     }
     observeSize(box,draw);
-    if(box.getAttribute('data-source')==='customer-growth')window.addEventListener('storage',draw);
+    if(['customer-growth','category-revenue'].includes(box.getAttribute('data-source')))window.addEventListener('storage',draw);
+    if(box.getAttribute('data-source')==='category-revenue')window.addEventListener('adili:categorydatachange',draw);
   }
   var sales=document.getElementById('salesChart'),period=document.getElementById('salesPeriod');if(sales&&period)setupSales(sales,period);
   document.querySelectorAll('svg.donut[data-legend]').forEach(drawDonut);
