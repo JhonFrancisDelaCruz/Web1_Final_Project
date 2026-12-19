@@ -1,10 +1,11 @@
-/* Adili global theme controller: shared preference across customer and workspace pages. */
+/* Adili global theme controller: customer storefront toggle and settings-only workspace switch. */
 (function () {
   "use strict";
   if (window.__adiliThemeControllerLoaded) return;
   window.__adiliThemeControllerLoaded = true;
   var KEY = "adili.theme";
   var root = document.documentElement;
+
   function readTheme() {
     try {
       var value = localStorage.getItem(KEY);
@@ -12,12 +13,38 @@
         var legacyKeys = ["foodo.theme", "foodo-theme", "foodoTheme", "theme"];
         for (var i = 0; i < legacyKeys.length; i++) {
           var legacy = localStorage.getItem(legacyKeys[i]);
-          if (legacy === "light" || legacy === "dark") { value = legacy; localStorage.setItem(KEY, legacy); break; }
+          if (legacy === "light" || legacy === "dark") {
+            value = legacy;
+            localStorage.setItem(KEY, legacy);
+            break;
+          }
         }
       }
       return value === "light" || value === "dark" ? value : "dark";
     } catch (error) { return "dark"; }
   }
+
+  function isWorkspacePage() {
+    return !!document.querySelector(".layout .sidebar, .sidebar") &&
+      !document.querySelector("body.market");
+  }
+
+  function getPreferencesCard() {
+    return document.querySelector('.set-card[aria-label="Preferences"]');
+  }
+
+  function isSettingsPage() {
+    return isWorkspacePage() && !!getPreferencesCard();
+  }
+
+  function updateButton(button) {
+    var dark = root.dataset.theme !== "light";
+    button.setAttribute("role", "switch");
+    button.setAttribute("aria-checked", String(dark));
+    button.setAttribute("aria-label", "Dark mode");
+    button.title = dark ? "Dark mode is on" : "Dark mode is off";
+  }
+
   function applyTheme(theme) {
     theme = theme === "light" ? "light" : "dark";
     root.dataset.theme = theme;
@@ -27,70 +54,73 @@
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0E0D0B" : "#FAF8F5");
     document.querySelectorAll("[data-theme-toggle]").forEach(updateButton);
   }
-  function updateButton(button) {
-    var light = root.dataset.theme === "light";
-    button.innerHTML = light
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
-    button.setAttribute("aria-label", "Toggle color theme");
-    button.setAttribute("aria-pressed", String(light));
-    button.title = light ? "Switch to dark mode" : "Switch to light mode";
+
+  function makeToggle() {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "switch theme-toggle theme-preference-switch";
+    button.setAttribute("data-theme-toggle", "");
+    button.addEventListener("click", function () {
+      applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+    });
+    return button;
   }
-  function isWorkspacePage() {
-    return !!document.querySelector(".layout .sidebar, .sidebar") && !document.querySelector("body.market");
-  }
-  function shouldShowWorkspaceToggle() {
-    return true;
-  }
-  function removeWorkspaceToggles() {
-    if (!isWorkspacePage() || shouldShowWorkspaceToggle()) return false;
-    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) { button.remove(); });
-    return true;
-  }
+
   function placeButton() {
     if (!document.body) return;
-    if (removeWorkspaceToggles()) return;
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
-    var button = buttons.shift();
+    var button = buttons.shift() || makeToggle();
     buttons.forEach(function (duplicate) { duplicate.remove(); });
-    if (!button) {
-      button = document.createElement("button");
-      button.type = "button";
-      button.className = "theme-toggle";
-      button.setAttribute("data-theme-toggle", "");
-      button.addEventListener("click", function () {
-        applyTheme(root.dataset.theme === "light" ? "dark" : "light");
-      });
+
+    if (isWorkspacePage()) {
+      if (!isSettingsPage()) {
+        button.remove();
+        return;
+      }
+      var preferences = getPreferencesCard();
+      var heading = preferences.querySelector(".set-head");
+      if (!heading) { button.remove(); return; }
+      var row = preferences.querySelector(".theme-preference-row");
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "row-line theme-preference-row";
+        var label = document.createElement("span");
+        label.id = "themePreferenceLabel";
+        label.textContent = "Dark mode";
+        row.appendChild(label);
+        preferences.insertBefore(row, heading.nextSibling);
+      }
+      button.classList.add("theme-preference-switch");
+      button.setAttribute("aria-labelledby", "themePreferenceLabel");
+      if (button.parentElement !== row) row.appendChild(button);
+      updateButton(button);
+      return;
     }
+
     var cart = document.querySelector("#cartOpen");
     var customerHeader = document.querySelector(".topbar-inner");
-    var workspaceActions = document.querySelector(".main .topbar__actions");
-    var workspaceTopbar = document.querySelector(".main .topbar");
-    if (workspaceActions) workspaceActions.appendChild(button);
-    else if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
+    if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
     else if (customerHeader) customerHeader.appendChild(button);
-    else if (workspaceTopbar) workspaceTopbar.appendChild(button);
     else document.body.appendChild(button);
-    updateButton(button);
+    button.className = "theme-toggle";
+    button.removeAttribute("role");
+    button.removeAttribute("aria-checked");
+    button.setAttribute("aria-label", "Toggle color theme");
+    button.innerHTML = root.dataset.theme === "light"
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
   }
-  function moveButton() {
-    if (removeWorkspaceToggles()) return;
-    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
-    var button = buttons.shift();
-    buttons.forEach(function (duplicate) { duplicate.remove(); });
-    if (!button) { placeButton(); return; }
-    var cart = document.querySelector("#cartOpen");
-    var customerHeader = document.querySelector(".topbar-inner");
-    var workspaceActions = document.querySelector(".main .topbar__actions");
-    var workspaceTopbar = document.querySelector(".main .topbar");
-    if (workspaceActions && button.parentNode !== workspaceActions) workspaceActions.appendChild(button);
-    else if (cart && customerHeader && button.previousElementSibling !== cart) cart.insertAdjacentElement("afterend", button);
-    else if (customerHeader && button.parentNode !== customerHeader) customerHeader.appendChild(button);
-    else if (workspaceTopbar && !workspaceActions && button.parentNode !== workspaceTopbar) workspaceTopbar.appendChild(button);
-    updateButton(button);
-  }
+
   applyTheme(readTheme());
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", placeButton); else placeButton();
-  window.addEventListener("resize", moveButton);
-  window.AdiliTheme = { get: readTheme, set: applyTheme, toggle: function () { applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light"); } };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", placeButton, { once: true });
+  } else {
+    placeButton();
+  }
+  window.addEventListener("resize", placeButton);
+  window.AdiliTheme = {
+    get: readTheme,
+    set: applyTheme,
+    toggle: function () { applyTheme(root.dataset.theme === "light" ? "dark" : "light"); }
+  };
 })();
