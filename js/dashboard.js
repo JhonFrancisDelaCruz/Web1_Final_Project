@@ -40,6 +40,14 @@
   var growthSets = { week: { labels: [], values: [] }, month: { labels: [], values: [] } };
   var categoryData = [];
   var locationSets = { week: [], month: [] };
+  var activeRange = 'month';
+  var activeDateRange = null;
+  function filterOrdersByRange(items) {
+    var now = new Date(); var start = new Date(now);
+    if (activeDateRange) return items.filter(function(order){var d=order.date?new Date(order.date):null;if(!d||Number.isNaN(d.getTime()))return false;var key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return key>=activeDateRange.from&&key<=activeDateRange.to;});
+    start.setDate(start.getDate()-(activeRange==='week'?6:activeRange==='year'?364:29)); start.setHours(0,0,0,0);
+    return items.filter(function(order){var d=order.date?new Date(order.date):null;return d&&!Number.isNaN(d.getTime())&&d>=start&&d<=now;});
+  }
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -219,6 +227,10 @@
     var cancel = document.getElementById('dateRangeCancel');
     var apply = document.getElementById('dateRangeApply');
     if (!wrap || !toggle || !panel || !from || !to || !label) return;
+    var today = new Date(); var first = new Date(today); first.setDate(today.getDate()-29);
+    function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+    from.value=iso(first); to.value=iso(today); activeDateRange={from:from.value,to:to.value};
+    label.textContent=first.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})+' – '+today.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
     function close() {
       wrap.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
@@ -237,9 +249,10 @@
       var options = { year: 'numeric', month: 'short', day: 'numeric' };
       var start = new Date(from.value + 'T00:00:00');
       var end = new Date(to.value + 'T00:00:00');
+      activeDateRange = { from: from.value, to: to.value };
       label.textContent = start.toLocaleDateString('en-PH', options) + ' – ' + end.toLocaleDateString('en-PH', options);
       if (error) error.textContent = '';
-      close();
+      close(); render();
     });
     document.addEventListener('click', function (event) {
       if (!wrap.contains(event.target)) close();
@@ -341,7 +354,7 @@
   }
 
   function render() {
-    orders = getDashboardOrders();
+    orders = filterOrdersByRange(getDashboardOrders());
     buildInsights();
     var totalSales = orders.reduce(function (sum, order) { return sum + (['cancelled','canceled'].includes(String(order.status || '').toLowerCase()) ? 0 : order.amount); }, 0);
     var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
@@ -375,7 +388,7 @@
 
   ['revenueRange', 'growthRange', 'bestSellingRange', 'stateRange'].forEach(function (id) {
     var control = document.getElementById(id);
-    if (control) control.addEventListener('change', render);
+    if (control) { control.value = 'month'; control.addEventListener('change', function(){ activeRange=control.value; activeDateRange=null; var label=document.getElementById('dateRangeLabel'); if(label)label.textContent=control.options[control.selectedIndex].text+' · last '+(activeRange==='week'?'7':activeRange==='year'?'365':'30')+' days'; render(); }); }
   });
   setupDateRange();
   setupExport();
