@@ -80,7 +80,7 @@
       if(['cancelled','canceled'].includes(String(order.status||'').toLowerCase()))return;
       var items=Array.isArray(order.lineItems)?order.lineItems:order.items;
       if(Array.isArray(items)){items.forEach(function(item){var name=String(item.name||item.title||''),product=byName.get(name.toLowerCase()),qty=Math.max(1,Number(item.qty||item.quantity||1)),price=Number(item.price||item.unitPrice||product&&product.price||0);add(product&&product.category||item.category,price*qty);});}
-      else if(typeof items==='string'){var pattern=/([^,]+?)(?:\\s*[×x]\\s*(\\d+))?(?:,|$)/g,match;while((match=pattern.exec(items))!==null){var name=match[1].trim(),product=byName.get(name.toLowerCase());if(!name||!product)continue;var qty=Math.max(1,Number(match[2]||1));add(product.category,Number(product.price||0)*qty);}}
+      else if(typeof items==='string'){var pattern=/([^,]+?)(?:\s*[×x]\s*(\d+))?(?:,|$)/g,match;while((match=pattern.exec(items))!==null){var name=match[1].trim(),product=byName.get(name.toLowerCase());if(!name||!product)continue;var qty=Math.max(1,Number(match[2]||1));add(product.category,Number(product.price||0)*qty);}}
     });
     return Array.from(totals.entries()).filter(function(entry){return entry[1]>0;}).sort(function(a,b){return b[1]-a[1];}).map(function(entry){return{label:entry[0],value:entry[1]};});
   }
