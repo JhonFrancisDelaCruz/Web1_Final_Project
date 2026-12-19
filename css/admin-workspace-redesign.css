@@ -1,7 +1,7 @@
 /* ADILI ADMIN WORKSPACE — cohesive layout redesign
    Loaded last on admin pages to replace conflicting legacy layout rules. */
 :root{
- --aw-ink:#203247;--aw-muted:#71808b;--aw-line:#e6e9e5;--aw-paper:#ffffff;
+ --aw-ink:#203247;--aw-muted:#71808b;--aw-line:#e6e9e5;--aw-paper:var(--bg-surface);
  --aw-canvas:#f4f6f3;--aw-sidebar:#182d40;--aw-green:#287a55;
  --aw-green-soft:#eaf3ed;--aw-gold:#c3a36b;--aw-shadow:0 8px 24px rgba(28,47,62,.055);
 }
