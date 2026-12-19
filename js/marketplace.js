@@ -16,11 +16,14 @@ const initialBookings=[];
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem("adili."+k))??f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem("adili."+k,JSON.stringify(v))}catch(e){}};
 const savedRestaurantListings=read("admin.restaurants",null);
-if(Array.isArray(savedRestaurantListings)){
-  restaurants.splice(0,restaurants.length,...savedRestaurantListings);
-}else{
+const mergeSavedRestaurants=saved=>{
+  const merged=restaurants.map(seed=>saved.find(item=>item&&item.slug===seed.slug)||seed);
+  saved.forEach(item=>{if(item&&item.slug&&!merged.some(existing=>existing.slug===item.slug))merged.push(item)});
+  restaurants.splice(0,restaurants.length,...merged);
   save("admin.restaurants",restaurants);
-}
+};
+if(Array.isArray(savedRestaurantListings))mergeSavedRestaurants(savedRestaurantListings);
+else save("admin.restaurants",restaurants);
 let cart=read("cart",[]),orders=read("orders",initialOrders),bookings=read("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
 let session=read("session",null),users=read("users",[]);
 restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
@@ -90,7 +93,7 @@ window.addEventListener("popstate",()=>{const query=new URLSearchParams(location
 window.addEventListener("storage",function(event){
   if(event.key==="adili.admin.restaurants"){
     const latest=read("admin.restaurants",[]);
-    if(Array.isArray(latest)) restaurants.splice(0,restaurants.length,...latest);
+    if(Array.isArray(latest)) mergeSavedRestaurants(latest);
     if(path()==="/"||path()==="/discover"||path()==="/restaurants"||path().startsWith("/restaurants/")) render();
   }
   if(event.key==="adili.orders"){orders=read("orders",[]);if(path()==="/activity")render();}
