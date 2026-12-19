@@ -1,51 +1,95 @@
-/* =====================================================
-   foodo - Orders page
-   1. Status tabs (All orders / Delivered / Pending / Canceled)
-   2. Search box (looks at every column of the row)
-   ===================================================== */
-
+/* Adili admin orders: reads the same browser-local order store used by the customer marketplace. */
 (function () {
-    'use strict';
+  'use strict';
+  var rowsBody = document.getElementById('orderRows');
+  var emptyRow = document.getElementById('orderEmpty');
+  var countText = document.getElementById('orderCount');
+  var searchBox = document.getElementById('orderSearch');
+  var scrollBox = document.querySelector('.orders-scroll');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  if (!rowsBody || !emptyRow || !countText || !searchBox) return;
 
-    var tabs = document.querySelectorAll('.tab');
-    var searchBox = document.getElementById('orderSearch');
-    var rows = document.querySelectorAll('#orderRows tr[data-status]');
-    var emptyRow = document.getElementById('orderEmpty');
-    var countText = document.getElementById('orderCount');
-    var scrollBox = document.querySelector('.orders-scroll');
-
-    var currentFilter = 'all';
-
-    // Show only the rows that match the selected tab AND the search text
-    function update() {
-        var query = searchBox.value.trim().toLowerCase();
-        var shown = 0;
-
-        rows.forEach(function (row) {
-            var matchStatus = currentFilter === 'all' || row.getAttribute('data-status') === currentFilter;
-            var matchSearch = row.textContent.toLowerCase().indexOf(query) !== -1;
-            row.hidden = !(matchStatus && matchSearch);
-            if (!row.hidden) { shown++; }
-        });
-
-        emptyRow.hidden = shown > 0;
-        countText.textContent = 'Showing ' + shown + ' of ' + rows.length + ' orders';
-        scrollBox.scrollTop = 0;
-    }
-
-    tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            currentFilter = tab.getAttribute('data-filter');
-
-            tabs.forEach(function (t) {
-                var isThis = t === tab;
-                t.classList.toggle('is-active', isThis);
-                t.setAttribute('aria-pressed', isThis ? 'true' : 'false');
-            });
-
-            update();
-        });
+  function readOrders() {
+    try {
+      var value = JSON.parse(localStorage.getItem('adili.orders') || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch (error) { return []; }
+  }
+  function saveOrders(items) {
+    try { localStorage.setItem('adili.orders', JSON.stringify(items)); } catch (error) {}
+  }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
     });
+  }
+  function money(value) {
+    return '₱' + Number(value || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function statusKey(value) {
+    var s = String(value || '').toLowerCase();
+    if (s === 'completed' || s === 'delivered') return 'delivered';
+    if (s === 'cancelled' || s === 'canceled') return 'canceled';
+    return 'pending';
+  }
+  var currentFilter = 'all';
+  var orders = readOrders();
 
-    searchBox.addEventListener('input', update);
+  function render() {
+    var query = searchBox.value.trim().toLowerCase();
+    var visible = orders.filter(function (order) {
+      var key = statusKey(order.status);
+      var text = [order.id, order.name, order.items, order.customer, order.phone, order.date, order.status].join(' ').toLowerCase();
+      return (currentFilter === 'all' || key === currentFilter) && text.indexOf(query) !== -1;
+    });
+    rowsBody.innerHTML = visible.map(function (order) {
+      var key = statusKey(order.status);
+      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Preparing');
+      var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : 'badge--pending';
+      var id = esc(order.id);
+      return '<tr data-status="' + key + '">' +
+        '<td>' + id + '</td>' +
+        '<td>' + esc(order.customer || 'Customer') + '</td>' +
+        '<td><strong>' + esc(order.name || 'Restaurant') + '</strong><small class="order-items-detail">' + esc(order.items || '') + '</small></td>' +
+        '<td>' + money(order.total) + '</td>' +
+        '<td><span class="badge ' + badge + '">' + esc(label) + '</span></td>' +
+        '<td>Not processed</td>' +
+        '<td><label class="sr-only" for="order-status-' + esc(order.id) + '">Update order ' + id + ' status</label>' +
+        '<select class="order-status-select" id="order-status-' + esc(order.id) + '" data-order-status="' + id + '">' +
+        '<option value="Preparing"' + (key === 'pending' ? ' selected' : '') + '>Preparing</option>' +
+        '<option value="Completed"' + (key === 'delivered' ? ' selected' : '') + '>Completed</option>' +
+        '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
+        '</select></td></tr>';
+    }).join('');
+    emptyRow.hidden = visible.length > 0;
+    countText.textContent = 'Showing ' + visible.length + ' of ' + orders.length + ' orders saved in this browser';
+    if (scrollBox) scrollBox.scrollTop = 0;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      currentFilter = tab.getAttribute('data-filter') || 'all';
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+  searchBox.addEventListener('input', render);
+  rowsBody.addEventListener('change', function (event) {
+    var select = event.target.closest('[data-order-status]');
+    if (!select) return;
+    var id = select.getAttribute('data-order-status');
+    var order = orders.find(function (item) { return String(item.id) === id; });
+    if (!order) return;
+    order.status = select.value;
+    saveOrders(orders);
+    render();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'adili.orders') { orders = readOrders(); render(); }
+  });
+  render();
 })();
