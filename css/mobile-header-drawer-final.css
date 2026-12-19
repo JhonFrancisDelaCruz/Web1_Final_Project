@@ -696,3 +696,93 @@ body.theme-light.market .hero .search-panel .search-field input {
   color: #202923 !important;
   border-color: #DCE5DE !important;
 }
+
+
+/* Storefront form controls: final dark-mode coverage for restaurant selection,
+   directory filters, booking forms, and menu-related dropdowns. */
+html[data-theme="dark"] body .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+),
+body[data-theme="dark"] .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+),
+html.theme-dark body .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+) {
+  color-scheme: dark !important;
+  background: #211E1A !important;
+  background-color: #211E1A !important;
+  color: #F5F1E9 !important;
+  border: 1px solid #494139 !important;
+  -webkit-text-fill-color: #F5F1E9 !important;
+}
+
+html[data-theme="dark"] body .page-wrap select option,
+body[data-theme="dark"] .page-wrap select option,
+html.theme-dark body .page-wrap select option {
+  background-color: #211E1A !important;
+  color: #F5F1E9 !important;
+}
+
+html[data-theme="dark"] body .page-wrap :is(input, textarea)::placeholder,
+body[data-theme="dark"] .page-wrap :is(input, textarea)::placeholder,
+html.theme-dark body .page-wrap :is(input, textarea)::placeholder {
+  color: #A8A095 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] body .page-wrap :is(select, input, textarea):focus,
+body[data-theme="dark"] .page-wrap :is(select, input, textarea):focus,
+html.theme-dark body .page-wrap :is(select, input, textarea):focus {
+  background-color: #211E1A !important;
+  color: #FFFFFF !important;
+  border-color: #10B981 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.16) !important;
+}
+
+html[data-theme="light"] body .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+),
+body[data-theme="light"] .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+),
+html.theme-light body .page-wrap :is(
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  .control,
+  .form-control,
+  .filter-control
+) {
+  color-scheme: light !important;
+  background-color: #FFFFFF !important;
+  color: #202923 !important;
+  border-color: #DCE5DE !important;
+  -webkit-text-fill-color: #202923 !important;
+}
