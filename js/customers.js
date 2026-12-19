@@ -1,4 +1,4 @@
-/* Customer insights derived only from orders recorded in this browser. */
+/* Customer insights derived from recorded marketplace orders. */
 (() => {
   "use strict";
   const readOrders = () => {
@@ -40,7 +40,7 @@
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
     const visible = filtered.slice(start, start + pageSize);
-    if (rows) rows.innerHTML = visible.map(item => '<tr><td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span>'+esc(item.name)+'</span></td><td class="ctable__left">—</td><td class="ctable__left">'+esc(item.phone || "—")+'</td><td>'+item.orders+'</td><td>'+money(item.spent)+'</td><td><span class="badge badge--active">Active</span></td><td>'+(item.first ? esc(item.first.toLocaleDateString("en-PH")) : "—")+'</td><td>—</td></tr>').join("") || '<tr><td colspan="8" class="empty">No customer orders have been recorded in this browser yet.</td></tr>';
+    if (rows) rows.innerHTML = visible.map(item => '<tr><td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span>'+esc(item.name)+'</span></td><td class="ctable__left">—</td><td class="ctable__left">'+esc(item.phone || "—")+'</td><td>'+item.orders+'</td><td>'+money(item.spent)+'</td><td><span class="badge badge--active">Active</span></td><td>'+(item.first ? esc(item.first.toLocaleDateString("en-PH")) : "—")+'</td><td>—</td></tr>').join("") || '<tr><td colspan="8" class="empty">No customer orders have been recorded yet.</td></tr>';
     const total = document.getElementById("customerTotal");
     const showing = document.getElementById("customerShowing");
     if (total) total.textContent = String(filtered.length);
