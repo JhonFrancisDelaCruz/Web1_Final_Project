@@ -95,7 +95,7 @@
       box.innerHTML='';var chart=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':box.getAttribute('data-label')||'Bar chart',preserveAspectRatio:'xMidYMid meet'});addDefs(chart,'barFillGradient',color);
       for(var t=0;t<=steps;t++){var v=t*scale.step,yy=y(v);chart.appendChild(svg('line',{x1:m.left,x2:W-m.right,y1:yy,y2:yy,stroke:'var(--chart-grid)','stroke-dasharray':t?'3 5':'0'}));var yl=svg('text',{x:m.left-8,y:yy+4,'text-anchor':'end',class:'axis-label'});yl.textContent=isMoney?money(v):String(Math.round(v*100)/100);chart.appendChild(yl);}
       var band=iw/values.length,barWidth=Math.min(38,band*.52);
-      values.forEach(function(v,i){var cx=m.left+band*(i+.5),bar=svg('rect',{x:cx-barWidth/2,y:y(v),width:barWidth,height:Math.max(0,y(0)-y(v)),rx:Math.min(7,barWidth/3),fill:'url(#barFillGradient)'});var title=svg('title');title.textContent=(labels[i]||'')+': '+(isMoney?money(v):v)+' new customers';bar.appendChild(title);chart.appendChild(bar);var label=svg('text',{x:cx,y:H-10,'text-anchor':'middle',class:'axis-label'});label.textContent=labels[i]||'';chart.appendChild(label);});
+      values.forEach(function(v,i){var cx=m.left+band*(i+.5),bar=svg('rect',{x:cx-barWidth/2,y:y(v),width:barWidth,height:Math.max(0,y(0)-y(v)),rx:Math.min(7,barWidth/3),fill:'url(#barFillGradient)'});var title=svg('title');var suffix=source==='category-revenue'?' revenue':source==='customer-growth'?' new customers':'';title.textContent=(labels[i]||'')+': '+(isMoney?money(v):v)+suffix;bar.appendChild(title);chart.appendChild(bar);var label=svg('text',{x:cx,y:H-10,'text-anchor':'middle',class:'axis-label'});label.textContent=labels[i]||'';chart.appendChild(label);});
       box.appendChild(chart);
     }
     observeSize(box,draw);
