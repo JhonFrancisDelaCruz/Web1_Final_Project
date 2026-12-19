@@ -21,8 +21,8 @@
           }
         }
       }
-      return value === "light" || value === "dark" ? value : "dark";
-    } catch (error) { return "dark"; }
+      return value === "light" || value === "dark" ? value : "light";
+    } catch (error) { return "light"; }
   }
 
   function isWorkspacePage() {
@@ -64,7 +64,7 @@
   }
 
   function applyTheme(theme) {
-    theme = theme === "light" ? "light" : "dark";
+    theme = theme === "dark" ? "dark" : "light";
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
     syncBodyThemeClass(theme);
