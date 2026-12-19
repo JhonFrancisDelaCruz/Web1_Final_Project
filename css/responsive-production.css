@@ -842,3 +842,176 @@ body{min-width:320px}
     padding-inline: 11px !important;
   }
 }
+
+
+/* =========================================================
+   ADILI — MOBILE WORKSPACE POLISH
+   Refines the horizontal card experience without changing
+   page data, controls, or desktop layouts.
+   ========================================================= */
+@media (max-width: 680px) {
+  body:not(.market) .main :is(
+    .kpis, .kpis--4, .kpis--5, .pstats,
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) {
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scroll-snap-stop: always;
+    scrollbar-color: rgba(120, 135, 125, .45) transparent;
+    scrollbar-width: thin;
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) > * {
+    position: relative;
+    isolation: isolate;
+    min-height: 100%;
+    box-shadow: 0 8px 24px rgba(20, 35, 28, .065);
+    border: 1px solid var(--border-subtle, rgba(100, 115, 105, .16));
+    background-clip: padding-box;
+    scroll-margin-inline: 14px;
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) > *:active {
+    transform: scale(.992);
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) > * {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle, rgba(100, 115, 105, .16));
+    box-shadow: 0 7px 20px rgba(20, 35, 28, .055);
+    scroll-snap-stop: always;
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) > *::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: inherit;
+    background: var(--accent, #26966d);
+    opacity: .85;
+    pointer-events: none;
+  }
+
+  body:not(.market) .main :is(.kpi, .pstat) {
+    display: flex !important;
+    align-items: center;
+    gap: 13px !important;
+    padding: 17px !important;
+  }
+
+  body:not(.market) .main :is(.kpi, .pstat) :is(.kpi__meta, .pstat__meta) {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  body:not(.market) .main :is(.kpi, .pstat) :is(.kpi__value, .pstat__value) {
+    font-size: clamp(21px, 6vw, 27px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  body:not(.market) .main :is(.kpi, .pstat) :is(.kpi__label, .pstat__label) {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .015em;
+  }
+
+  body:not(.market) .main :is(.row--a, .row--b) > .card {
+    padding: 17px !important;
+  }
+
+  body:not(.market) .main .card__head {
+    margin-bottom: 14px;
+  }
+
+  body:not(.market) .main .card__head h2 {
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+  }
+
+  body:not(.market) .main .card-note {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  body:not(.market) .main :is(.chart, .chart-wrap) {
+    min-height: 180px;
+  }
+
+  body:not(.market) .main :is(.pill-select, .date-range__btn) {
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  body:not(.market) .main :is(.table-wrap, .table-scroll, .orders-scroll, .table-responsive) {
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 135, 125, .45) transparent;
+  }
+
+  body:not(.market) .main :is(.table-wrap, .table-scroll, .orders-scroll, .table-responsive)::-webkit-scrollbar,
+  body:not(.market) .main :is(.kpis, .pstats, .row--a, .row--b, .row--sales,
+    .row--insights, .row--cats, .row--dash-primary, .row--dash-secondary,
+    .insight-grid, .cat-grid, .categories-grid, .set-grid)::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  body:not(.market) .main :is(.table-wrap, .table-scroll, .orders-scroll, .table-responsive)::-webkit-scrollbar-thumb,
+  body:not(.market) .main :is(.kpis, .pstats, .row--a, .row--b, .row--sales,
+    .row--insights, .row--cats, .row--dash-primary, .row--dash-secondary,
+    .insight-grid, .cat-grid, .categories-grid, .set-grid)::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: rgba(120, 135, 125, .4);
+  }
+
+  body.theme-dark:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) > *,
+  body.theme-dark:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) > * {
+    box-shadow: 0 9px 24px rgba(0, 0, 0, .16);
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1023px) {
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  body:not(.market) .main :is(.row--a, .row--b, .row--sales, .row--insights, .row--cats) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  body:not(.market) .main :is(.row--a, .row--b, .row--sales, .row--insights, .row--cats) > * {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.market) .main :is(
+    .kpis, .pstats, .row--a, .row--b, .row--sales, .row--insights,
+    .row--cats, .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) {
+    scroll-behavior: auto !important;
+  }
+}
