@@ -83,14 +83,13 @@
     /* ---------- 2. TOP SEARCH (filters the cards) ---------- */
 
     var headerSearch = document.getElementById('headerSearch');
-    var cards = track.querySelectorAll('.cat-card');
     var cardsEmpty = document.getElementById('cardsEmpty');
 
     headerSearch.addEventListener('input', function () {
         var query = headerSearch.value.trim().toLowerCase();
         var shown = 0;
 
-        cards.forEach(function (card) {
+        track.querySelectorAll('.cat-card').forEach(function (card) {
             var match = card.getAttribute('data-name').toLowerCase().indexOf(query) !== -1;
             card.hidden = !match;
             if (match) { shown++; }
