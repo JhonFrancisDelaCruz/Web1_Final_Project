@@ -26,3 +26,14 @@
 .icon-action:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:#fff!important;transform:translateY(-1px)}
 .icon-action:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-primary) 35%,transparent)!important;outline-offset:2px}
 .actions{display:flex;align-items:center;gap:7px;white-space:nowrap}
+
+/* Consistent Adili outline icon system across navigation and controls. */
+.adili-icon{display:inline-block;flex:0 0 auto;vertical-align:middle;overflow:visible;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon{display:inline-grid!important;place-items:center!important;flex:0 0 20px!important;width:20px!important;height:20px!important;color:currentColor!important;font-size:0!important;line-height:0!important}
+.nav-icon .adili-icon{width:18px;height:18px;stroke-width:1.75;transition:transform .18s ease,color .18s ease}
+.nav a:hover .nav-icon .adili-icon{transform:translateY(-1px)}
+.nav a[aria-current="page"] .nav-icon,.nav a.active .nav-icon{color:var(--accent-primary)!important}
+.sidebar-customer-link .adili-icon{margin-right:1px}
+button .adili-icon,a .adili-icon{pointer-events:none}
+@media(max-width:560px){.nav-icon{flex-basis:22px!important;width:22px!important;height:22px!important}.nav-icon .adili-icon{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.nav-icon .adili-icon{transition:none!important}}
