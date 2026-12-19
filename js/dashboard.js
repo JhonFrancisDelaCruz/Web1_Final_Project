@@ -23,6 +23,7 @@
         name: order.customer || 'Customer',
         restaurant: order.name || 'Restaurant',
         item: order.items || 'Order details unavailable',
+        lineItems: Array.isArray(order.lineItems) ? order.lineItems : [],
         amount: Number(order.total) || 0,
         status: status,
         tone: normalized === 'completed' || normalized === 'delivered' ? 'success' :
@@ -281,14 +282,24 @@
     var validOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); });
     products.forEach(function (product) { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
     validOrders.forEach(function (order) {
-      var text = String(order.item || '');
-      var pattern = /([^,]+?)(?:\s*×\s*(\d+))?(?:,|$)/g, match;
-      while ((match = pattern.exec(text)) !== null) {
-        var name = match[1].trim(); if (!name) continue;
-        var quantity = Math.max(1, Number(match[2] || 1));
-        itemCounts[name] = (itemCounts[name] || 0) + quantity;
-        var categoryName = categoryByName[name.toLowerCase()] || 'Other';
-        categoryCounts[categoryName] = (categoryCounts[categoryName] || 0) + quantity;
+      if (Array.isArray(order.lineItems) && order.lineItems.length) {
+        order.lineItems.forEach(function (line) {
+          var name = String(line.name || '').trim(); if (!name) return;
+          var quantity = Math.max(1, Number(line.qty || line.quantity || 1));
+          itemCounts[name] = (itemCounts[name] || 0) + quantity;
+          var categoryName = line.category || categoryByName[name.toLowerCase()] || 'Other';
+          categoryCounts[categoryName] = (categoryCounts[categoryName] || 0) + quantity;
+        });
+      } else {
+        var text = String(order.item || '');
+        var pattern = /([^,]+?)(?:\s*×\s*(\d+))?(?:,|$)/g, match;
+        while ((match = pattern.exec(text)) !== null) {
+          var name = match[1].trim(); if (!name) continue;
+          var quantity = Math.max(1, Number(match[2] || 1));
+          itemCounts[name] = (itemCounts[name] || 0) + quantity;
+          var categoryName = categoryByName[name.toLowerCase()] || 'Other';
+          categoryCounts[categoryName] = (categoryCounts[categoryName] || 0) + quantity;
+        }
       }
       var listing = listings.find(function (entry) { return entry.name === order.restaurant; });
       var location = listing && listing.location ? listing.location : 'Unspecified location';
