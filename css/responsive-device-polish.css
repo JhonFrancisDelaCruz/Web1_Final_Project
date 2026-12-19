@@ -433,3 +433,47 @@ body:not(.market) .layout > .sidebar .restaurant-nav a[aria-current="page"] .nav
 body:not(.market) .layout > .sidebar .restaurant-nav a.active .nav-icon {
   color: var(--accent-primary, #10B981) !important;
 }
+
+
+/* Final workspace navigation normalization: clicking any sidebar item must
+   not introduce a blue/selected panel. Keep every item on the same surface. */
+body:not(.market) .layout > .sidebar,
+body:not(.market) .layout > .sidebar .restaurant-nav,
+body:not(.market) .layout > .sidebar .nav--bottom {
+  background: var(--bg-surface, #171512) !important;
+  background-color: var(--bg-surface, #171512) !important;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a,
+body:not(.market) .layout > .sidebar .restaurant-nav a:link,
+body:not(.market) .layout > .sidebar .restaurant-nav a:visited,
+body:not(.market) .layout > .sidebar .restaurant-nav a:hover,
+body:not(.market) .layout > .sidebar .restaurant-nav a:focus,
+body:not(.market) .layout > .sidebar .restaurant-nav a:focus-visible,
+body:not(.market) .layout > .sidebar .restaurant-nav a:active,
+body:not(.market) .layout > .sidebar .restaurant-nav a.active,
+body:not(.market) .layout > .sidebar .restaurant-nav a[aria-current="page"],
+body:not(.market) .layout > .sidebar .nav--bottom a,
+body:not(.market) .layout > .sidebar .nav--bottom a:hover,
+body:not(.market) .layout > .sidebar .nav--bottom a:focus,
+body:not(.market) .layout > .sidebar .nav--bottom a:active,
+body:not(.market) .layout > .sidebar .nav--bottom a.active,
+body:not(.market) .layout > .sidebar .nav--bottom a[aria-current="page"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--text-secondary, #a8a095) !important;
+  box-shadow: none !important;
+  outline-color: var(--accent-primary, #10B981) !important;
+  transform: none !important;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a[aria-current="page"],
+body:not(.market) .layout > .sidebar .restaurant-nav a.active,
+body:not(.market) .layout > .sidebar .nav--bottom a[aria-current="page"],
+body:not(.market) .layout > .sidebar .nav--bottom a.active {
+  color: var(--text-primary, #FAF7F2) !important;
+  box-shadow: inset 3px 0 0 var(--accent-primary, #10B981) !important;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a:hover,
+body:not(.market) .layout > .sidebar .nav--bottom a:hover {
+  color: var(--text-primary, #FAF7F2) !important;
+}
