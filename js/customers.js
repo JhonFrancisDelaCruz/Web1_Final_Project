@@ -56,7 +56,25 @@
     const spend = document.querySelector(".spend-list");
     if (spend) spend.innerHTML = customers.slice(0,5).map(item=>'<li><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span><span class="spend-name">'+esc(item.name)+'</span><span class="spend-bar" aria-hidden="true"><span style="width:'+Math.round(item.spent/(customers[0]?.spent||1)*100)+'%"></span></span><span class="spend-amount">'+money(item.spent)+'</span></li>').join("") || '<li class="empty">No customer spending recorded yet.</li>';
     const growth = document.getElementById("growthChart");
-    if (growth) growth.textContent = customers.length ? "Customer totals are based on saved orders. Historical growth will appear as more dated orders are recorded." : "Customer growth will appear after orders are recorded.";
+    if (growth) {
+      const dated = readOrders().map(order => ({ order, date: dateValue(order.date) })).filter(item => item.date && String(item.order.customer || "").trim());
+      const groups = new Map();
+      dated.forEach(item => { const key = item.date.toLocaleDateString("en-PH", { month: "short", day: "numeric", timeZone: "Asia/Manila" }); groups.set(key, (groups.get(key) || 0) + 1); });
+      const points = Array.from(groups.entries()).slice(-10);
+      growth.innerHTML = "";
+      if (!points.length) { growth.textContent = "No dated customer orders yet."; }
+      else {
+        const ns = "http://www.w3.org/2000/svg", width = Math.max(growth.clientWidth || 300, 260), height = 160, left = 30, right = 12, top = 12, bottom = 28;
+        const max = Math.max(1, ...points.map(point => point[1])), step = Math.max(1, Math.ceil(max / 4));
+        const x = index => left + (points.length < 2 ? (width-left-right)/2 : index*(width-left-right)/(points.length-1));
+        const y = value => top + (height-top-bottom)*(1-value/(step*4));
+        const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 "+width+" "+height); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Customer orders by date");
+        for(let i=0;i<=4;i++){const yy=y(i*step),grid=document.createElementNS(ns,"line");grid.setAttribute("x1",left);grid.setAttribute("x2",width-right);grid.setAttribute("y1",yy);grid.setAttribute("y2",yy);grid.setAttribute("stroke","var(--chart-grid, #888)");svg.appendChild(grid);}
+        const line=document.createElementNS(ns,"polyline");line.setAttribute("points",points.map((point,index)=>x(index)+","+y(point[1])).join(" "));line.setAttribute("fill","none");line.setAttribute("stroke","var(--chart-series, #0f8a62)");line.setAttribute("stroke-width","3");svg.appendChild(line);
+        points.forEach((point,index)=>{const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",x(index));dot.setAttribute("cy",y(point[1]));dot.setAttribute("r","3");dot.setAttribute("fill","var(--chart-series, #0f8a62)");svg.appendChild(dot);const label=document.createElementNS(ns,"text");label.setAttribute("x",x(index));label.setAttribute("y",height-8);label.setAttribute("text-anchor","middle");label.textContent=points.length>6&&index%2?"":point[0];svg.appendChild(label);});
+        growth.appendChild(svg);
+      }
+    }
   };
   if (search) search.addEventListener("input",()=>{page=1;render();});
   if (pager) pager.addEventListener("click",event=>{const button=event.target.closest("[data-page]");if(!button)return;const pages=Math.max(1,Math.ceil(customers.length/pageSize));page=button.dataset.page==="next"?Math.min(pages,page+1):Math.max(1,page-1);render();});
