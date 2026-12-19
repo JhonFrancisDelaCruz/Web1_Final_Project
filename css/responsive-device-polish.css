@@ -405,3 +405,31 @@ body:not(.market) .layout > main#mainContent > header.topbar > .dashboard-headin
   content: none !important;
   display: none !important;
 }
+
+
+/* FINAL FIX: prevent browser/theme active and focus states from tinting the
+   restaurant sidebar blue when a workspace link is selected. */
+body:not(.market) .layout > .sidebar .restaurant-nav a,
+body:not(.market) .layout > .sidebar .restaurant-nav a:visited {
+  -webkit-tap-highlight-color: transparent;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a:hover,
+body:not(.market) .layout > .sidebar .restaurant-nav a:focus,
+body:not(.market) .layout > .sidebar .restaurant-nav a:focus-visible,
+body:not(.market) .layout > .sidebar .restaurant-nav a:active,
+body:not(.market) .layout > .sidebar .restaurant-nav a.active,
+body:not(.market) .layout > .sidebar .restaurant-nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--accent-primary, #10B981) 12%, var(--bg-surface, #171512)) !important;
+  background-color: color-mix(in srgb, var(--accent-primary, #10B981) 12%, var(--bg-surface, #171512)) !important;
+  color: var(--text-primary, #FAF7F2) !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 var(--accent-primary, #10B981) !important;
+  outline-color: var(--accent-primary, #10B981) !important;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a:hover {
+  background-color: color-mix(in srgb, var(--accent-primary, #10B981) 8%, var(--bg-surface, #171512)) !important;
+}
+body:not(.market) .layout > .sidebar .restaurant-nav a[aria-current="page"] .nav-icon,
+body:not(.market) .layout > .sidebar .restaurant-nav a.active .nav-icon {
+  color: var(--accent-primary, #10B981) !important;
+}
