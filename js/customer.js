@@ -216,6 +216,7 @@ if (bookingForm) {
     const guests = Number(data.get("guests") || 0);
     if (!guestName || !phone || !dateVal || !time || !guests) { toast("Please complete all required reservation fields."); return; }
     const booking = service.book({ restaurantId: r.id, restaurantName: r.name, guestName, phone, date: dateVal, time, guests, notes: String(data.get("notes") || "").trim() });
+    if (!booking) { toast("Could not save your reservation. Check browser storage and try again."); return; }
     const conf = $("#bookingConfirmation");
     if (conf) conf.innerHTML = `<div class="confirmation-card"><p class="market-eyebrow">Request saved</p><h3>Reservation request received</h3><p><strong>Reference:</strong> ${esc(booking.id)}<br><strong>Restaurant:</strong> ${esc(r.name)}<br><strong>When:</strong> ${esc(booking.date)} at ${esc(booking.time)}<br><strong>Guests:</strong> ${booking.guests}</p><p>Status: <strong>Pending confirmation (demo)</strong>. This request is saved only in your browser and has not been sent to the restaurant.</p><a class="market-link" href="my-reservations.html">View my reservations</a></div>`;
     bookingForm.reset();
