@@ -6,12 +6,12 @@
   if(!body||!addButton)return;
   const KEY="adili.products";
   const seed=[
-    {id:"p-1",name:"Chicken Inasal",description:"Grilled chicken, garlic rice and atchara",category:"Filipino",price:189,stock:24,status:"active",sales:86,emoji:"🍗"},
-    {id:"p-2",name:"Pork Sisig",description:"Sizzling pork sisig with calamansi",category:"Filipino",price:175,stock:18,status:"active",sales:74,emoji:"🍳"},
-    {id:"p-3",name:"Tuna Panga",description:"Grilled tuna jaw with house marinade",category:"Seafood",price:265,stock:12,status:"active",sales:51,emoji:"🐟"},
-    {id:"p-4",name:"Sinigang na Baboy",description:"Tamarind broth with vegetables",category:"Filipino",price:220,stock:0,status:"out-of-stock",sales:43,emoji:"🍲"},
-    {id:"p-5",name:"Halo-Halo",description:"Shaved ice, leche flan and ube",category:"Dessert",price:115,stock:30,status:"active",sales:68,emoji:"🍧"},
-    {id:"p-6",name:"Ube Latte",description:"Espresso with creamy ube milk",category:"Drinks",price:145,stock:4,status:"inactive",sales:22,emoji:"🥤"}
+    {id:"p-1",name:"Chicken Inasal",description:"Grilled chicken, garlic rice and atchara",category:"Filipino",price:189,stock:24,status:"active",sales:0,emoji:"🍗"},
+    {id:"p-2",name:"Pork Sisig",description:"Sizzling pork sisig with calamansi",category:"Filipino",price:175,stock:18,status:"active",sales:0,emoji:"🍳"},
+    {id:"p-3",name:"Tuna Panga",description:"Grilled tuna jaw with house marinade",category:"Seafood",price:265,stock:12,status:"active",sales:0,emoji:"🐟"},
+    {id:"p-4",name:"Sinigang na Baboy",description:"Tamarind broth with vegetables",category:"Filipino",price:220,stock:0,status:"out-of-stock",sales:0,emoji:"🍲"},
+    {id:"p-5",name:"Halo-Halo",description:"Shaved ice, leche flan and ube",category:"Dessert",price:115,stock:30,status:"active",sales:0,emoji:"🍧"},
+    {id:"p-6",name:"Ube Latte",description:"Espresso with creamy ube milk",category:"Drinks",price:145,stock:4,status:"inactive",sales:0,emoji:"🥤"}
   ];
   const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:seed.slice();}catch(e){return seed.slice();}};
   let products=read();
