@@ -114,12 +114,12 @@ body.market-nav-open::before{content:none!important;display:none!important}
 [data-theme="light"] .hero .hero-note,
 :root[data-theme="light"] .hero .hero-note,
 body.theme-light .hero .hero-note{
-  color:#4B5563!important;
+  color:#F3F4F6!important;
 }
 [data-theme="dark"] .hero .hero-note,
 :root[data-theme="dark"] .hero .hero-note,
 body.theme-dark .hero .hero-note{
-  color:#E5E7EB!important;
+  color:#F3F4F6!important;
 }
 
 
@@ -132,6 +132,8 @@ body.theme-dark .hero .hero-note{
   box-shadow:none!important;
   outline:none!important;
   border:1px solid rgba(255,255,255,.16)!important;
+  padding-right:34px!important;
+  margin-right:6px!important;
 }
 #heroSearch #heroPrice option,
 .hero .search-panel #heroPrice option{
@@ -377,4 +379,23 @@ html[data-theme="dark"] .cart-drawer .empty-cart{background:#211E1A!important;co
   #mobile-backdrop{z-index:1090!important;backdrop-filter:none!important}
   #mainNav.main-nav{z-index:1100!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
   #mainNav .mobile-drawer-close{position:absolute!important;top:14px!important;right:14px!important;z-index:2!important}
+}
+
+/* Keep the hero budget selector's native chevron clear of the submit button. */
+#heroSearch #heroPrice,
+.hero .search-panel #heroPrice{
+  padding-right:34px!important;
+  margin-right:6px!important;
+  min-width:125px!important;
+}
+@media(min-width:761px){
+  .hero .search-panel{column-gap:8px!important}
+}
+@media(max-width:760px){
+  .hero .search-panel #heroPrice{margin-right:0!important;min-width:0!important}
+}
+:root[data-theme="dark"] .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]),
+html[data-theme="dark"] .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]),
+body.theme-dark .hero .quick-filters .filter-chip:not(.active):not([aria-pressed="true"]){
+  color:#F9FAFB!important;
 }
