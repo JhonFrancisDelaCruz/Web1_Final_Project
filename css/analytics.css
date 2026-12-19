@@ -348,3 +348,14 @@
 :where(.card,.panel,.table-card,.set-card,.stat-card,.kpi-card,.metric-card,.category-card,.category-item,.customer-card,.customer-panel){border-radius:16px;transition:box-shadow .24s ease,border-color .24s ease}
 @media(max-width:760px){.main{min-width:0;padding:16px 14px 24px}.topbar{align-items:flex-start;gap:12px}.topbar__actions{width:100%}.table-scroll,.table-wrap{max-width:100%;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){:where(button,.button,[role="button"],input,select,textarea,.card,.panel){transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* Analytics rows: reserve columns for actual content and prevent collisions. */
+.status-list>.status{display:block!important;min-width:0!important;padding:8px 0;border-bottom:1px solid var(--border-subtle)}
+.status-list .status__body{display:block!important;min-width:0!important;width:100%!important}
+.status-list .status__row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0!important}
+.status-list .status__row small,.status-list .status__row strong{display:block!important;white-space:nowrap!important;flex:0 0 auto!important}
+.status-list .status__name{margin:0 0 5px!important;white-space:normal!important}
+.rank-list--large>li{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;align-items:center!important;gap:10px!important;min-width:0!important}
+.rank-list--large .rank-info{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+.rank-list--large .rank-info strong,.rank-list--large .rank-info small{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important}
