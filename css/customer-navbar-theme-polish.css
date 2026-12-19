@@ -1,0 +1,97 @@
+/* Customer storefront navbar consistency: one flat header surface in both themes. */
+body:not(.market) .topbar{
+  box-sizing:border-box!important;
+  height:72px!important;min-height:72px!important;
+  padding:0!important;margin:0!important;
+  display:flex!important;align-items:center!important;
+  background:#FAF8F5!important;background-color:#FAF8F5!important;
+  border:0!important;border-bottom:1px solid #E5DED3!important;
+  box-shadow:none!important;
+}
+body:not(.market) .topbar>.topbar-inner{
+  box-sizing:border-box!important;height:100%!important;min-height:0!important;
+  display:flex!important;align-items:center!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:not(.market) .topbar>.topbar-inner>.wordmark,
+body:not(.market) .topbar>.topbar-inner>#mainNav,
+body:not(.market) .topbar>.topbar-inner>.header-controls{
+  align-self:center!important;min-height:0!important;
+  border:0!important;box-shadow:none!important;
+}
+body:not(.market) .topbar>.topbar-inner>.wordmark,
+body:not(.market) .topbar>.topbar-inner>.header-controls{
+  background:transparent!important;background-color:transparent!important;
+  border-inline:0!important;
+}
+body:not(.market) .topbar>.topbar-inner>.wordmark::before,
+body:not(.market) .topbar>.topbar-inner>.wordmark::after,
+body:not(.market) .topbar>.topbar-inner>.header-controls::before,
+body:not(.market) .topbar>.topbar-inner>.header-controls::after{
+  content:none!important;display:none!important;
+}
+body:not(.market) .topbar .main-nav-links,
+body:not(.market) .topbar .nav-actions,
+body:not(.market) .topbar .header-controls{
+  display:flex!important;align-items:center!important;
+}
+body:not(.market) .topbar .main-nav-links>a,
+body:not(.market) .topbar .nav-actions>#signInLink,
+body:not(.market) .topbar .nav-actions>#signOutButton,
+body:not(.market) .topbar .nav-actions>.nav-cta,
+body:not(.market) .topbar .header-controls>.cart-trigger,
+body:not(.market) .topbar .header-controls>[data-theme-toggle]{
+  box-sizing:border-box!important;min-height:42px!important;height:42px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;vertical-align:middle!important;line-height:1!important;
+}
+body:not(.market) .topbar .nav-cta,
+body:not(.market) .topbar .nav-actions .nav-cta{
+  color:#FFFFFF!important;font-weight:600!important;
+}
+body:not(.market) .topbar .header-controls{
+  flex:0 0 auto!important;gap:10px!important;margin:0!important;padding:0!important;
+  height:100%!important;overflow:visible!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:not(.market) .topbar .header-controls>.cart-trigger{
+  background:transparent!important;border:1px solid transparent!important;
+  box-shadow:none!important;
+}
+body:not(.market) .topbar .header-controls>.cart-trigger .cart-glyph{
+  color:currentColor!important;stroke:currentColor!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar,
+body.theme-dark:not(.market) .topbar{
+  background:#101A26!important;background-color:#101A26!important;
+  border-bottom:1px solid #344252!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar>.topbar-inner,
+body.theme-dark:not(.market) .topbar>.topbar-inner{
+  background:transparent!important;background-color:transparent!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar .header-controls,
+body.theme-dark:not(.market) .topbar .header-controls{
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar .cart-trigger,
+body.theme-dark:not(.market) .topbar .cart-trigger{
+  color:#F4F1EA!important;background:transparent!important;
+  border-color:transparent!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar .cart-glyph,
+body.theme-dark:not(.market) .topbar .cart-glyph{
+  color:#F4F1EA!important;stroke:#F4F1EA!important;
+}
+html[data-theme="dark"] body:not(.market) .topbar .nav-cta,
+body.theme-dark:not(.market) .topbar .nav-cta{
+  color:#FFFFFF!important;font-weight:600!important;
+}
+@media(max-width:900px){
+  body:not(.market) .topbar{height:68px!important;min-height:68px!important}
+  body:not(.market) .topbar>.topbar-inner{height:68px!important;min-height:68px!important}
+}
+@media(max-width:600px){
+  body:not(.market) .topbar .header-controls{height:auto!important}
+}
