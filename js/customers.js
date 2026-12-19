@@ -41,7 +41,7 @@
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
     const visible = filtered.slice(start, start + pageSize);
-    if (rows) rows.innerHTML = visible.map(item => '<tr><td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span>'+esc(item.name)+'</span></td><td class="ctable__left">—</td><td class="ctable__left">'+esc(item.phone || "—")+'</td><td>'+item.orders+'</td><td>'+money(item.spent)+'</td><td><span class="badge badge--active">Active</span></td><td>'+(item.first ? esc(item.first.toLocaleDateString("en-PH")) : "—")+'</td><td>—</td></tr>').join("") || '<tr><td colspan="8" class="empty">No customer orders have been recorded yet.</td></tr>';
+    if (rows) rows.innerHTML = visible.map(item => '<tr><td class="ctable__left"><span class="person"><span class="avatar avatar--sm" aria-hidden="true">'+esc(initials(item.name))+'</span>'+esc(item.name)+'</span></td><td class="ctable__left">—</td><td class="ctable__left">'+esc(item.phone || "—")+'</td><td>'+item.orders+'</td><td>'+money(item.spent)+'</td><td><span class="badge badge--active">Active</span></td><td>'+(item.first ? esc((UI.formatDate ? UI.formatDate(item.first) : item.first.toLocaleDateString("en-PH"))) : "—")+'</td><td>—</td></tr>').join("") || '<tr><td colspan="8" class="empty">No customer orders have been recorded yet.</td></tr>';
     const total = document.getElementById("customerTotal");
     const showing = document.getElementById("customerShowing");
     if (total) total.textContent = String(filtered.length);
@@ -81,7 +81,7 @@
   const exportButton=document.getElementById("exportCustomers");
   if(exportButton)exportButton.addEventListener("click",()=>{
     build();
-    const lines=[["Customer","Phone","Total Orders","Total Spent PHP","First Order"].join(",")].concat(customers.map(item=>[item.name,item.phone,item.orders,item.spent.toFixed(2),item.first?item.first.toISOString():""].map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")));
+    const lines=[["Customer","Phone","Total Orders","Total Spent PHP","First Order"].join(",")].concat(customers.map(item=>[item.name,item.phone,item.orders,item.spent.toFixed(2),item.first?(UI.formatDateTime?UI.formatDateTime(item.first):item.first.toLocaleString("en-PH")):""].map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")));
     const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"}));
     const link=document.createElement("a");link.href=url;link.download="adili-customers.csv";link.click();URL.revokeObjectURL(url);
   });
