@@ -29,14 +29,6 @@
       !document.querySelector("body.market");
   }
 
-  function getPreferencesCard() {
-    return document.querySelector('.set-card[aria-label="Preferences"]');
-  }
-
-  function isSettingsPage() {
-    return isWorkspacePage() && !!getPreferencesCard();
-  }
-
   function updateButton(button) {
     var dark = root.dataset.theme !== "light";
     button.setAttribute("role", "switch");
@@ -73,27 +65,23 @@
     buttons.forEach(function (duplicate) { duplicate.remove(); });
 
     if (isWorkspacePage()) {
-      if (!isSettingsPage()) {
-        button.remove();
-        return;
+      var header = document.querySelector(".main > .topbar, main .topbar, .topbar");
+      if (!header) { button.remove(); return; }
+      var actions = header.querySelector(".topbar__actions, .topbar-actions, .header-actions");
+      if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "topbar__actions";
+        header.appendChild(actions);
       }
-      var preferences = getPreferencesCard();
-      var heading = preferences.querySelector(".set-head");
-      if (!heading) { button.remove(); return; }
-      var row = preferences.querySelector(".theme-preference-row");
-      if (!row) {
-        row = document.createElement("div");
-        row.className = "row-line theme-preference-row";
-        var label = document.createElement("span");
-        label.id = "themePreferenceLabel";
-        label.textContent = "Dark mode";
-        row.appendChild(label);
-        preferences.insertBefore(row, heading.nextSibling);
-      }
-      button.classList.add("theme-preference-switch");
-      button.setAttribute("aria-labelledby", "themePreferenceLabel");
-      if (button.parentElement !== row) row.appendChild(button);
-      updateButton(button);
+      button.className = "theme-toggle";
+      button.removeAttribute("role");
+      button.removeAttribute("aria-checked");
+      button.removeAttribute("aria-labelledby");
+      button.setAttribute("aria-label", "Toggle color theme");
+      button.innerHTML = root.dataset.theme === "light"
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
+      if (button.parentElement !== actions) actions.appendChild(button);
       return;
     }
 
@@ -101,14 +89,14 @@
     var customerHeader = document.querySelector(".topbar-inner");
     if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
     else if (customerHeader) customerHeader.appendChild(button);
-    else document.body.appendChild(button);
+    else button.remove();
     button.className = "theme-toggle";
     button.removeAttribute("role");
     button.removeAttribute("aria-checked");
     button.setAttribute("aria-label", "Toggle color theme");
     button.innerHTML = root.dataset.theme === "light"
       ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
+      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 1.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
   }
 
   applyTheme(readTheme());
