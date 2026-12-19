@@ -88,3 +88,124 @@ body:not(.market) .main{min-width:0;width:100%}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   ADILI — VISUAL DESIGN SYSTEM FINISH
+   Consistent hierarchy, surfaces, controls and spacing across
+   storefront and restaurant workspace. Theme-aware by design.
+   ========================================================= */
+:root{
+  --adili-radius-sm:10px;
+  --adili-radius-md:14px;
+  --adili-radius-lg:20px;
+  --adili-shadow-card:0 8px 28px rgba(24,22,18,.055);
+  --adili-shadow-hover:0 14px 34px rgba(24,22,18,.10);
+  --adili-focus:rgba(16,185,129,.32);
+}
+html,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{line-height:1.5;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.18}
+p{line-height:1.6}
+a{ text-underline-offset:3px }
+:where(.card,.panel,.table-card,.set-card,.stat-card,.metric-card,.kpi,.restaurant-card,.product-card,.market-panel,.activity-card){
+  border-radius:var(--adili-radius-md)!important;
+  box-shadow:var(--adili-shadow-card);
+  transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+:where(.restaurant-card,.product-card) img{display:block;max-width:100%;object-fit:cover}
+:where(.btn,.button,.btn-primary,.button-primary,.is-primary,button:not(.icon-btn):not(.burger):not(.mobile-menu)){
+  border-radius:11px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+:where(.btn,.button,.btn-primary,.button-primary,.is-primary):active{transform:translateY(1px)}
+:where(input,select,textarea){
+  border-radius:10px!important;
+  min-height:43px;
+  padding-inline:12px;
+  transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease;
+}
+textarea{padding-block:11px}
+:where(input,select,textarea):focus{
+  outline:0!important;
+  border-color:var(--accent-primary,#10B981)!important;
+  box-shadow:0 0 0 3px var(--adili-focus)!important;
+}
+:where(.table-wrap,.table-scroll,.table-responsive,.table-card,.orders-scroll){
+  border-radius:12px;
+}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(th){font-size:11px;letter-spacing:.055em;text-transform:uppercase;font-weight:750}
+:where(td,th){padding:12px 14px;vertical-align:middle}
+:where(tbody tr:last-child td){border-bottom:0}
+:where(.badge,.status,.status-badge,.pill,.chip){border-radius:999px}
+:where(.empty-state,.empty,.analytics-empty,.cust-empty){
+  padding:clamp(24px,4vw,44px) 18px;
+  text-align:center;
+}
+:where(.topbar,.topbar-inner){isolation:isolate}
+body:not(.market) .sidebar{
+  border-right:1px solid var(--border-subtle,#2E2923);
+}
+body:not(.market) .sidebar .brand{
+  letter-spacing:-.045em;
+  font-size:25px;
+}
+body:not(.market) .sidebar .nav a{
+  margin:2px 10px;
+  padding:11px 12px;
+  border:0;
+  border-radius:10px;
+  transition:background-color .16s ease,color .16s ease;
+}
+body:not(.market) .sidebar .nav a[aria-current="page"],
+body:not(.market) .sidebar .nav a.active{
+  box-shadow:inset 3px 0 0 var(--accent-primary,#10B981);
+}
+body:not(.market) .main>.topbar h1{font-size:clamp(26px,3vw,34px);font-weight:760}
+body:not(.market) .main .page-subtitle{max-width:760px}
+body:not(.market) .main .card__head{margin-bottom:16px}
+body:not(.market) .main .card__head h2{font-size:16px;font-weight:730}
+body:not(.market) .main .kpi{border:1px solid var(--border-subtle)!important}
+body:not(.market) .main .kpi__icon{border-radius:13px;width:44px;height:44px}
+body:not(.market) .main .kpi__value{font-size:clamp(22px,2vw,28px);letter-spacing:-.04em}
+body:not(.market) .main .kpi__label{font-weight:650}
+body:not(.market) .main .table-card,
+body:not(.market) .main .card{overflow:hidden}
+body:not(.market) .main .table-card .table-wrap,
+body:not(.market) .main .table-card .table-scroll{overflow-x:auto}
+body:not(.market) .burger{
+  border:1px solid var(--border-subtle)!important;
+  border-radius:11px!important;
+  background:var(--bg-surface)!important;
+  color:var(--text-primary)!important;
+}
+body:not(.market) .sidebar-drawer-head{display:flex;align-items:center;justify-content:space-between}
+body:not(.market) .sidebar-drawer-close{border-radius:10px}
+:where(.hero,.entry-hero){isolation:isolate}
+:where(.hero-content,.entry-hero-content){max-width:900px}
+:where(.hero h1,.entry-hero h1){letter-spacing:-.055em}
+:where(.search-panel,.search-form,.hero-search){
+  border-radius:16px;
+}
+:where(.quick-filters,.filter-chips){display:flex;flex-wrap:wrap;gap:8px}
+:where(.filter-chip,.quick-filter){border-radius:999px}
+:where(.section-head){gap:16px}
+:where(.restaurant-card,.product-card){overflow:hidden}
+:where(.restaurant-card:hover,.product-card:hover){box-shadow:var(--adili-shadow-hover);transform:translateY(-2px)}
+:where(.restaurant-info,.product-info){min-width:0}
+:where(.footer){line-height:1.6}
+@media(max-width:760px){
+  :where(.section-head){align-items:flex-start;flex-wrap:wrap}
+  :where(.section-head)>:last-child{max-width:100%}
+  :where(.btn,.button,.btn-primary,.button-primary){min-height:44px}
+  :where(.card,.panel,.table-card,.set-card){border-radius:13px!important}
+}
+@media(hover:none){
+  :where(.restaurant-card:hover,.product-card:hover){transform:none;box-shadow:var(--adili-shadow-card)}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.card,.panel,.btn,.button,.restaurant-card,.product-card){transition:none!important}
+}
