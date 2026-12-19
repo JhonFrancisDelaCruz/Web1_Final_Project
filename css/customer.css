@@ -118,3 +118,73 @@ body.theme-dark .market-table th { color:#c1cbd4; }
   .market-nav { flex-wrap:nowrap; }
   .market-actions { margin-left:auto; }
 }
+
+
+/* Whole-marketplace responsive audit: listing, details, cart and reservations. */
+body.market { min-width:320px; overflow-x:clip; }
+.market-header,.market-main,.market-hero,.market-search,.market-grid,
+.detail-body,.market-panel,.form-grid,.menu-item,.inline-actions { min-width:0; }
+.market-header { padding-inline:clamp(14px,4vw,64px); }
+.market-nav { min-width:0; }
+.market-main { width:min(1180px,calc(100% - clamp(28px,6vw,80px))); }
+.market-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.restaurant-card,.restaurant-info,.market-panel { min-width:0; }
+.restaurant-info h3,.market-title,.market-section-head h2 { overflow-wrap:anywhere; }
+.market-search { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto; }
+.market-search label,.market-search input,.market-search select { min-width:0; }
+.market-table-wrap,.market-table-scroll { width:100%; min-width:0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.market-table { min-width:620px; }
+@media(max-width:1100px) {
+  .market-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-body { grid-template-columns:minmax(0,1.3fr) minmax(240px,.8fr); gap:18px; }
+}
+@media(max-width:760px) {
+  .market-header { min-height:68px; height:auto; flex-wrap:wrap; gap:10px 16px; padding:12px 18px; }
+  .market-brand { font-size:25px; }
+  .market-nav { order:3; flex:1 0 100%; display:flex; flex-wrap:nowrap; gap:18px; overflow-x:auto; padding:5px 2px 8px; scrollbar-width:thin; }
+  .market-nav a { flex:0 0 auto; white-space:nowrap; }
+  .market-actions { margin-left:auto; flex-wrap:wrap; }
+  .market-main { width:calc(100% - 32px); padding:28px 0 56px; }
+  .market-hero { min-height:270px; padding:clamp(22px,5vw,38px); }
+  .market-search { grid-template-columns:minmax(0,1fr); gap:4px; }
+  .market-search label { padding:9px 12px; border-bottom:1px solid var(--market-line); }
+  .market-search label:last-of-type { border-bottom:0; }
+  .detail-body { grid-template-columns:minmax(0,1fr); }
+  .detail-hero { height:clamp(190px,42vw,280px); }
+  .market-section-head { align-items:flex-start; flex-direction:column; }
+  .market-section-head>* { max-width:100%; }
+  .form-grid { grid-template-columns:minmax(0,1fr); }
+  .form-field.full,.form-grid>.full { grid-column:1; }
+}
+@media(max-width:520px) {
+  .market-header { padding-inline:13px; }
+  .market-actions { gap:6px; }
+  .market-actions .market-link,.market-actions .market-button { padding:10px 12px; font-size:12px; }
+  .market-main { width:calc(100% - 24px); padding-top:22px; }
+  .market-hero { min-height:250px; border-radius:19px; }
+  .market-title { font-size:clamp(30px,9vw,40px); }
+  .market-grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .restaurant-photo { height:clamp(190px,58vw,245px); }
+  .restaurant-info { padding:15px; }
+  .restaurant-card-foot { gap:10px; flex-wrap:wrap; }
+  .market-panel { padding:16px; }
+  .menu-item { align-items:flex-start; }
+  .menu-item>div { min-width:0; }
+  .inline-actions>* { flex:1 1 100%; }
+  .market-toast { left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  .market-table { min-width:560px; }
+}
+@media(max-width:360px) {
+  .market-main { width:calc(100% - 20px); }
+  .market-brand { font-size:23px; }
+  .market-actions .market-link,.market-actions .market-button { padding:9px 10px; }
+  .market-panel { padding:13px; }
+}
+@media(orientation:landscape) and (max-height:520px) {
+  .market-header { position:relative; }
+  .market-hero { min-height:220px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .restaurant-card,.market-button,.market-link,.filter-chip { transition:none!important; }
+  .restaurant-card:hover,.market-button:hover { transform:none!important; }
+}

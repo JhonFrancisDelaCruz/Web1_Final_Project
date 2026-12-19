@@ -309,3 +309,85 @@ body.layout-compact .row,
 body.layout-compact .set-grid {
   gap: 10px;
 }
+
+
+/* =========================================================
+   WHOLE-SITE RESPONSIVE AUDIT — internal app pages
+   Loaded after page CSS so page-specific layouts are covered.
+   ========================================================= */
+:where(.layout,.main,.topbar,.topbar__actions,.card,.card__head,.table-card,
+  .chart-card,.stat-card,.kpi,.cust-layout,.cust-side,.messages-layout,
+  .msg-layout,.msg-grid,.msg-side,.msg-list,.msg-chat,.set-grid,.set-col,
+  .row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,
+  .insight-grid,.analytics-grid,.chart-grid,.pstats,.pstat,.cust-foot,
+  .profile-top,.profile-actions,.billing__row) { min-width:0; }
+:where(.layout,.main,.card,.table-card,.chart-card,.stat-card,.kpi,
+  .cust-layout,.cust-side,.messages-layout,.msg-layout,.set-grid,
+  .row,.insight-grid,.analytics-grid,.chart-grid,.pstats) { max-width:100%; }
+:where(.card__head,.table-head,.card-actions,.topbar__actions,
+  .cust-foot,.profile-actions,.billing__row) { flex-wrap:wrap; }
+:where(.chart,.chart-container,.chart-wrap,.canvas-wrap,canvas,svg) { max-width:100%; }
+:where(.table-scroll,.table-wrap,.orders-scroll,.data-table-wrap,
+  .table-card,.cust-table-card) { min-width:0; max-width:100%; }
+:where(.table-scroll,.table-wrap,.orders-scroll,.data-table-wrap) {
+  overflow-x:auto; overscroll-behavior-inline:contain; -webkit-overflow-scrolling:touch;
+}
+:where(.ptable,.ctable,.otable,.atable,.market-table) { min-width:640px; }
+.pstats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.cust-layout { grid-template-columns:minmax(0,2fr) minmax(260px,1fr); }
+.spend-list li { grid-template-columns:30px minmax(0,1fr) minmax(48px,72px) 58px; }
+@media (max-width:1200px) {
+  .pstats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cust-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:900px) {
+  .layout { grid-template-columns:minmax(0,1fr); }
+  .layout>.main { width:100%; padding:18px clamp(14px,3vw,28px) 32px; }
+  .cust-layout,.messages-layout,.msg-layout { grid-template-columns:minmax(0,1fr); }
+  .topbar { align-items:flex-start; }
+  .topbar__actions { justify-content:flex-start; }
+  .msg-grid { grid-template-columns:minmax(0,1fr); }
+  .msg-side,.msg-list,.msg-chat { min-width:0; max-width:100%; }
+  .msg-list { max-height:300px; overflow:auto; }
+}
+@media (max-width:700px) {
+  .layout>.main { gap:13px; padding:15px 14px 26px; }
+  .topbar { gap:10px; }
+  .topbar h1 { font-size:clamp(20px,5vw,27px); line-height:1.2; }
+  .topbar__actions { display:flex; width:100%; gap:7px; }
+  .topbar__actions>* { min-width:0; }
+  .row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,
+  .row--dash-primary,.row--dash-secondary,.insight-grid,.analytics-grid,.chart-grid,
+  .set-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .row>[class*="span-"],.row--a>.card,.row--b>.card,
+  .row--dash-primary>.card,.row--dash-secondary>.card { grid-column:1/-1!important; }
+  .kpis,.kpis--4,.kpis--5 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pstats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main .card,.set-card,.table-card { padding:15px!important; }
+  .card__head { align-items:flex-start; gap:9px; }
+  .search,.search--top { width:100%; max-width:100%; }
+  .search input { min-width:0; width:100%; }
+  .tabs { max-width:100%; overflow-x:auto; flex-wrap:nowrap; }
+  .tabs>* { flex:0 0 auto; }
+  .cust-foot { align-items:flex-start; }
+  .spend-list li { grid-template-columns:28px minmax(0,1fr) 58px; }
+  .spend-bar { display:none; }
+  .billing__row { align-items:flex-start; }
+}
+@media (max-width:440px) {
+  .layout>.main { padding-inline:11px; }
+  .kpis,.kpis--4,.kpis--5,.pstats { grid-template-columns:minmax(0,1fr); }
+  .topbar__actions>* { flex:1 1 auto; }
+  .kpi { grid-template-columns:42px minmax(0,1fr); padding:13px!important; }
+  .kpi__value,.pstat__value { font-size:clamp(19px,6vw,25px); }
+  .pager { gap:4px; }
+  .pager button { min-width:32px; min-height:36px; }
+  .profile-top { flex-wrap:wrap; }
+  .profile-actions { justify-content:flex-start; }
+}
+@media (hover:none) and (pointer:coarse) {
+  .pager button,.switch,.seg__btn,.lang__btn { min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
