@@ -17,7 +17,7 @@ const initialBookings=[];
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem("adili."+k))??f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem("adili."+k,JSON.stringify(v));return true}catch(e){return false}};
 const savedRestaurantListings=read("admin.restaurants",null);
-const mergeSavedRestaurants=saved=>{
+const mergeSavedRestaurants=(saved,{persist=true}={})=>{
   const merged=restaurants.map(seed=>{
     const stored=saved.find(item=>item&&item.slug===seed.slug);
     if(!stored)return seed;
@@ -36,7 +36,7 @@ const mergeSavedRestaurants=saved=>{
     }
   });
   restaurants.splice(0,restaurants.length,...merged);
-  save("admin.restaurants",restaurants);
+  if(persist) save("admin.restaurants",restaurants);
 };
 if(Array.isArray(savedRestaurantListings))mergeSavedRestaurants(savedRestaurantListings);
 else save("admin.restaurants",restaurants);
@@ -51,8 +51,9 @@ if(Array.isArray(ownerProducts)&&ownerProducts.length){
     save("admin.restaurants",restaurants);
   }
 }
-let cart=read("cart",[]),orders=read("orders",initialOrders),bookings=read("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
-let session=read("session",null),users=read("users",[]);
+const readArray=(key,fallback=[])=>{const value=read(key,fallback);return Array.isArray(value)?value:fallback.slice()};
+let cart=readArray("cart",[]),orders=readArray("orders",initialOrders),bookings=readArray("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
+let session=read("session",null),users=readArray("users",[]);
 restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
 let menuCategory="Popular",fulfillment="Delivery",payment="Cash on Delivery",role=(new URLSearchParams(location.search).get("role")==="partner"?"partner":"diner");
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -150,7 +151,7 @@ window.addEventListener("popstate",()=>{const query=new URLSearchParams(location
 window.addEventListener("storage",function(event){
   if(event.key==="adili.admin.restaurants"){
     const latest=read("admin.restaurants",[]);
-    if(Array.isArray(latest)) mergeSavedRestaurants(latest);
+    if(Array.isArray(latest)) mergeSavedRestaurants(latest,{persist:false});
     if(path()==="/"||path()==="/discover"||path()==="/restaurants"||path().startsWith("/restaurants/")) render();
   }
   if(event.key==="adili.orders"){orders=read("orders",[]);if(path()==="/activity")render();}
