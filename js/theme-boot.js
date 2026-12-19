@@ -91,9 +91,18 @@
 
     var cart = document.querySelector("#cartOpen");
     var customerHeader = document.querySelector(".topbar-inner");
+    var staticHeader = document.querySelector("header.topbar, .page-header, .site-header");
     if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
     else if (customerHeader) customerHeader.appendChild(button);
-    else button.remove();
+    else if (staticHeader) {
+      var staticActions = staticHeader.querySelector(".topbar__actions, .topbar-actions, .header-actions");
+      if (!staticActions) {
+        staticActions = document.createElement("div");
+        staticActions.className = "topbar__actions";
+        staticHeader.appendChild(staticActions);
+      }
+      staticActions.appendChild(button);
+    } else button.remove();
     button.className = "theme-toggle";
     button.removeAttribute("role");
     button.removeAttribute("aria-checked");
