@@ -74,7 +74,10 @@ table {
   }
 
   .topbar__actions .btn span {
-    display: none;
+    display: inline;
+  }
+  .topbar__actions .btn {
+    padding-inline: 12px;
   }
 
   .topbar__actions .btn {

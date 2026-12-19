@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Menu | Adili</title><link rel="stylesheet" href="../css/customer.css"><script src="../services/restaurant-service.js" defer></script><script src="../js/customer.js" defer></script></head><body class="market"><header class="market-header"><a class="market-brand" href="landingpage.html">adili.</a><nav class="market-nav"><a href="restaurants.html">Find Restaurants</a><a href="my-orders.html">My Orders</a><a href="my-reservations.html">My Reservations</a></nav><div class="market-actions"><a class="market-link" href="cart.html">Cart <span class="market-cart-count" data-cart-count>0</span></a></div></header><main class="market-main" id="restaurantDetail"><div class="market-empty">Restaurant not found. <a href="restaurants.html">Browse restaurants</a>.</div></main><footer class="market-footer">Adili · Discover and order from local restaurants</footer><div id="marketToast" class="market-toast" hidden></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View restaurant details, explore the menu, add items to your cart, or reserve a table on Adili.">
+  <meta name="theme-color" content="#263b50">
+  <title>Restaurant Menu | Adili</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="../js/theme-boot.js"></script>
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/ui-polish.css">
+  <script src="../services/restaurant-service.js" defer></script>
+  <script src="../js/customer.js" defer></script>
+</head>
+<body class="market">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header class="market-header">
+    <a class="market-brand" href="landingpage.html" aria-label="Adili home">adili.</a>
+    <nav class="market-nav" aria-label="Marketplace navigation">
+      <a class="active" href="restaurants.html">Find Restaurants</a>
+      <a href="my-orders.html">My Orders</a>
+      <a href="my-reservations.html">My Reservations</a>
+    </nav>
+    <div class="market-actions">
+      <a class="market-link" href="cart.html" aria-label="Open cart">Cart <span class="market-cart-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="market-main" id="mainContent">
+    <div id="restaurantDetail">
+      <div class="market-empty">Loading restaurant details?</div>
+    </div>
+  </main>
+
+  <footer class="market-footer">Adili ? Discover and order from local restaurants</footer>
+  <div id="marketToast" class="market-toast" hidden aria-live="polite"></div>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adili dashboard overview for monitoring sales, orders, and restaurant activity (demo).">
     <title>Dashboard | Adili</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +15,10 @@
   <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/grid-advanced.css">
   <script src="../js/theme-boot.js"></script>
+  <link rel="stylesheet" href="../css/ui-polish.css">
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="layout">
 
     <!-- ================= SIDEBAR ================= -->
@@ -33,326 +36,246 @@
             <a href="messages.html">Messages</a>
         </nav>
 
-        <nav class="nav nav--bottom" aria-label="Account">
+        <nav class="nav nav--bottom" aria-label="Secondary">
             <a href="settings.html">Settings</a>
-            <a href="login.html" id="logoutLink">Logout</a>
+            <a href="login.html" id="logoutLink" data-logout-link>Log out</a>
         </nav>
     </aside>
 
     <!-- ================= MAIN ================= -->
-    <main class="main">
+    <main class="main" id="mainContent">
 
-        <!-- Top bar -->
+        <!-- ================= TOP BAR ================= -->
         <header class="topbar">
-            <h1>Dashboard</h1>
+            <div>
+                <p class="market-eyebrow">Admin workspace</p>
+                <h1>Dashboard</h1>
+                <p class="page-subtitle">A quick overview of your restaurant activity, orders, and performance. This admin area uses demo data.</p>
+            </div>
 
             <div class="topbar__actions">
-                                <div class="date-range" data-date-range>
-                    <button class="date-range__btn" type="button" aria-expanded="false" aria-haspopup="dialog">
-                        <span data-date-label>May 1, 2024 - May 31, 2024</span>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="date-range" id="dateRange">
+                    <button class="date-range__btn" id="dateRangeBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="dateRangePanel">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span id="dateRangeLabel">Apr 1, 2026 - Apr 12, 2026</span>
+                        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
                     </button>
-                    <div class="date-range__panel" hidden role="dialog" aria-label="Choose date range">
-                        <label>From</label>
-                        <input  type="date" data-date-from value="2024-05-01">
-                        <label>To</label>
-                        <input  type="date" data-date-to value="2024-05-31">
-                        <div class="date-range__actions">
-                            <button type="button" data-date-cancel>Cancel</button>
-                            <button type="button" class="is-primary" data-date-apply>Apply</button>
-                        </div>
-                    </div>
-                </div>
-<button class="btn" id="exportBtn" type="button" data-export>
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                    <span>Export Report</span>
-                </button>
 
-                                <div class="notif" data-notif>
-                    <button class="btn btn--icon" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true" data-notif-btn>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                    </button>
-                    <div class="notif__panel" hidden role="menu" aria-label="Notifications">
-                        <p class="notif__title">Notifications</p>
-                        <div data-notif-list>
-                            <div class="notif__item">New order received <small>2 min ago</small></div>
-                            <div class="notif__item">Customer review posted <small>1 hour ago</small></div>
-                            <div class="notif__item">Inventory low: Iced Coffee <small>Yesterday</small></div>
+                    <div class="date-range__panel" id="dateRangePanel" role="dialog" aria-label="Choose a date range">
+                        <div class="date-range__fields">
+                            <label class="date-range__field">
+                                <span>From</span>
+                                <input id="dateFrom" type="date" value="2026-04-01">
+                            </label>
+                            <label class="date-range__field">
+                                <span>To</span>
+                                <input id="dateTo" type="date" value="2026-04-12">
+                            </label>
+                        </div>
+                        <p class="date-range__error" id="dateRangeError" aria-live="polite"></p>
+                        <div class="date-range__actions">
+                            <button class="date-range__apply" id="dateRangeCancel" type="button">Cancel</button>
+                            <button class="date-range__apply date-range__apply--primary" id="dateRangeApply" type="button">Apply</button>
                         </div>
                     </div>
                 </div>
+
+                <button class="btn" id="btnExport" type="button" aria-label="Export dashboard report">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Export report</span>
+                </button>
             </div>
         </header>
 
-        <!-- ============ KPI CARDS ============ -->
-        <section class="kpis" aria-label="Key numbers">
-
-            <article class="card kpi" style="--accent:#2e9e44">
-                <span class="kpi__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+        <!-- ================= STAT CARDS ================= -->
+        <section class="kpis kpis--4" aria-label="Key statistics">
+            <article class="kpi">
+                <span class="kpi__icon" style="--accent:#4CAF50;">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    </svg>
                 </span>
                 <div class="kpi__meta">
-                    <p class="kpi__label">Total Revenue</p>
-                    <p class="kpi__value">$12,450</p>
-                    <p class="kpi__delta"><b>&uarr; 18.5%</b> vs last month</p>
+                    <p class="kpi__label">Total Sales</p>
+                    <p class="kpi__value">?8,250</p>
+                    <p class="kpi__delta"><b class="positive">+1.20%</b> from last week</p>
                 </div>
             </article>
 
-            <article class="card kpi" style="--accent:#d9822b">
-                <span class="kpi__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <article class="kpi">
+                <span class="kpi__icon" style="--accent:#7C6AE6;">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
                 </span>
                 <div class="kpi__meta">
                     <p class="kpi__label">Total Orders</p>
-                    <p class="kpi__value">1,045</p>
-                    <p class="kpi__delta"><b>&uarr; 15.2%</b> vs last month</p>
+                    <p class="kpi__value">1,320</p>
+                    <p class="kpi__delta"><b class="positive">+0.90%</b> from last week</p>
                 </div>
             </article>
 
-            <article class="card kpi" style="--accent:#2f7de1">
-                <span class="kpi__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            <article class="kpi">
+                <span class="kpi__icon" style="--accent:#E8A838;">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
                 </span>
                 <div class="kpi__meta">
                     <p class="kpi__label">New Customers</p>
-                    <p class="kpi__value">320</p>
-                    <p class="kpi__delta"><b>&uarr; 12.4%</b> vs last month</p>
+                    <p class="kpi__value">402</p>
+                    <p class="kpi__delta"><b class="positive">+4.30%</b> from last week</p>
                 </div>
             </article>
 
-            <article class="card kpi" style="--accent:#7b2fd9">
-                <span class="kpi__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <article class="kpi">
+                <span class="kpi__icon" style="--accent:#4A90D9;">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
                 </span>
                 <div class="kpi__meta">
-                    <p class="kpi__label">Growth Rate</p>
-                    <p class="kpi__value">18.2%</p>
-                    <p class="kpi__delta"><b>&uarr; 5.7%</b> vs last month</p>
+                    <p class="kpi__label">Total Customers</p>
+                    <p class="kpi__value">5,210</p>
+                    <p class="kpi__delta"><b class="positive">+2.10%</b> from last week</p>
                 </div>
             </article>
-
-            <article class="card kpi" style="--accent:#e0a100">
-                <span class="kpi__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                <div class="kpi__meta">
-                    <p class="kpi__label">Avg. Rating</p>
-                    <p class="kpi__value">4.2 / 5</p>
-                    <p class="kpi__delta"><b>&uarr; 2.1%</b> vs last month</p>
-                </div>
-            </article>
-
         </section>
 
-        <!-- ============ ROW A: Sales / Revenue by Category / Recent Orders ============ -->
-        <div class="row row--dash-primary row--a">
+        <!-- ================= ROW A: REVENUE / CATEGORIES / RECENT ORDERS ================= -->
+        <section class="row row--a" aria-label="Revenue, categories, and recent orders">
 
-            <section class="card">
+            <article class="card">
                 <div class="card__head">
-                    <h2>Sales Overview</h2>
-                    <select class="pill-select" id="salesPeriod" aria-label="Sales period">
-                        <option value="daily">Daily</option>
-                        <option value="weekly">Weekly</option>
+                    <div>
+                        <h2>Revenue</h2>
+                        <p class="card-note">Estimated revenue for the selected period.</p>
+                    </div>
+                    <label class="sr-only" for="revenueRange">Revenue range</label>
+                    <select class="pill-select" id="revenueRange">
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
                     </select>
                 </div>
-                <div class="chart" id="salesChart"></div>
-            </section>
+                <div class="chart" id="revenueChart" aria-label="Revenue line chart"></div>
+            </article>
 
-            <section class="card">
+            <article class="card">
                 <div class="card__head">
-                    <h2>Revenue by Category</h2>
+                    <div>
+                        <h2>Sales by Category</h2>
+                        <p class="card-note">How orders are distributed by menu type.</p>
+                    </div>
                 </div>
-                <div class="donut-wrap">
-                    <svg class="donut" viewBox="0 0 140 140" role="img"
-                         aria-label="Donut chart of revenue by category"
-                         data-legend="revenueLegend" data-center-label="Total" data-center-value="$12,450"></svg>
 
-                    <!-- The donut is drawn from data-value + --dot in this list -->
-                    <ul class="legend" id="revenueLegend">
-                        <li style="--dot:#7b2fd9" data-value="4500"><span class="legend__name">Takoyaki</span><span>$4,500 (36%)</span></li>
-                        <li style="--dot:#ee8a55" data-value="3200"><span class="legend__name">Burgers</span><span>$3,200 (25%)</span></li>
-                        <li style="--dot:#3ddc3d" data-value="2100"><span class="legend__name">Drinks</span><span>$2,100 (17%)</span></li>
-                        <li style="--dot:#e0457b" data-value="1850"><span class="legend__name">Donuts</span><span>$1,850 (15%)</span></li>
-                        <li style="--dot:#3a0ff0" data-value="800"><span class="legend__name">Others</span><span>$800 (6%)</span></li>
+                <div class="donut-wrap">
+                    <svg class="donut" id="categoryDonut" viewBox="0 0 42 42" aria-label="Sales by category donut chart"></svg>
+
+                    <ul class="legend">
+                        <li><span class="dot" style="--dot:#7C6AE6"></span>Drinks</li>
+                        <li><span class="dot" style="--dot:#4A90D9"></span>Desserts</li>
+                        <li><span class="dot" style="--dot:#4CAF50"></span>Fast Food</li>
+                        <li><span class="dot" style="--dot:#E8A838"></span>Main Course</li>
                     </ul>
                 </div>
-            </section>
+            </article>
 
-            <section class="card">
+            <article class="card">
                 <div class="card__head">
-                    <h2>Recent Orders</h2>
-                    <a class="view-all" href="#">View All</a>
+                    <div>
+                        <h2>Recent Orders</h2>
+                        <p class="card-note">Latest demo customer orders.</p>
+                    </div>
                 </div>
-                <ul class="order-list">
-                    <li>
-                        <span class="thumb" style="--tint:#fbe0c0" aria-hidden="true">🐙</span>
-                        <span class="order-info"><strong>#1058</strong><small>Takoyaki</small></span>
-                        <span class="badge badge--delivered">Delivered</span>
-                        <span class="price">$42.00</span>
-                    </li>
-                    <li>
-                        <span class="thumb" style="--tint:#f7d4b0" aria-hidden="true">🍔</span>
-                        <span class="order-info"><strong>#1057</strong><small>Cheeseburger</small></span>
-                        <span class="badge badge--preparing">Preparing</span>
-                        <span class="price">$58.00</span>
-                    </li>
-                    <li>
-                        <span class="thumb" style="--tint:#d9d2cb" aria-hidden="true">🥤</span>
-                        <span class="order-info"><strong>#1056</strong><small>Iced Coffee</small></span>
-                        <span class="badge badge--delivered">Delivered</span>
-                        <span class="price">$22.00</span>
-                    </li>
-                    <li>
-                        <span class="thumb" style="--tint:#f3d9e4" aria-hidden="true">🍩</span>
-                        <span class="order-info"><strong>#1055</strong><small>Donuts</small></span>
-                        <span class="badge badge--pending">Pending</span>
-                        <span class="price">$36.00</span>
-                    </li>
-                    <li>
-                        <span class="thumb" style="--tint:#fde7b8" aria-hidden="true">🧋</span>
-                        <span class="order-info"><strong>#1054</strong><small>Milk Tea</small></span>
-                        <span class="badge badge--completed">Completed</span>
-                        <span class="price">$18.00</span>
-                    </li>
-                </ul>
-            </section>
+                <ul class="order-list" id="recentOrders"></ul>
+            </article>
+        </section>
 
-        </div>
+        <!-- ================= ROW B: BEST SELLING / GROWTH / SALES BY STATE ================= -->
+        <section class="row row--b" aria-label="Best selling, customer growth, and sales by state">
 
-        <!-- ============ ROW B: Top Products / Order Status / Earnings / Customers / Low Stock ============ -->
-        <div class="row row--dash-secondary row--b">
-
-            <section class="card">
+            <article class="card">
                 <div class="card__head">
-                    <h2>Top Selling Products</h2>
-                    <a class="view-all" href="#">View All</a>
+                    <div>
+                        <h2>Best Selling Items</h2>
+                        <p class="card-note">Top menu items by orders.</p>
+                    </div>
+                    <label class="sr-only" for="bestSellingRange">Best selling range</label>
+                    <select class="pill-select" id="bestSellingRange">
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
                 </div>
-                <ol class="rank-list">
-                    <li>
-                        <span class="rank">1</span>
-                        <span class="thumb" style="--tint:#fbe0c0" aria-hidden="true">🐙</span>
-                        <span class="rank-info"><strong>Takoyaki</strong><small>320 Sales</small></span>
-                        <span class="price">$4,500</span>
-                    </li>
-                    <li>
-                        <span class="rank">2</span>
-                        <span class="thumb" style="--tint:#f7d4b0" aria-hidden="true">🍔</span>
-                        <span class="rank-info"><strong>Cheeseburger</strong><small>280 Sales</small></span>
-                        <span class="price">$3,200</span>
-                    </li>
-                    <li>
-                        <span class="rank">3</span>
-                        <span class="thumb" style="--tint:#f3d9e4" aria-hidden="true">🍩</span>
-                        <span class="rank-info"><strong>Donuts</strong><small>245 Sales</small></span>
-                        <span class="price">$2,850</span>
-                    </li>
-                    <li>
-                        <span class="rank">4</span>
-                        <span class="thumb" style="--tint:#d9d2cb" aria-hidden="true">🥤</span>
-                        <span class="rank-info"><strong>Iced Coffee</strong><small>210 Sales</small></span>
-                        <span class="price">$2,100</span>
-                    </li>
-                    <li>
-                        <span class="rank">5</span>
-                        <span class="thumb" style="--tint:#fde7b8" aria-hidden="true">🧋</span>
-                        <span class="rank-info"><strong>Milk Tea</strong><small>190 Sales</small></span>
-                        <span class="price">$1,900</span>
-                    </li>
-                </ol>
-            </section>
+                <ul class="rank-list" id="bestSelling"></ul>
+            </article>
 
-            <section class="card">
+            <article class="card">
                 <div class="card__head">
-                    <h2>Orders by Status</h2>
+                    <div>
+                        <h2>Customer Growth</h2>
+                        <p class="card-note">New vs returning customer trend.</p>
+                    </div>
+                    <label class="sr-only" for="growthRange">Customer growth range</label>
+                    <select class="pill-select" id="growthRange">
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
                 </div>
+                <div class="chart" id="growthChart" aria-label="Customer growth line chart"></div>
+            </article>
+
+            <article class="card card--customers">
+                <div class="card__head">
+                    <div>
+                        <h2>Sales by Location</h2>
+                        <p class="card-note">Sample location distribution for demo reporting.</p>
+                    </div>
+                    <label class="sr-only" for="stateRange">Sales by location range</label>
+                    <select class="pill-select" id="stateRange">
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+
                 <div class="donut-wrap">
-                    <svg class="donut" viewBox="0 0 140 140" role="img"
-                         aria-label="Donut chart of orders by status"
-                         data-legend="statusLegend" data-center-label="Total" data-center-value="1,245"></svg>
+                    <svg class="donut" id="stateDonut" viewBox="0 0 42 42" aria-label="Sales by location donut chart"></svg>
 
-                    <ul class="legend" id="statusLegend">
-                        <li style="--dot:#3bb54a" data-value="680"><span class="legend__name">Delivered</span><span>680 (54.6%)</span></li>
-                        <li style="--dot:#ff8a1f" data-value="230"><span class="legend__name">Preparing</span><span>230 (18.5%)</span></li>
-                        <li style="--dot:#ffc61a" data-value="210"><span class="legend__name">Pending</span><span>210 (16.9%)</span></li>
-                        <li style="--dot:#f5628a" data-value="125"><span class="legend__name">Canceled</span><span>125 (10.0%)</span></li>
+                    <ul class="legend">
+                        <li><span class="dot" style="--dot:#111111"></span>Davao City</li>
+                        <li><span class="dot" style="--dot:#7C6AE6"></span>Cebu</li>
+                        <li><span class="dot" style="--dot:#D9D9D9"></span>Manila</li>
+                        <li><span class="dot" style="--dot:#E8A838"></span>Other Areas</li>
                     </ul>
                 </div>
-            </section>
-
-            <section class="card">
-                <div class="card__head">
-                    <h2>Earning Overview</h2>
-                    <span class="pill-static">Monthly</span>
-                </div>
-                <div class="chart" id="earningChart" data-bar-chart
-                     data-labels="Jan,Feb,Mar,Apr,May,Jun"
-                     data-values="120,170,225,265,305,380"
-                     data-label="Bar chart of monthly earnings from January to June"></div>
-            </section>
-
-            <section class="card card--customers">
-                <div class="card__head">
-                    <h2>Top Customers</h2>
-                </div>
-                <ul class="customers">
-                    <li class="customer">
-                        <span class="avatar" aria-hidden="true">SL</span>
-                        <span><strong>Sarah Lee</strong><small>25 Orders</small><small>$420.00</small></span>
-                    </li>
-                    <li class="customer">
-                        <span class="avatar" aria-hidden="true">MC</span>
-                        <span><strong>Michael Cruz</strong><small>18 Orders</small><small>$312.00</small></span>
-                    </li>
-                    <li class="customer">
-                        <span class="avatar" aria-hidden="true">AS</span>
-                        <span><strong>Angela Smith</strong><small>12 Orders</small><small>$198.00</small></span>
-                    </li>
-                    <li class="customer">
-                        <span class="avatar" aria-hidden="true">KS</span>
-                        <span><strong>Kevin Santos</strong><small>10 Orders</small><small>$175.00</small></span>
-                    </li>
-                    <li class="customer">
-                        <span class="avatar" aria-hidden="true">NR</span>
-                        <span><strong>Nicole Reyes</strong><small>8 Orders</small><small>$162.00</small></span>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="card">
-                <div class="card__head">
-                    <h2>Low Stock Alerts</h2>
-                    <a class="view-all" href="#">View All</a>
-                </div>
-                <ul class="stock-list">
-                    <li>
-                        <span class="thumb thumb--sm" style="--tint:#fbe0c0" aria-hidden="true">🐙</span>
-                        <span>Takoyaki</span>
-                        <span class="low">Only 8 left in stock</span>
-                    </li>
-                    <li>
-                        <span class="thumb thumb--sm" style="--tint:#f7d4b0" aria-hidden="true">🍔</span>
-                        <span>Cheeseburger</span>
-                        <span class="low">Only 5 left in stock</span>
-                    </li>
-                    <li>
-                        <span class="thumb thumb--sm" style="--tint:#d9d2cb" aria-hidden="true">🥤</span>
-                        <span>Iced Coffee</span>
-                        <span class="low">Only 7 left in stock</span>
-                    </li>
-                </ul>
-            </section>
-
-        </div>
+            </article>
+        </section>
 
     </main>
 </div>
 
-<script src="../js/i18n.js"></script>
-<script src="../js/demo-app.js"></script>
-<script src="../js/topbar.js"></script>
-<script src="../js/nav.js"></script>
-<script src="../js/auth-guard.js"></script>
-<script src="../js/charts.js"></script>
-<script src="../js/logout.js"></script>
+<script src="../js/chart-tooltip.js"></script>
+<script src="../js/dashboard.js"></script>
+  <script src="../js/demo-app.js"></script>
 </body>
 </html>
