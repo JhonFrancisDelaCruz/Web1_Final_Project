@@ -78,3 +78,43 @@ body.theme-dark .market-search input,body.theme-dark .market-search select { col
 body.theme-dark .market-link { background:#354657; color:#f2f0eb!important; }
 body.theme-dark .market-button { background:#c3a46c; color:#182536; }
 body.theme-dark .market-empty { border-color:#435364; color:#b2bdc8; }
+
+
+
+/* Luxury marketplace system — coordinated with Adili navy and antique gold */
+body.market { --market-bg:#f7f4ed; --market-card:#fffdf8; --market-ink:#273544; --market-muted:#71808d; --market-line:#e7e0d3; --market-green:#20384e; --market-soft:#eee6d6; --market-shadow:0 14px 38px rgba(23,38,56,.075); }
+body.market { background:var(--market-bg); color:var(--market-ink); }
+.market-header { min-height:76px; height:auto; padding:12px clamp(16px,5vw,72px); gap:clamp(14px,2.5vw,34px); background:rgba(255,253,248,.94); border-color:var(--market-line); }
+.market-brand { color:#20384e!important; letter-spacing:-.035em; }
+.market-nav { flex-wrap:wrap; }
+.market-nav a:hover,.market-nav a.active { color:#967747; }
+.market-button { background:linear-gradient(120deg,#263f56,#172638); border-radius:10px; }
+.market-link { background:#eee6d6; color:#263f56!important; border-radius:10px; }
+.market-main { padding-top:clamp(28px,4vw,52px); }
+.market-hero { border:1px solid rgba(255,255,255,.14); box-shadow:0 24px 58px rgba(23,38,56,.17); }
+.market-section-head h2 { color:#20384e; }
+.restaurant-card,.market-panel { border-radius:20px; border-color:var(--market-line); box-shadow:var(--market-shadow); }
+.restaurant-card:hover { border-color:rgba(185,154,98,.7); }
+.restaurant-info h3 { color:#20384e; }
+.filter-chip.active { background:#20384e; border-color:#20384e; }
+.market-button:focus-visible,.market-link:focus-visible,.filter-chip:focus-visible { outline:3px solid rgba(185,154,98,.55); outline-offset:3px; }
+body.theme-dark.market { --market-bg:#101a26; --market-card:#1b2a39; --market-ink:#f4f0e7; --market-muted:#b8c2ca; --market-line:#3a4a59; --market-soft:#2b3b4b; }
+body.theme-dark .market-header { background:rgba(16,26,38,.96); border-color:#3a4a59; }
+body.theme-dark .market-brand, body.theme-dark .market-title, body.theme-dark .market-section-head h2,
+body.theme-dark .restaurant-info h3 { color:#f4f0e7!important; }
+body.theme-dark .market-button { background:linear-gradient(120deg,#ddc99e,#b99a62); color:#172638; }
+body.theme-dark .market-link { background:#304254; color:#f4f0e7!important; }
+body.theme-dark .market-search { background:#1b2a39; border-color:#3a4a59; }
+body.theme-dark .market-search input, body.theme-dark .market-search select { color:#f4f0e7; }
+body.theme-dark .market-panel, body.theme-dark .restaurant-card { background:#1b2a39; border-color:#3a4a59; }
+body.theme-dark .filter-chip { background:#1b2a39; color:#e6e1d7; border-color:#46596b; }
+body.theme-dark .filter-chip.active { background:#ddc99e; color:#172638; border-color:#ddc99e; }
+body.theme-dark .form-field { color:#d6dce0; }
+body.theme-dark .form-field input, body.theme-dark .form-field select, body.theme-dark .form-field textarea { background:#142130; color:#f4f0e7; border-color:#46596b; }
+body.theme-dark .market-table th, body.theme-dark .market-table td { border-color:#3a4a59; }
+body.theme-dark .market-table th { color:#c1cbd4; }
+@media(max-width:680px) {
+  .market-header { align-items:center; }
+  .market-nav { flex-wrap:nowrap; }
+  .market-actions { margin-left:auto; }
+}
