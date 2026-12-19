@@ -768,3 +768,51 @@ body :is(a, button, input, select, textarea, summary) {
 :where(.card,.panel,.table-card,.set-card,.stat-card,.kpi-card,.metric-card,.category-card,.category-item,.customer-card,.customer-panel){border-radius:16px;transition:box-shadow .24s ease,border-color .24s ease}
 @media(max-width:760px){.main{min-width:0;padding:16px 14px 24px}.topbar{align-items:flex-start;gap:12px}.topbar__actions{width:100%}.table-scroll,.table-wrap{max-width:100%;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){:where(button,.button,[role="button"],input,select,textarea,.card,.panel){transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* ADILI SYSTEM — final responsive guardrails across admin pages */
+html { width:100%; overflow-x:clip; scroll-padding-top:80px; }
+body { min-width:320px; max-width:100%; overflow-x:clip; }
+.layout, .main, .sidebar, .topbar, .topbar > *, .topbar__actions,
+.main > *, .card, .card__head, .kpi, .kpi__meta, .table-card,
+.set-card, .analytics-grid, .msg-grid, .cust-layout { min-width:0; }
+.main { width:100%; }
+.main :is(input,select,textarea,button) { max-width:100%; }
+.main :is(input,select,textarea) { min-width:0; }
+.main :is(.table-wrap,.table-scroll,.table-card) { max-width:100%; }
+.main :is(.table-wrap,.table-scroll) { overflow-x:auto; overscroll-behavior-inline:contain; -webkit-overflow-scrolling:touch; }
+.main table { width:100%; }
+.main img, .main svg, .main canvas { max-width:100%; }
+.main .topbar__actions { flex-wrap:wrap; }
+.main .card__head { gap:12px; }
+.main :is(.row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--cats,.row--dash-primary,.row--dash-secondary,.analytics-grid,.set-grid,.msg-grid,.cust-layout) > * { min-width:0; }
+@media (max-width:860px) {
+  .layout { grid-template-columns:minmax(0,1fr) !important; }
+  .sidebar { z-index:100; max-width:min(290px,86vw); overflow-y:auto; overscroll-behavior:contain; }
+  .main { padding:18px clamp(12px,3vw,22px) 30px !important; }
+  .topbar { align-items:flex-start; flex-wrap:wrap; gap:14px; }
+  .topbar__actions { width:100%; justify-content:flex-start; }
+  .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--cats,.row--dash-primary,.row--dash-secondary,.analytics-grid,.msg-grid,.cust-layout) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .main :is(.kpis,.kpis--4) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width:640px) {
+  .main { padding:14px 12px 26px !important; }
+  .topbar h1 { font-size:clamp(20px,6vw,26px) !important; }
+  .topbar__actions { gap:8px; }
+  .topbar__actions > * { min-width:0; }
+  .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--cats,.row--dash-primary,.row--dash-secondary,.analytics-grid,.msg-grid,.cust-layout) { grid-template-columns:minmax(0,1fr) !important; }
+  .main :is(.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--cats,.row--dash-primary,.row--dash-secondary,.analytics-grid,.msg-grid,.cust-layout) > * { grid-column:auto !important; }
+  .main :is(.kpis,.kpis--4) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .main :is(.card,.table-card,.set-card) { padding:14px !important; }
+  .main .card__head { align-items:flex-start; flex-wrap:wrap; }
+  .main .search, .main .search input { width:100%; min-width:0; }
+  .main table { min-width:520px; }
+  .main :is(.tabs,.nav:not(.nav--bottom)) { max-width:100%; overflow-x:auto; }
+}
+@media (max-width:380px) {
+  .main :is(.kpis,.kpis--4) { grid-template-columns:minmax(0,1fr) !important; }
+  .main { padding-inline:10px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
