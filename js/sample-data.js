@@ -77,8 +77,9 @@ if(!Array.isArray(oldProducts)||!oldProducts.length)write('products',dishes);
 else {
 const merged=mergeBy(oldProducts,dishes,'name');
 const byName=new Map(dishes.map(item=>[item.name.toLowerCase(),item]));
-merged.forEach(item=>{const seed=byName.get(String(item&&item.name||'').toLowerCase());if(seed){if(!item.image)item.image=seed.image;if(!item.imageId)item.imageId=seed.imageId;if(!item.emoji)item.emoji=seed.emoji;}});
-if(merged.length!==oldProducts.length||merged.some((item,index)=>item!==oldProducts[index]))write('products',merged);
+let enriched=false;
+merged.forEach(item=>{const seed=byName.get(String(item&&item.name||'').toLowerCase());if(seed){if(!item.image){item.image=seed.image;enriched=true;}if(!item.imageId){item.imageId=seed.imageId;enriched=true;}if(!item.emoji){item.emoji=seed.emoji;enriched=true;}}});
+if(merged.length!==oldProducts.length||enriched)write('products',merged);
 }
 const oldCategories=read('categories');
 if(!Array.isArray(oldCategories)||!oldCategories.length)write('categories',categories);
