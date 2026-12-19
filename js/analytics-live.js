@@ -7,4 +7,55 @@ if(salesRows){
  const keys=Array.from(groups.keys()).sort().reverse().slice(0,10);
  salesRows.innerHTML=keys.length?keys.map(key=>{const item=groups.get(key),date=new Date(key+'T12:00:00'),label=new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Manila'}).format(date);return '<tr><td>'+esc(label)+'</td><td>'+item.count+'</td><td>'+money(item.revenue)+'</td><td>'+money(item.revenue/item.count)+'</td></tr>';}).join(''):'<tr><td colspan="4" class="empty">No dated sales have been recorded yet.</td></tr>';
 }
+
+/* Match the initial date control to the saved order dates unless the user chose a range. */
+const dateWrap=document.querySelector('[data-date-range]');
+if(dateWrap){
+ const dateLabel=dateWrap.querySelector('[data-date-label]');
+ const dateFrom=dateWrap.querySelector('[data-date-from]');
+ const dateTo=dateWrap.querySelector('[data-date-to]');
+ let savedRange=null;
+ try{savedRange=JSON.parse(localStorage.getItem('adili.demo.dateRange')||'null')}catch(e){}
+ const validDates=all.map(o=>new Date(o.date||'')).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>a-b);
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ if(savedRange&&savedRange.from&&savedRange.to){
+   if(dateFrom)dateFrom.value=savedRange.from;
+   if(dateTo)dateTo.value=savedRange.to;
+ }else if(validDates.length){
+   const first=validDates[0],last=validDates[validDates.length-1];
+   if(dateFrom)dateFrom.value=iso(first);
+   if(dateTo)dateTo.value=iso(last);
+   if(dateLabel)dateLabel.textContent=first.getFullYear()===last.getFullYear()&&first.getMonth()===last.getMonth()
+     ?first.toLocaleDateString('en-US',{month:'short',year:'numeric'})
+     :fmt(first)+' – '+fmt(last);
+ }else{
+   const today=new Date(),start=new Date(today);
+   start.setDate(today.getDate()-29);
+   if(dateFrom)dateFrom.value=iso(start);
+   if(dateTo)dateTo.value=iso(today);
+   if(dateLabel)dateLabel.textContent='Last 30 days';
+ }
+}
+/* Analytics has a page-local theme action; the Settings-only workspace control stays unchanged. */
+const analyticsThemeButton=document.querySelector('[data-analytics-theme-button]');
+if(analyticsThemeButton){
+ const themeLabel=analyticsThemeButton.querySelector('[data-analytics-theme-label]');
+ const refreshThemeLabel=()=>{
+   const light=document.documentElement.dataset.theme==='light';
+   if(themeLabel)themeLabel.textContent=light?'Dark':'Light';
+   analyticsThemeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+ };
+ refreshThemeLabel();
+ analyticsThemeButton.addEventListener('click',()=>{
+   if(window.AdiliTheme&&typeof window.AdiliTheme.toggle==='function')window.AdiliTheme.toggle();
+   else{
+     const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+     document.documentElement.dataset.theme=next;
+     try{localStorage.setItem('adili.theme',next)}catch(e){}
+   }
+   refreshThemeLabel();
+ });
+}
+
 })();
