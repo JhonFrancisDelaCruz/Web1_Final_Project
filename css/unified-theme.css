@@ -172,3 +172,17 @@ body :is(.table-scroll,.table-wrap,.table-responsive){max-width:100%;overflow-x:
 body table{width:100%;border-collapse:collapse}
 body :is(th,td){overflow-wrap:break-word;word-break:normal}
 @media(max-width:760px){body .table-scroll table,body .table-wrap table{min-width:680px}body .main{min-width:0}}
+
+
+/* Status colors are semantic and do not change when the theme changes. */
+:root,[data-theme="dark"],:root[data-theme="light"]{
+ --status-pending:#B45309;--status-preparing:#1D4ED8;--status-ready:#0F766E;
+ --status-completed:#15803D;--status-cancelled:#B91C1C;
+}
+body :is(.badge--pending,.status-pending){color:var(--status-pending)!important}
+body :is(.badge--preparing,.status-preparing){color:var(--status-preparing)!important}
+body :is(.badge--ready,.status-ready){color:var(--status-ready)!important}
+body :is(.badge--delivered,.badge--completed,.status-completed){color:var(--status-completed)!important}
+body :is(.badge--canceled,.badge--cancelled,.status-cancelled){color:var(--status-cancelled)!important}
+body .sidebar .nav a[aria-current="page"] .nav-icon,
+body .sidebar .nav a.active .nav-icon{color:var(--accent-primary)!important;opacity:1!important}
