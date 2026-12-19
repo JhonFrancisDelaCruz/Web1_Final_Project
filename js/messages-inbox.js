@@ -11,7 +11,10 @@ function formatTimestamp(value){
  if(!value)return '';
  const date=new Date(value);
  if(Number.isNaN(date.getTime()))return String(value);
- return new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(date).replace(/, (\d{1,2}:\d{2} [AP]M)$/,' · $1');
+ const options={timeZone:'Asia/Manila'};
+ const day=new Intl.DateTimeFormat('en-US',{...options,month:'short',day:'numeric',year:'numeric'}).format(date);
+ const time=new Intl.DateTimeFormat('en-US',{...options,hour:'numeric',minute:'2-digit',hour12:true}).format(date);
+ return day+' · '+time;
 }
 function conversation(thread){
  return '<div class="conversation-heading"><h2>'+esc(thread.subject||'Customer inquiry')+'</h2><p class="muted">'+esc(thread.customer||'Customer')+(thread.email?' · '+esc(thread.email):'')+'</p><p class="muted">'+esc(thread.restaurant||'Restaurant')+'</p></div><div class="message-history" aria-live="polite">'+(thread.messages||[]).map(message=>'<article class="message-bubble '+(message.from==='owner'?'from-owner':'')+'"><p>'+esc(message.text)+'</p><small>'+esc(message.from==='owner'?'Restaurant':'Customer')+' · '+esc(formatTimestamp(message.date))+'</small></article>').join('')+'</div><form id="replyForm"><label for="replyText">Your reply</label><textarea id="replyText" required maxlength="1200" rows="3" placeholder="Write a reply..."></textarea><button class="btn-primary" type="submit">Send reply</button></form>';
