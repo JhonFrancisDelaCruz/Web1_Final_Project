@@ -5,8 +5,9 @@
     try { const value = JSON.parse(localStorage.getItem("adili.orders") || "[]"); return Array.isArray(value) ? value : []; }
     catch (error) { return []; }
   };
-  const money = value => "₱" + Number(value || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const UI = window.AdiliComponents || {};
+  const money = UI.money || (value => "₱" + Number(value || 0).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const esc = UI.escapeHTML || (value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
   const dateValue = value => { const date = new Date(value); return Number.isNaN(date.getTime()) ? null : date; };
   const initials = name => String(name || "Customer").split(/\s+/).map(part => part[0] || "").join("").slice(0,2).toUpperCase();
   let customers = [];
