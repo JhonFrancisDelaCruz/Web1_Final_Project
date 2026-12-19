@@ -483,3 +483,130 @@ body{min-width:320px}
 @media(max-width:360px){body:not(.market) .layout>.sidebar .nav a{font-size:10px!important;padding-inline:8px!important}body:not(.market) .main .topbar h1{font-size:22px!important}body.market .topbar .cart-trigger{font-size:10px;padding:5px 6px}body.market .topbar .mobile-menu{width:38px;height:38px;flex-basis:38px}}
 @media(hover:none){body.market .restaurant-card:hover,.btn:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* =========================================================
+   ADILI — SITE-WIDE CONTROL & MENU ALIGNMENT
+   Shared alignment for storefront and every workspace page.
+   Keeps existing colors, sizing intent, and JavaScript behavior.
+   ========================================================= */
+:where(button, .btn, .button, .btn-primary, .btn-secondary, .icon-btn,
+       .date-range__btn, .pill-select, .lang__btn, .market-button,
+       input[type="button"], input[type="submit"], input[type="reset"],
+       [role="button"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: .5rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+:where(button, .btn, .button, .btn-primary, .btn-secondary, .icon-btn,
+       .date-range__btn, .pill-select, .lang__btn, .market-button,
+       [role="button"]) > :where(svg, i, .icon, img) {
+  flex: 0 0 auto;
+  margin: 0;
+}
+:where(.topbar__actions, .toolbar, .table-tools, .table-actions,
+       .page-actions, .section-actions, .card-actions, .form-actions,
+       .action-group, .button-group, .filter-actions, .search-actions,
+       .hero-actions, .nav-actions) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+:where(.topbar__actions, .toolbar, .table-tools, .table-actions,
+       .page-actions, .section-actions, .card-actions, .form-actions,
+       .action-group, .button-group, .filter-actions, .search-actions,
+       .hero-actions, .nav-actions) > :where(button, .btn, .button, a, select, input) {
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin-block: 0;
+}
+:where(.dropdown-menu, .dropdown, .menu-popover, .context-menu,
+       .date-range__panel, .notif__panel, .lang__menu, .select-menu) {
+  box-sizing: border-box;
+  max-width: min( calc(100vw - 24px), 420px );
+  overflow-wrap: anywhere;
+}
+:where(.dropdown-menu, .menu-popover, .context-menu, .lang__menu) a,
+:where(.dropdown-menu, .menu-popover, .context-menu, .lang__menu) button,
+:where(.dropdown-menu, .menu-popover, .context-menu, .lang__menu) [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  text-align: left;
+}
+:where(.nav, .main-nav, .main-nav-links, .sidebar .nav) a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+:where(.tabs, .tab-list, .filter-row, .quick-filters) {
+  align-items: center;
+}
+@media (min-width: 768px) {
+  :where(.topbar__actions, .toolbar, .table-tools, .page-actions,
+         .section-actions, .card-actions, .form-actions, .filter-actions) {
+    align-items: center;
+  }
+  :where(.topbar__actions, .toolbar, .table-tools, .page-actions,
+         .section-actions, .card-actions, .form-actions, .filter-actions) > * {
+    align-self: center;
+  }
+}
+@media (max-width: 767px) {
+  :where(.topbar__actions, .toolbar, .table-tools, .table-actions,
+         .page-actions, .section-actions, .card-actions, .form-actions,
+         .action-group, .button-group, .filter-actions, .search-actions) {
+    align-items: stretch;
+    gap: 8px;
+  }
+  :where(.topbar__actions, .toolbar, .table-tools, .table-actions,
+         .page-actions, .section-actions, .card-actions, .form-actions,
+         .action-group, .button-group, .filter-actions, .search-actions) > :where(button, .btn, .button, a, select, input) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.topbar__actions, .toolbar, .page-actions, .section-actions,
+         .card-actions, .form-actions, .action-group, .button-group) > :where(button, .btn, .button) {
+    flex: 1 1 145px;
+  }
+  :where(.dropdown-menu, .dropdown, .menu-popover, .context-menu,
+         .date-range__panel, .notif__panel, .lang__menu, .select-menu) {
+    max-width: calc(100vw - 20px);
+  }
+  :where(.tabs, .tab-list, .filter-row, .quick-filters) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  :where(.topbar__actions, .toolbar, .table-tools, .table-actions,
+         .page-actions, .section-actions, .card-actions, .form-actions,
+         .action-group, .button-group, .filter-actions, .search-actions) > :where(button, .btn, .button, a, select, input) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  :where(button, .btn, .button, .btn-primary, .btn-secondary, .market-button) {
+    min-height: 42px;
+  }
+  :where(.icon-btn, .mobile-menu, .burger, .cart-trigger) {
+    flex: 0 0 auto!important;
+    width: auto;
+  }
+}
+@media (hover: none) {
+  :where(button, .btn, .button, .dropdown-menu a, .menu-popover a):hover {
+    transform: none;
+  }
+}
