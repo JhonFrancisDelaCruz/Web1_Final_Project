@@ -104,7 +104,7 @@
     /* ---------- 3. ALL CATEGORIES TABLE ---------- */
 
     var tbody = document.getElementById('catRows');
-    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));
+    var rows = [];
     var emptyRow = document.getElementById('catEmpty');
     var tableSearch = document.getElementById('tableSearch');
     var filterStatus = document.getElementById('filterStatus');
@@ -116,7 +116,7 @@
         var sort = sortBy.value;
 
         // 1) order the rows
-        var ordered = rows.slice();
+        rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));\n        var ordered = rows.slice();
         if (sort === 'az' || sort === 'za') {
             ordered.sort(function (a, b) {
                 var result = a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
