@@ -31,7 +31,7 @@
     return !!document.querySelector(".layout .sidebar, .sidebar") && !document.querySelector("body.market");
   }
   function shouldShowWorkspaceToggle() {
-    return !isWorkspacePage() || /(?:^|\\/)settings\\.html$/.test(window.location.pathname);
+    return !isWorkspacePage() || window.location.pathname.split("/").pop() === "settings.html";
   }
   function removeWorkspaceToggles() {
     if (!isWorkspacePage() || shouldShowWorkspaceToggle()) return false;
