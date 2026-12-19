@@ -1,7 +1,7 @@
 /* Adili shared sample records. Seed once per browser so every test account sees the same workspace data. */
 (()=>{'use strict';
 const VERSION='adili.sample-data.version';
-if(localStorage.getItem(VERSION))return;
+// Seed missing collections even when an older version marker already exists; never overwrite user data.
 const read=(key)=>{try{const value=JSON.parse(localStorage.getItem('adili.'+key)||'null');return value}catch(error){return null}};
 const write=(key,value)=>{try{localStorage.setItem('adili.'+key,JSON.stringify(value))}catch(error){}};
 const ago=days=>new Date(Date.now()-days*86400000).toISOString();
@@ -36,7 +36,7 @@ const messages=[
 {id:'msg-sample-3',customer:'Angela Cruz',email:'angela@example.com',subject:'Group dining',restaurant:'Kusina Norte',restaurantSlug:'kusina-norte',messages:[{from:'customer',text:'Do you accommodate groups of six for lunch?',date:ago(2)}]}
 ];
 if(!Array.isArray(read('products'))||!read('products').length)write('products',products);
-if(!Array.isArray(read('categories'))||!read('categories').length)write('categories',['Filipino','Seafood','Japanese','Cafés','Street food'].map((name,index)=>({id:'cat-'+index,name,active:true})));
+if(!Array.isArray(read('categories'))||!read('categories').length)write('categories',['Popular','Filipino','Seafood','Japanese','Cafés','Street food'].map((name,index)=>({id:'cat-'+index,name,active:true})));
 if(!Array.isArray(read('orders'))||!read('orders').length)write('orders',orders);
 if(!Array.isArray(read('bookings'))||!read('bookings').length)write('bookings',bookings);
 if(!Array.isArray(read('messages.inbox'))||!read('messages.inbox').length)write('messages.inbox',messages);
