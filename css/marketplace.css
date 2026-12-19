@@ -595,3 +595,7 @@ body.theme-dark .demo-view-control select{color:#f0f5f1}
 .adili-auth-dialog .field{display:grid;gap:6px;font-size:12px;font-weight:700}
 .adili-auth-dialog .auth-modal-close{justify-self:end;width:34px;height:34px;border:0;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:22px}
 body.theme-dark .adili-auth-dialog{background:#1c2b23;color:#edf4ef;border-color:#40594b}
+
+.topbar .user-avatar{display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:12px;font-weight:850}
+.topbar #signInLink{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+body.theme-dark .topbar .user-avatar{background:#294235;color:#c8ecd5}
