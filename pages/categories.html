@@ -273,11 +273,7 @@
                     <h2>Revenue By Categories</h2>
                     <span class="pill-static pill-static--menu">Monthly</span>
                 </div>
-                <div class="chart" data-bar-chart
-                     data-labels="Takoyaki,Coffee,Donuts,Burgers,Drinks,Bibimbap"
-                     data-values="13500,11200,9150,7300,5500,3500"
-                     data-color="#5b5bf0" data-steps="3" data-format="money"
-                     data-label="Bar chart of monthly revenue by category"></div>
+                <div class="chart" data-bar-chart data-source="category-revenue" data-color="#0F9F82" data-steps="3" data-format="money" data-label="Revenue by category from saved orders"></div>
             </section>
 
             <section class="card">
@@ -287,16 +283,10 @@
                 <div class="donut-wrap">
                     <svg class="donut" viewBox="0 0 140 140" role="img"
                          aria-label="Donut chart of top selling categories"
-                         data-legend="topCatLegend" data-center-label="Takoyaki" data-center-value="37%" data-value-first></svg>
+                         data-legend="topCatLegend" data-center-label="Items sold" data-center-value="0" data-value-first></svg>
 
                     <!-- data-value = share (%), data-slice = the order the slices are drawn -->
-                    <ul class="legend legend--right" id="topCatLegend">
-                        <li style="--dot:#2b1fb8" data-value="37" data-slice="4"><span class="legend__name">Takoyaki</span></li>
-                        <li style="--dot:#29b6e8" data-value="20" data-slice="2"><span class="legend__name">Coffee</span></li>
-                        <li style="--dot:#7b2fd9" data-value="14" data-slice="0"><span class="legend__name">Donuts</span></li>
-                        <li style="--dot:#5b5bf0" data-value="14" data-slice="3"><span class="legend__name">Burgers</span></li>
-                        <li style="--dot:#1a1050" data-value="15" data-slice="1"><span class="legend__name">Drinks</span></li>
-                    </ul>
+                    <ul class="legend legend--right" id="topCatLegend"><li class="empty">No category sales recorded yet.</li></ul>
                 </div>
             </section>
 
@@ -305,50 +295,7 @@
                     <h2>Most Viewed Categories</h2>
                     <span class="pill-static pill-static--menu">Monthly</span>
                 </div>
-                <ol class="viewed">
-                    <li>
-                        <span class="viewed__rank">1.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">🐙</span>
-                        <span class="viewed__name">Takoyaki</span>
-                        <span class="viewed__views">23.5k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                    <li>
-                        <span class="viewed__rank">2.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">☕</span>
-                        <span class="viewed__name">Coffee</span>
-                        <span class="viewed__views">10.6k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                    <li>
-                        <span class="viewed__rank">3.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">🍩</span>
-                        <span class="viewed__name">Donuts</span>
-                        <span class="viewed__views">9.5k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                    <li>
-                        <span class="viewed__rank">4.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">🍔</span>
-                        <span class="viewed__name">Burgers</span>
-                        <span class="viewed__views">8.3k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                    <li>
-                        <span class="viewed__rank">5.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">🍹</span>
-                        <span class="viewed__name">Drinks</span>
-                        <span class="viewed__views">6.2k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                    <li>
-                        <span class="viewed__rank">6.</span>
-                        <span class="thumb thumb--xs" aria-hidden="true">🍲</span>
-                        <span class="viewed__name">Bibimbap</span>
-                        <span class="viewed__views">5.7k views</span>
-                        <svg class="spark" viewBox="0 0 30 16" aria-hidden="true"><polyline points="1,11 5,3 9,12 14,2 19,12 24,4 29,9"/></svg>
-                    </li>
-                </ol>
+                <ol class="viewed" id="categoryViews"><li class="empty">Category view tracking is not available yet.</li></ol>
             </section>
 
         </div>
