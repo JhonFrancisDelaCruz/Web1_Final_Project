@@ -360,7 +360,7 @@
     var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
     var billableOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); });
     var values = billableOrders.slice(0, 7).reverse();
-    var revenueData = { labels: values.map(function (o, i) { return o.id || ('Order ' + (i + 1)); }), values: values.map(function (o) { return o.amount; }) };
+    var revenueData = { labels: values.map(function (o) { var d=o.date?new Date(o.date):null; return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('en-PH',{month:'short',day:'numeric'}):'—'; }), values: values.map(function (o) { return o.amount; }) };
     var kpis = document.querySelectorAll('.kpi__value');
     if (kpis[0]) kpis[0].textContent = money.format(totalSales);
     if (kpis[1]) kpis[1].textContent = String(orders.length);
