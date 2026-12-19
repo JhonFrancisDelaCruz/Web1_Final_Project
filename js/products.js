@@ -16,7 +16,7 @@
   ];
   const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:seed.slice();}catch(e){return seed.slice();}};
   const storedProducts=read();
-  let products=storedProducts.map(item=>({...item,category:["Dessert","Drinks"].includes(item.category)?"Cafés":item.category}));
+  let products=storedProducts.map(item=>({...item,category:item.category==="Dessert"?"Desserts":item.category}));
   if(!localStorage.getItem(KEY)||storedProducts.some((item,index)=>item.category!==products[index]?.category))save();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){} syncMenu();}
   function syncMenu(){
@@ -63,7 +63,7 @@
     dialog.querySelector(".product-editor-close").addEventListener("click",()=>dialog.close());
     dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
     dialog.addEventListener("close",()=>dialog.remove());
-    dialog.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget),record={id:product?product.id:"p-"+Date.now(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim(),category:String(fd.get("category")),price:Number(fd.get("price")),stock:Number(fd.get("stock")),status:(Number(fd.get("stock"))===0&&String(fd.get("status"))==="active"?"out-of-stock":String(fd.get("status"))),sales:product?Number(product.sales||0):0,emoji:product?product.emoji:"🍽️",image:String(fd.get("image")||"").trim()||"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",imageId:product&&product.imageId?product.imageId:"photo-1547592180-85f173990554"};if(!record.name||!Number.isFinite(record.price)||record.price<=0)return;const idx=products.findIndex(x=>x.id===record.id);if(idx>=0)products[idx]=record;else products.unshift(record);save();dialog.close();render();});
+    dialog.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget),record={id:product?product.id:"p-"+Date.now(),name:String(fd.get("name")).trim(),description:String(fd.get("description")).trim(),category:String(fd.get("category")),price:Number(fd.get("price")),stock:Number(fd.get("stock")),status:(Number(fd.get("stock"))===0&&String(fd.get("status"))==="active"?"out-of-stock":String(fd.get("status"))),sales:product?Number(product.sales||0):0,emoji:product?product.emoji:"🍽️",image:String(fd.get("image")||"").trim()||"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",imageId:(String(fd.get("image")||"").match(/photo-[\\w-]+/)||[])[0]||(product&&product.imageId)||"photo-1547592180-85f173990554"};if(!record.name||!Number.isFinite(record.price)||record.price<=0)return;const idx=products.findIndex(x=>x.id===record.id);if(idx>=0)products[idx]=record;else products.unshift(record);save();dialog.close();render();});
   }
   function openDeleteDialog(product){
     document.getElementById("productDeleteDialog")?.remove();
