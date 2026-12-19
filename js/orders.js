@@ -44,7 +44,7 @@
     });
     var markup = visible.map(function (order) {
       var key = statusKey(order.status);
-      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Preparing');
+      var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');\n      var currentStatus = String(order.status || 'Pending');
       var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : 'badge--pending';
       var id = esc(order.id);
       return '<tr data-status="' + key + '">' +
@@ -56,7 +56,8 @@
         '<td>Not processed</td>' +
         '<td><label class="sr-only" for="order-status-' + esc(order.id) + '">Update order ' + id + ' status</label>' +
         '<select class="order-status-select" id="order-status-' + esc(order.id) + '" data-order-status="' + id + '">' +
-        '<option value="Preparing"' + (key === 'pending' ? ' selected' : '') + '>Preparing</option>' +
+        '<option value="Pending"' + (currentStatus === 'Pending' ? ' selected' : '') + '>Pending</option>' +
+        '<option value="Preparing"' + (currentStatus === 'Preparing' ? ' selected' : '') + '>Preparing</option>' +
         '<option value="Completed"' + (key === 'delivered' ? ' selected' : '') + '>Completed</option>' +
         '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
         '</select></td></tr>';
