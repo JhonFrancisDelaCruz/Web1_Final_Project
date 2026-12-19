@@ -1,0 +1,47 @@
+/* Adili interaction motion layer: transform/opacity-first, with a 200ms theme crossfade. */
+html,body,.topbar,.main-nav,.cart-trigger,.cart-drawer,.scrim,.toast,
+.hero,.hero-content,.section,.section-head,.restaurant-card,.restaurant-info,
+.menu-card,.dish-card,.menu-item,.panel,.card,.modal,.dialog,
+input,select,textarea,button,a{
+  transition-property:background-color,color,border-color,box-shadow,opacity,transform,fill,stroke;
+  transition-duration:200ms;
+  transition-timing-function:cubic-bezier(.2,.7,.25,1);
+}
+/* Keep the theme crossfade focused on paint properties; no layout animation. */
+html{transition:background-color 200ms ease,color 200ms ease}
+body{transition:background-color 200ms ease,color 200ms ease}
+.hero .hero-kicker,.hero h1,.hero .search-panel,.entry-hero-copy,.entry-hero-visual{
+  animation:adiliMotionRise .58s cubic-bezier(.2,.7,.25,1) both;
+}
+.hero h1{animation-delay:70ms}.hero .search-panel{animation-delay:140ms}
+@keyframes adiliMotionRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.motion-reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.25,1)}
+.motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.restaurant-card,.menu-card,.dish-card,.menu-item-card{
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.restaurant-card img,.menu-card img,.dish-card img,.menu-item-card img{
+  transition:transform .48s cubic-bezier(.2,.7,.25,1);
+}
+@media(hover:hover) and (pointer:fine){
+ .restaurant-card:hover,.menu-card:hover,.dish-card:hover,.menu-item-card:hover{
+   transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.13);
+ }
+ .restaurant-card:hover img,.menu-card:hover img,.dish-card:hover img,.menu-item-card:hover img{transform:scale(1.035)}
+}
+button:active,.btn:active,[data-add-item]:active{transform:scale(.975)}
+#cartBadge.is-bouncing{animation:adiliCartPop .42s cubic-bezier(.2,.8,.25,1)}
+@keyframes adiliCartPop{0%{transform:scale(1)}35%{transform:scale(1.38)}65%{transform:scale(.92)}100%{transform:scale(1)}}
+#cartDrawer{transform:translateX(18px);opacity:0;transition:transform .26s cubic-bezier(.2,.75,.25,1),opacity .2s ease}
+#cartDrawer[aria-hidden="false"],#cartDrawer.open{transform:translateX(0);opacity:1}
+#scrim{opacity:0;transition:opacity .2s ease}
+#scrim.show{opacity:1}
+#mainNav.main-nav{transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .2s ease}
+.toast{opacity:0;transform:translate3d(0,12px,0);transition:opacity .22s ease,transform .22s cubic-bezier(.2,.75,.25,1)}
+.toast.show{opacity:1;transform:translate3d(0,0,0)}
+[role="dialog"],dialog,.modal,.market-modal{transition:opacity .2s ease,transform .24s cubic-bezier(.2,.75,.25,1)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .motion-reveal{opacity:1!important;transform:none!important}
+ .restaurant-card:hover,.menu-card:hover,.dish-card:hover,.menu-item-card:hover{transform:none!important}
+}
