@@ -21,6 +21,7 @@
       return {
         id: order.id || 'Order',
         name: order.customer || 'Customer',
+        restaurant: order.name || 'Restaurant',
         item: order.items || 'Order details unavailable',
         amount: Number(order.total) || 0,
         status: status,
@@ -286,7 +287,7 @@
         var categoryName = categoryByName[name.toLowerCase()] || 'Other';
         categoryCounts[categoryName] = (categoryCounts[categoryName] || 0) + quantity;
       }
-      var listing = listings.find(function (entry) { return entry.name === order.name; });
+      var listing = listings.find(function (entry) { return entry.name === order.restaurant; });
       var location = listing && listing.location ? listing.location : 'Unspecified location';
       locationCounts[location] = (locationCounts[location] || 0) + 1;
     });
