@@ -1,0 +1,17 @@
+/* Adili workspace visual consistency layer — theme tokens are shared with storefront. */
+:root{--bg-canvas:#0E0D0B;--bg-surface:#171512;--bg-elevated:#211E1A;--border-subtle:#2E2923;--text-primary:#FAF7F2;--text-secondary:#A8A095;--accent-primary:#10B981;--accent-hover:#059669;--accent-gold:#F59E0B;color-scheme:dark}
+:root[data-theme="light"]{--bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-elevated:#F3EFEA;--border-subtle:#E2DBD1;--text-primary:#181613;--text-secondary:#5C564E;--accent-primary:#15803D;--accent-hover:#166534;--accent-gold:#D97706;color-scheme:light}
+html,body{background:var(--bg-canvas)!important;color:var(--text-primary)!important}
+.layout,.main,.main-content{background:var(--bg-canvas)!important;color:var(--text-primary)!important}
+.sidebar,.topbar{background:var(--bg-surface)!important;border-color:var(--border-subtle)!important}
+.card,.panel,.section-card,.table-card,.set-card,.kpi,.stat-card,.chart-card,.billing,.market-panel{background:var(--bg-surface)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important;box-shadow:none}
+h1,h2,h3,h4,strong,.topbar h1,.card h2,.section-title,.kpi__value,.stat-value{color:var(--text-primary)!important}
+p,small,.muted,.page-subtitle,.kpi__label,.stat-label,label,th{color:var(--text-secondary)!important}
+input,select,textarea,.search input{background:var(--bg-elevated)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important}
+input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}
+.nav a{color:var(--text-secondary)!important}.nav a:hover,.nav a[aria-current="page"]{color:var(--text-primary)!important;background:var(--bg-elevated)!important}
+.sidebar-customer-link{display:flex!important;align-items:center;gap:8px;padding:10px 13px!important;margin:8px 12px 18px!important;border:1px solid var(--border-subtle)!important;border-radius:12px!important;background:var(--bg-elevated)!important;color:var(--text-primary)!important;text-decoration:none!important}
+.theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-elevated);color:var(--text-primary);font:600 13px inherit;cursor:pointer}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty,.empty-state,.spend-list .empty,.rank-list .empty{width:100%!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1023px){.sidebar .nav--bottom .theme-toggle{width:100%;justify-content:flex-start;margin:6px 0}}
