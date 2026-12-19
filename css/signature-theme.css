@@ -196,3 +196,25 @@ body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:
 body:not(.market) .cart-drawer[hidden],body:not(.market) .scrim[hidden]{display:none!important}
 body:not(.market) .cart-drawer{right:0;top:0;transform:translateX(100%)}
 body:not(.market) .cart-drawer.open{transform:translateX(0)}
+
+/* Landing-page editorial sections */
+body:not(.market) .entry-hero{
+ background:radial-gradient(ellipse at 12% 12%,rgba(16,185,129,.09),transparent 44%),radial-gradient(ellipse at 90% 8%,rgba(245,158,11,.055),transparent 38%),var(--adili-cacao)!important;
+ border:1px solid var(--adili-line);box-shadow:0 24px 65px rgba(0,0,0,.28)
+}
+body:not(.market) .entry-hero h1{color:var(--adili-cream)!important}
+body:not(.market) .entry-hero h1 em{color:var(--adili-emerald)!important}
+body:not(.market) .entry-kicker{color:#6ee7b7!important}
+body:not(.market) .entry-hero-copy>p,body:not(.market) .entry-proof{color:var(--adili-stone)!important}
+body:not(.market) .entry-secondary,body:not(.market) .entry-section .text-link{color:#6ee7b7!important}
+body:not(.market) .entry-floating-card{background:rgba(23,21,18,.92)!important;border:1px solid var(--adili-line);backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.38)}
+body:not(.market) .entry-card-icon{background:rgba(16,185,129,.14)!important;color:#6ee7b7!important}
+body:not(.market) .entry-category-grid a{background:var(--adili-cacao)!important;border:1px solid var(--adili-line)!important;color:var(--adili-cream)!important}
+body:not(.market) .entry-category-grid a:hover{border-color:var(--adili-line-hover)!important;background:var(--adili-bark)!important}
+body:not(.market) .entry-category-grid small{color:var(--adili-stone)!important}
+body:not(.market) .entry-featured,body:not(.market) .entry-how,body:not(.market) .entry-partner,body:not(.market) .entry-section{background:transparent!important;color:var(--adili-cream)!important}
+body:not(.market) .entry-section-heading h2,body:not(.market) .entry-how h2,body:not(.market) .entry-partner h2{color:var(--adili-cream)!important}
+body:not(.market) .entry-steps>article,body:not(.market) .entry-how-card,body:not(.market) .entry-partner-card{background:var(--adili-cacao)!important;border:1px solid var(--adili-line)!important;color:var(--adili-cream)!important}
+body:not(.market) .promo-band{background:radial-gradient(ellipse at 90% 0%,rgba(16,185,129,.12),transparent 60%),var(--adili-cacao)!important;border:1px solid var(--adili-line)!important}
+body:not(.market) .promo-band p{color:var(--adili-stone)!important}
+body:not(.market) .entry-section .panel{background:var(--adili-cacao)!important;border:1px solid var(--adili-line)!important}
