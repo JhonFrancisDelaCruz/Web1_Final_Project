@@ -35,6 +35,30 @@
 
 
 
+
+  // Keep the drawer brand and close control together in a dedicated header.
+  let drawerHead = sidebar.querySelector(".sidebar-drawer-head");
+  if (!drawerHead) {
+    drawerHead = document.createElement("div");
+    drawerHead.className = "sidebar-drawer-head";
+    const brand = sidebar.querySelector(".brand");
+    if (brand) {
+      sidebar.insertBefore(drawerHead, brand);
+      drawerHead.appendChild(brand);
+    } else {
+      sidebar.insertBefore(drawerHead, sidebar.firstChild);
+    }
+  }
+  let closeButton = drawerHead.querySelector(".sidebar-drawer-close");
+  if (!closeButton) {
+    closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "sidebar-drawer-close";
+    closeButton.setAttribute("aria-label", "Close workspace menu");
+    closeButton.innerHTML = '<span aria-hidden="true">×</span>';
+    drawerHead.appendChild(closeButton);
+  }
+
   // Shared sidebar markup is owned by components/workspace-sidebar.js.
   if (window.AdiliComponents?.renderWorkspaceSidebar) window.AdiliComponents.renderWorkspaceSidebar(sidebar);
 
@@ -59,6 +83,7 @@
   });
 
   backdrop.addEventListener("click", () => setOpen(false));
+  closeButton.addEventListener("click", () => setOpen(false));
 
   sidebar.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => setOpen(false));
