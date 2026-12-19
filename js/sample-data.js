@@ -40,5 +40,10 @@ const savedCategories=read('categories');const defaultCategories=['Popular','Fil
 if(!Array.isArray(read('orders'))||!read('orders').length)write('orders',orders);
 if(!Array.isArray(read('bookings'))||!read('bookings').length)write('bookings',bookings);
 if(!Array.isArray(read('messages.inbox'))||!read('messages.inbox').length)write('messages.inbox',messages);
+const restaurantKey='admin.restaurants';const savedRestaurants=read(restaurantKey);
+if(!Array.isArray(savedRestaurants)||!savedRestaurants.length){
+ const menu=products.map(product=>[product.category==='Filipino'?'Main Dishes':product.category,product.name,product.price,product.description,'photo-1547592180-85f173990554',product.status!=='inactive']);
+ write(restaurantKey,[{id:'restaurant-kusina-norte',slug:'kusina-norte',name:'Kusina Norte',status:'active',menu:menu}]);
+}
 try{localStorage.setItem(VERSION,'1')}catch(error){}
 })();
