@@ -6,8 +6,17 @@
   var KEY = "adili.theme";
   var root = document.documentElement;
   function readTheme() {
-    try { var value = localStorage.getItem(KEY); return value === "light" || value === "dark" ? value : "dark"; }
-    catch (error) { return "dark"; }
+    try {
+      var value = localStorage.getItem(KEY);
+      if (value !== "light" && value !== "dark") {
+        var legacyKeys = ["foodo.theme", "foodo-theme", "foodoTheme", "theme"];
+        for (var i = 0; i < legacyKeys.length; i++) {
+          var legacy = localStorage.getItem(legacyKeys[i]);
+          if (legacy === "light" || legacy === "dark") { value = legacy; localStorage.setItem(KEY, legacy); break; }
+        }
+      }
+      return value === "light" || value === "dark" ? value : "dark";
+    } catch (error) { return "dark"; }
   }
   function applyTheme(theme) {
     theme = theme === "light" ? "light" : "dark";
