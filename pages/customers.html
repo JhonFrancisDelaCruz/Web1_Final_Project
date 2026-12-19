@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/grid-advanced.css">
   <script src="../js/theme-boot.js"></script>
+  <link rel="stylesheet" href="../css/ui-polish.css">
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="layout">
 
     <!-- ================= SIDEBAR ================= -->
@@ -34,16 +36,20 @@
 
         <nav class="nav nav--bottom" aria-label="Account">
             <a href="settings.html">Settings</a>
-            <a href="login.html" id="logoutLink">Logout</a>
+            <a href="login.html" id="logoutLink" data-logout-link>Log out</a>
         </nav>
     </aside>
 
     <!-- ================= MAIN ================= -->
-    <main class="main">
+    <main class="main" id="mainContent">
 
         <!-- Top bar -->
         <header class="topbar">
-            <h1>Customers</h1>
+            <div>
+                <p class="market-eyebrow">Admin workspace</p>
+                <h1>Customers</h1>
+                <p class="page-subtitle">View customer activity, spending, and growth insights (demo data).</p>
+            </div>
 
             <div class="topbar__actions">
                                 <div class="date-range" data-date-range>
