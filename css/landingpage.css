@@ -1399,3 +1399,46 @@ body.theme-dark .site-footer {
 .price-card h3 {
   font-size: 16px !important;
 }
+
+
+/* Floating theme control: header and language switch are intentionally removed. */
+.theme-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(20,20,20,.16);
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: #141414;
+  box-shadow: 0 6px 22px rgba(0,0,0,.18);
+  font: 700 22px/1 "DM Sans", system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.theme-float:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+}
+.theme-float:focus-visible {
+  outline: 3px solid #258b20;
+  outline-offset: 4px;
+}
+body.theme-dark .theme-float {
+  background: rgba(34,39,49,.96);
+  border-color: rgba(255,255,255,.16);
+  color: #edf0f5;
+}
+@media (max-width: 680px) {
+  .theme-float {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,28 +1,3 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".site-nav");
-
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
-  });
-
-  navigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      navigation.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
 const subscribeForm = document.querySelector(".subscribe-form");
 const subscribeMessage = document.querySelector(".subscribe-message");
 
@@ -48,7 +23,7 @@ if (subscribeForm && subscribeMessage) {
   });
 }
 
-/* Theme + language controls on landing (localStorage only). */
+/* Theme control on landing (localStorage only). */
 (function () {
   const SETTINGS_KEY = "adili.demo.settings";
   function readSettings() {
@@ -76,28 +51,4 @@ if (subscribeForm && subscribeMessage) {
     });
   }
 
-  const langBtn = document.getElementById("landingLangBtn");
-  if (langBtn) {
-    const cycle = ["English", "Filipino", "Spanish", "Japanese", "French"]; // English default
-    const short = { English: "EN", Filipino: "FIL", Spanish: "ES", Japanese: "JA", French: "FR" };
-    const paint = () => {
-      const lang = (window.AdiliI18n && window.AdiliI18n.getLanguage()) || readSettings().language || "English";
-      langBtn.textContent = short[lang] || "EN";
-      langBtn.title = "Language: " + lang;
-    };
-    paint();
-    langBtn.addEventListener("click", () => {
-      const current = (window.AdiliI18n && window.AdiliI18n.getLanguage()) || "English";
-      const idx = cycle.indexOf(current);
-      const next = cycle[(idx + 1) % cycle.length];
-      if (window.AdiliI18n) window.AdiliI18n.applyLanguage(next);
-      else {
-        const s = readSettings();
-        s.language = next;
-        writeSettings(s);
-      }
-      paint();
-    });
-    window.addEventListener("adili:language", paint);
-  }
 })();
