@@ -38,7 +38,7 @@
 
   function render() {
     var query = searchBox.value.trim().toLowerCase();
-    var visible = orders.filter(function (order) {
+    var visible = orders.slice().sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); }).filter(function (order) {
       var key = statusKey(order.status);
       var text = [order.id, order.name, order.items, order.customer, order.phone, order.date, order.status].join(' ').toLowerCase();
       return (currentFilter === 'all' || key === currentFilter) && text.indexOf(query) !== -1;
@@ -47,7 +47,7 @@
       var key = statusKey(order.status);
       var label = key === 'completed' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');
       var currentStatus = String(order.status || 'Pending');
-      var badge = key === 'completed' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : key === 'ready' ? 'badge--ready' : 'badge--pending';
+      var badge = key === 'completed' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : key === 'ready' ? 'badge--ready' : key === 'preparing' ? 'badge--preparing' : 'badge--pending';
       var id = esc(order.id);
       return '<tr data-status="' + key + '">' +
         '<td>' + id + '</td>' +
