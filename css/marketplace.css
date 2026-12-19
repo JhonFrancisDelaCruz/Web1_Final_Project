@@ -587,3 +587,11 @@ body.theme-dark .demo-view-control select{color:#f0f5f1}
   .topbar .cart-trigger{gap:5px;padding-inline:7px!important}
   .topbar .cart-glyph{width:17px;height:17px;flex-basis:17px}
 }
+
+.adili-auth-dialog{width:min(440px,calc(100% - 28px));max-width:440px;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px #10251a35}
+.adili-auth-dialog::backdrop{background:rgba(12,25,18,.58);backdrop-filter:blur(3px)}
+.adili-auth-dialog form{display:grid;gap:14px}
+.adili-auth-dialog h2{margin:0;font:700 27px "Playfair Display",Georgia,serif}
+.adili-auth-dialog .field{display:grid;gap:6px;font-size:12px;font-weight:700}
+.adili-auth-dialog .auth-modal-close{justify-self:end;width:34px;height:34px;border:0;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:22px}
+body.theme-dark .adili-auth-dialog{background:#1c2b23;color:#edf4ef;border-color:#40594b}
