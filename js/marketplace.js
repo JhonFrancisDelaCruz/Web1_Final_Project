@@ -16,11 +16,7 @@ const read=(k,f)=>{try{return JSON.parse(localStorage.getItem("adili."+k))??f}ca
 const save=(k,v)=>{try{localStorage.setItem("adili."+k,JSON.stringify(v))}catch(e){}};
 const savedRestaurantListings=read("admin.restaurants",null);
 if(Array.isArray(savedRestaurantListings)){
-  savedRestaurantListings.forEach(function(saved){
-    const existingIndex=restaurants.findIndex(function(item){return item.slug===saved.slug;});
-    if(existingIndex>=0) Object.assign(restaurants[existingIndex],saved);
-    else restaurants.push(saved);
-  });
+  restaurants.splice(0,restaurants.length,...savedRestaurantListings);
 }else{
   save("admin.restaurants",restaurants);
 }
