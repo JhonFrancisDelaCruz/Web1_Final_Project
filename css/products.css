@@ -188,3 +188,11 @@
 :where(input,select,textarea):focus{border-color:var(--adili-gold)!important;box-shadow:0 0 0 3px rgba(197,164,109,.16)}
 :where(.card,.panel,.table-card,.set-card,.stat-card,.kpi-card,.metric-card,.message-panel,.conversation-list,.chat-panel,.orders-card,.order-card,.order-panel,.products-card,.product-card,.product-panel,.settings-card,.settings-panel,.setting-group){border-radius:16px;transition:box-shadow .24s ease,border-color .24s ease}
 @media(prefers-reduced-motion:reduce){:where(button,.button,[role="button"],input,select,textarea,.card,.panel){transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* Product search control (paired with #productSearch in products.html). */
+.adili-table-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 18px 0}
+.adili-table-tools label{font-size:12px;font-weight:600;color:var(--text-secondary,#777)}
+.adili-table-tools input{width:min(100%,340px);min-height:40px;padding:9px 12px;border:1px solid var(--border-subtle,#ddd);border-radius:10px;background:var(--bg-elevated,#fff);color:var(--text-primary,#222);font:inherit;outline:none}
+.adili-table-tools input:focus{border-color:var(--accent-primary,#0f766e);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-primary,#0f766e) 16%,transparent)}
+@media(max-width:600px){.adili-table-tools{align-items:stretch;flex-direction:column;padding:12px 12px 0}.adili-table-tools input{width:100%}}
