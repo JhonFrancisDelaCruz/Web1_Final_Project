@@ -36,7 +36,7 @@ const messages=[
 {id:'msg-sample-3',customer:'Angela Cruz',email:'angela@example.com',subject:'Group dining',restaurant:'Kusina Norte',restaurantSlug:'kusina-norte',messages:[{from:'customer',text:'Do you accommodate groups of six for lunch?',date:ago(2)}]}
 ];
 if(!Array.isArray(read('products'))||!read('products').length)write('products',products);
-if(!Array.isArray(read('categories'))||!read('categories').length)write('categories',['Popular','Filipino','Seafood','Japanese','Cafés','Street food'].map((name,index)=>({id:'cat-'+index,name,active:true})));
+const savedCategories=read('categories');const defaultCategories=['Popular','Filipino','Seafood','Japanese','Cafés','Street food'];if(!Array.isArray(savedCategories)||!savedCategories.length)write('categories',defaultCategories.map((name,index)=>({id:'cat-'+index,name,active:true})));else{const known=new Set(savedCategories.map(item=>String(item.name||'').toLowerCase()));const missing=defaultCategories.filter(name=>!known.has(name.toLowerCase())).map((name,index)=>({id:'cat-default-'+index,name,active:true}));if(missing.length)write('categories',savedCategories.concat(missing));}
 if(!Array.isArray(read('orders'))||!read('orders').length)write('orders',orders);
 if(!Array.isArray(read('bookings'))||!read('bookings').length)write('bookings',bookings);
 if(!Array.isArray(read('messages.inbox'))||!read('messages.inbox').length)write('messages.inbox',messages);
