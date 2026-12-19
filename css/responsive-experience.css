@@ -81,3 +81,25 @@ button,a{touch-action:manipulation}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* DARK MODE: text-only heading groups must never render as gray tiles.
+   Example: <div><h2>Customer Growth</h2><p class="card-note">...</p></div>
+   Preserve actual card/panel surfaces and controls. */
+body.theme-dark:not(.market) .main .card__head > div,
+body.theme-dark:not(.market) .main .section-head > div,
+body.theme-dark:not(.market) .main .panel-head > div,
+body.theme-dark:not(.market) .main .topbar > div,
+body.theme-dark:not(.market) .main div:has(> h2):has(> p),
+body.theme-dark:not(.market) .main div:has(> h3):has(> p) {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+body.theme-dark:not(.market) .main .card__head > div > :is(h2,h3,p,small,span),
+body.theme-dark:not(.market) .main .section-head > div > *,
+body.theme-dark:not(.market) .main .panel-head > div > * {
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+}
