@@ -795,3 +795,91 @@ body.theme-dark .button-light { background:#f4f0e7; color:#172638; }
     transform: none !important;
   }
 }
+
+
+
+/* =========================================================
+   ADILI DESIGN SYSTEM REFRESH — Midnight Navy / Antique Gold
+   Visual-only layer: preserves existing markup and behavior.
+   ========================================================= */
+:root {
+  --adili-navy: #17283b;
+  --adili-navy-deep: #101d2c;
+  --adili-gold: #c5a46d;
+  --adili-gold-light: #e5d2a8;
+  --adili-ivory: #f7f4ed;
+  --adili-paper: #fffdf8;
+  --adili-ink: #202a35;
+  --adili-muted: #727b84;
+  --adili-line: rgba(31, 47, 64, .12);
+  --adili-shadow: 0 14px 38px rgba(18, 31, 46, .08);
+  --adili-shadow-hover: 0 20px 46px rgba(18, 31, 46, .14);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]) {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s cubic-bezier(.2,.7,.2,1), filter .22s ease;
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+  filter: brightness(1.035);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):active {
+  transform: translateY(1px) scale(.985);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):focus-visible,
+:where(a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--adili-gold) !important;
+  outline-offset: 3px;
+}
+:where(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--adili-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 164, 109, .16);
+}
+:where(.card, .stat-card, .kpi-card, .metric-card, .panel, .table-card,
+       .set-card, .analytics-card, .restaurant-card, .menu-card,
+       .order-card, .reservation-card, .settings-card) {
+  border-radius: 16px;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .button, [role="button"], input, select, textarea, .card, .panel) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Whole-site refresh: landing page editorial balance */
+:root { --page:#f7f4ed; --surface:#fffdf8; --ink:#17283b; --muted:#6f7881; --accent:#b9965c; --line:rgba(23,40,59,.13); }
+.section-wrap { width:min(1240px, calc(100% - 64px)); }
+.section-heading {
+  grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);
+  gap:clamp(24px,4vw,56px);
+  align-items:center;
+}
+.section-heading-copy { max-width:100%; min-width:0; }
+.section-heading h2 { max-width:14ch; }
+.section-heading-aside { width:100%; max-width:440px; justify-self:stretch; }
+.section-heading-aside p { max-width:48ch; }
+.feature-layout { width:100%; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
+.feature-stack,.feature-card { min-width:0; }
+.feature-card { border:1px solid rgba(23,40,59,.12); box-shadow:0 14px 36px rgba(18,31,46,.09); }
+.feature-card:hover { box-shadow:0 22px 48px rgba(18,31,46,.16); }
+.site-header { background:rgba(247,244,237,.94); border-bottom-color:rgba(23,40,59,.1); }
+.site-nav a.active,.site-nav a:hover { color:#9a7843; }
+.button-dark,.header-cta { background:linear-gradient(135deg,#d8bd87,#b9965c); color:#17283b; box-shadow:0 8px 20px rgba(185,150,92,.22); }
+.button-dark:hover,.header-cta:hover { background:linear-gradient(135deg,#e5d2a8,#c5a46d); }
+body.theme-dark { --page:#111e2d; --surface:#1b2b3d; --ink:#f5f1e8; --muted:#c0c8d0; --line:rgba(229,210,168,.18); }
+body.theme-dark .site-header { background:rgba(16,29,44,.94); border-bottom-color:rgba(229,210,168,.16); }
+body.theme-dark .feature-card { border-color:rgba(229,210,168,.16); }
+@media(max-width:900px) {
+  .section-heading { grid-template-columns:minmax(0,1fr); align-items:start; }
+  .section-heading h2 { max-width:18ch; }
+  .section-heading-aside { max-width:620px; }
+}
+@media(max-width:720px) {
+  .section-wrap { width:calc(100% - 36px); }
+  .feature-layout { grid-template-columns:minmax(0,1fr); }
+}
