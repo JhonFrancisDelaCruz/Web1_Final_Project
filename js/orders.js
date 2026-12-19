@@ -29,6 +29,7 @@
   function statusKey(value) {
     var s = String(value || '').toLowerCase();
     if (s === 'completed' || s === 'delivered') return 'delivered';
+    if (s === 'ready') return 'ready';
     if (s === 'cancelled' || s === 'canceled') return 'canceled';
     return 'pending';
   }
@@ -46,7 +47,7 @@
       var key = statusKey(order.status);
       var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Pending');
       var currentStatus = String(order.status || 'Pending');
-      var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : 'badge--pending';
+      var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : key === 'ready' ? 'badge--ready' : 'badge--pending';
       var id = esc(order.id);
       return '<tr data-status="' + key + '">' +
         '<td>' + id + '</td>' +
@@ -59,6 +60,7 @@
         '<select class="order-status-select" id="order-status-' + esc(order.id) + '" data-order-status="' + id + '">' +
         '<option value="Pending"' + (currentStatus === 'Pending' ? ' selected' : '') + '>Pending</option>' +
         '<option value="Preparing"' + (currentStatus === 'Preparing' ? ' selected' : '') + '>Preparing</option>' +
+        '<option value="Ready"' + (currentStatus === 'Ready' ? ' selected' : '') + '>Ready</option>' +
         '<option value="Completed"' + (key === 'delivered' ? ' selected' : '') + '>Completed</option>' +
         '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
         '</select></td></tr>';
