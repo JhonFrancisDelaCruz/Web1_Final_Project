@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const table=document.getElementById('catRows');if(!table)return;
 const UI=window.AdiliComponents||{};
-const KEY='adili.categories',PRODUCTS='adili.products',defaults=['Filipino','Seafood','Japanese','Cafés','Street food'];
+const KEY='adili.categories',PRODUCTS='adili.products',defaults=['Popular','Filipino','Seafood','Japanese','Cafés','Street food'];
 const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}};
 let cats=read(KEY,defaults.map((name,i)=>({id:'cat-'+i,name,active:true})));
 const products=()=>read(PRODUCTS,[]);
