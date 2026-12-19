@@ -14,6 +14,16 @@ const initialOrders=[{id:"AD-24081",name:"Kusina Norte",items:"Crispy Kare-Kare 
 const initialBookings=[{id:"RS-1082",name:"Baybay Seafood Kitchen",date:"2026-12-22",time:"7:00 PM",guests:4,status:"Confirmed"}];
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem("adili."+k))??f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem("adili."+k,JSON.stringify(v))}catch(e){}};
+const savedRestaurantListings=read("admin.restaurants",null);
+if(Array.isArray(savedRestaurantListings)){
+  savedRestaurantListings.forEach(function(saved){
+    const existingIndex=restaurants.findIndex(function(item){return item.slug===saved.slug;});
+    if(existingIndex>=0) Object.assign(restaurants[existingIndex],saved);
+    else restaurants.push(saved);
+  });
+}else{
+  save("admin.restaurants",restaurants);
+}
 let cart=read("cart",[]),orders=read("orders",initialOrders),bookings=read("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
 let session=read("session",null),users=read("users",[]);
 let menuCategory="Popular",fulfillment="Delivery",payment="GCash",role=new URLSearchParams(location.search).get("role")==="partner"?"partner":"diner",partnerPreview=false;
