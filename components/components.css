@@ -15,3 +15,7 @@
 .adili-dialog__content input,.adili-dialog__content select,.adili-dialog__content textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated);color:var(--text-primary);font:inherit}
 .adili-dialog__actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 @media(max-width:520px){.adili-dialog__panel{padding:20px 16px}.adili-dialog__actions>*{flex:1}}
+
+/* Keyboard-only skip navigation: visible when reached by keyboard. */
+.skip-link{position:absolute!important;top:-120px!important;left:12px!important;z-index:10001!important;padding:10px 14px!important;border-radius:10px!important;background:var(--accent-primary)!important;color:#fff!important;text-decoration:none!important}
+.skip-link:focus,.skip-link:focus-visible{top:12px!important}
