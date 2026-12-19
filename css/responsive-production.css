@@ -1015,3 +1015,96 @@ body{min-width:320px}
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================================================
+   ADILI RESPONSIVE HARDENING — phone and small tablet
+   Prevents clipped content, cramped controls and grid overflow.
+   ========================================================= */
+html, body { min-width: 320px; }
+body { overflow-x: clip; }
+@media (max-width: 767px) {
+  body:not(.market) .layout { display:block!important; width:100%!important; }
+  body:not(.market) .layout > .sidebar {
+    position:fixed!important; inset:0 auto 0 0!important;
+    width:min(300px,88vw)!important; max-width:88vw!important;
+    height:100dvh!important; overflow-y:auto!important;
+    z-index:1300!important;
+  }
+  body:not(.market) .layout > .main {
+    display:block!important; width:100%!important; min-width:0!important;
+    max-width:100%!important; margin:0!important;
+    padding:12px 0 max(28px,env(safe-area-inset-bottom))!important;
+  }
+  body:not(.market) .main > * { min-width:0!important; }
+  body:not(.market) .main :is(.grid,.grid-2,.grid-3,.grid-4,.stats-grid,.metric-grid,.analytics-cards,.dashboard-cards,.reservation-grid,.message-grid) {
+    grid-template-columns:minmax(0,1fr)!important;
+    min-width:0!important;
+    width:100%!important;
+  }
+  body:not(.market) .main :is(.toolbar,.filters,.filter-bar,.table-toolbar,.page-actions,.section-actions) {
+    display:flex!important; flex-wrap:wrap!important; align-items:stretch!important;
+    gap:8px!important; min-width:0!important; max-width:100%!important;
+  }
+  body:not(.market) .main :is(.toolbar,.filters,.filter-bar,.table-toolbar,.page-actions,.section-actions) > * {
+    min-width:0!important; max-width:100%!important; flex:1 1 135px!important;
+  }
+  body:not(.market) .main :is(.card,.panel,.section-card,.table-card,.set-card,.chart-card,.analytics-card) {
+    width:100%!important; max-width:100%!important; min-width:0!important;
+    overflow-wrap:anywhere;
+  }
+  body:not(.market) .main :is(h1,h2,h3,h4,p,small,label,th,td) {
+    overflow-wrap:anywhere;
+  }
+  body:not(.market) .main :is(.chart,.chart-wrap,.chart-container,.canvas-wrap,canvas,svg) {
+    max-width:100%!important; min-width:0!important;
+  }
+  body:not(.market) .main :is(.table-wrap,.table-scroll,.orders-scroll,.table-responsive) {
+    display:block!important; width:100%!important; max-width:100%!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+  }
+  body:not(.market) .main :is(.table-wrap,.table-scroll,.orders-scroll,.table-responsive) table {
+    width:max-content!important; min-width:640px!important; max-width:none!important;
+  }
+  body:not(.market) .main :is(input,select,textarea) {
+    width:100%; max-width:100%!important; min-width:0!important;
+  }
+  body:not(.market) .main button, body:not(.market) .main .btn {
+    max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  }
+  body:not(.market) .main .topbar .topbar__actions > * {
+    flex:1 1 135px!important;
+  }
+  body.market .topbar { padding-left:12px!important; padding-right:12px!important; }
+  body.market .topbar-inner { gap:8px!important; min-width:0!important; }
+  body.market .topbar .wordmark { min-width:0!important; }
+  body.market .topbar .brand-lockup small { display:none!important; }
+  body.market .topbar .header-controls { min-width:0!important; gap:7px!important; }
+  body.market .topbar .cart-trigger { min-height:42px!important; padding:7px 9px!important; }
+  body.market .topbar .mobile-menu { width:42px!important; height:42px!important; }
+  body.market .hero { margin:12px auto!important; }
+  body.market .hero-content { padding:38px 16px!important; }
+  body.market .hero .search-panel { display:flex!important; flex-direction:column!important; width:100%!important; }
+  body.market .hero .search-panel > * { width:100%!important; min-width:0!important; }
+  body.market .restaurant-grid,
+  body.market .experience-grid,
+  body.market .steps,
+  body.market .footer-grid { grid-template-columns:minmax(0,1fr)!important; }
+  body.market .section-head { align-items:flex-start!important; flex-wrap:wrap!important; gap:12px!important; }
+  body.market .restaurant-card { min-width:0!important; }
+  body.market .footer-bottom { flex-direction:column!important; align-items:flex-start!important; gap:8px!important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:not(.market) .layout { grid-template-columns: minmax(0,1fr)!important; }
+  body:not(.market) .layout > .main { min-width:0!important; width:100%!important; }
+  body:not(.market) .main :is(.grid-3,.grid-4,.stats-grid,.metric-grid,.analytics-cards,.dashboard-cards) {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body:not(.market) .main :is(.card,.panel,.section-card,.table-card,.chart-card) { min-width:0!important; }
+  body:not(.market) .main :is(.table-wrap,.table-scroll,.orders-scroll,.table-responsive) { max-width:100%!important; overflow-x:auto!important; }
+}
+@media (max-width: 360px) {
+  body:not(.market) .main > :not(.topbar) { margin-inline:10px!important; max-width:calc(100% - 20px)!important; }
+  body.market .topbar .cart-trigger { font-size:11px!important; padding-inline:7px!important; }
+  body.market .topbar .brand-mark { width:30px!important; height:30px!important; }
+}
