@@ -1,4 +1,4 @@
-/* Topbar: date range picker, export, notifications */
+/* Topbar: date range picker and notifications */
 (() => {
   "use strict";
 
