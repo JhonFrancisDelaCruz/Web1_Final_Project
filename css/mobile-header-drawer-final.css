@@ -182,3 +182,59 @@ body.theme-dark .hero .hero-note{
   border:1px solid rgba(255,255,255,.2)!important;
   box-shadow:none!important;
 }
+
+
+/* Discover controls: enforce matching theme surfaces and remove button-edge artifacts. */
+html[data-theme="dark"] #heroSearch #heroPrice,
+html[data-theme="dark"] .hero .search-panel #heroPrice{
+  color-scheme:dark!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  background-color:rgba(18,26,22,.88)!important;
+  color:#F9FAFB!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #heroSearch #heroPrice option,
+html[data-theme="dark"] .hero .search-panel #heroPrice option{
+  background-color:#121A16!important;
+  color:#F9FAFB!important;
+}
+html[data-theme="light"] #heroSearch #heroPrice,
+html[data-theme="light"] .hero .search-panel #heroPrice{
+  color-scheme:light!important;
+}
+html[data-theme="dark"] #heroSearch>button[type="submit"],
+html[data-theme="dark"] .hero .search-panel>button[type="submit"]{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background-clip:padding-box!important;
+  isolation:isolate!important;
+}
+html[data-theme="dark"] #heroSearch>button[type="submit"]::before,
+html[data-theme="dark"] #heroSearch>button[type="submit"]::after,
+html[data-theme="dark"] .hero .search-panel>button[type="submit"]::before,
+html[data-theme="dark"] .hero .search-panel>button[type="submit"]::after{
+  content:none!important;
+  display:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html[data-theme="light"] #mainNav .nav-actions #signInLink,
+html[data-theme="light"] .topbar #signInLink{
+  background:#FFFFFF!important;
+  color:#1F2937!important;
+  border:1px solid #D1D5DB!important;
+  border-radius:9999px!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #mainNav .nav-actions #signInLink,
+html[data-theme="dark"] .topbar #signInLink{
+  background:#18251F!important;
+  color:#F9FAFB!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:9999px!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.18)!important;
+}
