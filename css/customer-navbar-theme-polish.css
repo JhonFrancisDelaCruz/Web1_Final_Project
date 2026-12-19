@@ -124,3 +124,24 @@ body.theme-dark:not(.market) .topbar .nav-cta{
 @media(max-width:600px){
   body:not(.market) .topbar .header-controls{height:auto!important}
 }
+
+/* Flat center navigation group: remove its wrapper frame, not the CTA button styling. */
+header.topbar > .topbar-inner > nav#mainNav.main-nav,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions,
+header.topbar > .topbar-inner > nav#mainNav.main-nav::before,
+header.topbar > .topbar-inner > nav#mainNav.main-nav::after,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::before,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::after,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::before,
+header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::after{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-inline:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
