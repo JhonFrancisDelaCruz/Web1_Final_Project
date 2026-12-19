@@ -118,3 +118,27 @@ body.theme-dark:not(.market) .main :is(.tab.is-active,.msg-tab.is-active) { back
 @media(prefers-reduced-motion:reduce) {
   body:not(.market) *, body:not(.market) *::before, body:not(.market) *::after { scroll-behavior:auto !important; transition:none !important; }
 }
+
+/* DARK MODE PATCH — neutralize light inline panels and nested surfaces. */
+body.theme-dark:not(.market) .main .profile-demo-note,
+html.theme-dark body:not(.market) .main .profile-demo-note {
+  background:#263b4b !important;
+  border-color:#435967 !important;
+  color:#e4ece8 !important;
+}
+body.theme-dark:not(.market) .main .profile-demo-note strong,
+html.theme-dark body:not(.market) .main .profile-demo-note strong {
+  color:#f1f5f2 !important;
+}
+body.theme-dark:not(.market) .main .profile-demo-note p,
+html.theme-dark body:not(.market) .main .profile-demo-note p {
+  color:#c4d0d5 !important;
+}
+body.theme-dark:not(.market) .main :is(.set-card,.billing,.card,.panel,.table-card,.msg-panel) :is(.notice,.note,.info-box,.helper-box,.empty-state,.empty-row) {
+  background:#263b4b !important;
+  border-color:#435967 !important;
+  color:#dce6e8 !important;
+}
+body.theme-dark:not(.market) .main :is(.set-card,.billing,.card,.panel,.table-card,.msg-panel) :is(.notice,.note,.info-box,.helper-box,.empty-state,.empty-row) :is(p,span,strong,small) {
+  color:inherit;
+}
