@@ -307,9 +307,9 @@ body:not(.market) .layout>.sidebar .restaurant-nav a .nav-icon {
   font-size: 15px;
 }
 body:not(.market) .layout>.sidebar .restaurant-nav a[aria-current="page"] {
-  background: #29475a;
-  box-shadow: inset 3px 0 #d1b27a;
-  color: #fff;
+  background: color-mix(in srgb, var(--accent-primary, #10B981) 12%, var(--bg-surface, #171512)) !important;
+  box-shadow: inset 3px 0 var(--accent-primary, #10B981);
+  color: var(--text-primary, #FAF7F2) !important;
 }
 body:not(.market) .layout>.sidebar .nav--bottom {
   gap: 5px;
