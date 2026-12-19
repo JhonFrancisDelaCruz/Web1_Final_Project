@@ -1523,3 +1523,13 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
   box-shadow: none !important;
   border-color: transparent !important;
 }
+
+
+/* Keep every workspace title group transparent, not only its outer header. */
+:where(div:has(> .market-eyebrow):has(> h1):has(> .page-subtitle)) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
