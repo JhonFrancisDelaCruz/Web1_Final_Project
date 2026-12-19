@@ -112,44 +112,6 @@
     p.addEventListener("click", (e) => e.stopPropagation());
   });
 
-  // Export buttons — download visible table as CSV when possible
-  function tableToCSV(table) {
-    const rows = [...table.querySelectorAll("tr")].filter((r) => !r.hidden);
-    return rows.map((row) => {
-      return [...row.querySelectorAll("th,td")].map((cell) => {
-        const text = cell.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""');
-        return `"${text}"`;
-      }).join(",");
-    }).join("\n");
-  }
-
-  document.querySelectorAll("[data-export], #exportBtn").forEach((btn) => {
-    const label = (btn.textContent || "").toLowerCase();
-    const isExport = btn.hasAttribute("data-export") || btn.id === "exportBtn";
-    if (!isExport) return;
-    if (btn.dataset.boundExport === "1") return;
-    btn.dataset.boundExport = "1";
-    btn.addEventListener("click", () => {
-      const table = document.querySelector(".table-scroll table, .table-card table, .orders-scroll table, table");
-      const page = (document.querySelector(".topbar h1")?.textContent || "report").trim().toLowerCase().replace(/\s+/g, "-");
-      if (table) {
-        const csv = tableToCSV(table);
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = page + "-report.csv";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        toast("Report exported as CSV.");
-      } else {
-        toast("Report exported (no table data on this page).");
-      }
-    });
-  });
-
   // Restore saved date range labels
   try {
     const saved = JSON.parse(localStorage.getItem("adili.demo.dateRange") || "null");
