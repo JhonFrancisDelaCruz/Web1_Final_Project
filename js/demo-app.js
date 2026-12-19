@@ -1,4 +1,4 @@
-/* Adili static demo app: browser-only interactions and persistence. */
+/* Adili workspace interactions and browser-local persistence. */
 (() => {
   "use strict";
 
@@ -42,7 +42,7 @@
   }
 
   // Restore browser-saved table rows before each page's own script initializes.
-  ["productRows", "catRows", "orderRows", "catTrack"].forEach(id => {
+  ["productRows", "catRows", "catTrack"].forEach(id => {
     const body = document.getElementById(id);
     const saved = read("table." + id, null);
     if (body && typeof saved === "string") body.innerHTML = saved;
@@ -93,7 +93,6 @@
   const tableTargets = {
     "productRows": "Search products…",
     "catRows": "Search categories…",
-    "orderRows": "Search orders…",
     "customerRows": "Search customers…"
   };
   Object.entries(tableTargets).forEach(([id, placeholder]) => {
@@ -267,28 +266,6 @@
     });
   }
 
-  // Order action buttons cycle through local statuses; no real orders are transmitted.
-  const orderBody = document.getElementById("orderRows");
-  if (orderBody) {
-    const statuses = ["pending", "preparing", "delivered", "canceled"];
-    orderBody.addEventListener("click", event => {
-      const button = event.target.closest("button");
-      if (!button) return;
-      const row = button.closest("tr[data-status]");
-      if (!row) return;
-      const current = statuses.indexOf(row.dataset.status);
-      const next = statuses[(current + 1 + statuses.length) % statuses.length];
-      row.dataset.status = next;
-      const badge = row.querySelector(".badge");
-      if (badge) {
-        badge.textContent = next.charAt(0).toUpperCase() + next.slice(1);
-        badge.className = "badge badge--" + next;
-      }
-      persistTable("orderRows");
-      toast("Order status updated locally to " + next + ".");
-    });
-  }
-
   // Customer search remains effective after the customer list re-renders.
   const customerBody = document.getElementById("customerRows");
   if (customerBody) {
@@ -302,17 +279,8 @@
     }
   }
 
-  // Keep the dashboard notification icon responsive in this offline demo.
   // Notifications UI is handled by topbar.js (dropdown panel).
 
   // The messages page saves full conversation state in js/messages.js.
 
-  // Make unsupported placeholder links explain themselves instead of jumping to page top.
-  document.querySelectorAll('a[href="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      const label = link.textContent.trim() || link.getAttribute("aria-label") || "This action";
-      toast(label + " is a visual demo control and is not connected.");
-    });
-  });
 })();
