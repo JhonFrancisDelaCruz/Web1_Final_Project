@@ -879,3 +879,70 @@
   .analytics-page .rank-list--large .price { font-size:10px; }
   .analytics-page #salesChart { min-height:185px; }
 }
+
+
+/* Final fixes: readable product names, dark-mode links, and Analytics header theme control. */
+.analytics-page .rank-list--large {
+  width:100% !important;
+  min-width:0 !important;
+}
+.analytics-page .rank-list--large > li {
+  display:grid !important;
+  grid-template-columns:28px minmax(0,1fr) !important;
+  align-items:center !important;
+  gap:10px !important;
+  min-width:0 !important;
+}
+.analytics-page .rank-list--large .rank-info {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:4px !important;
+  min-width:0 !important;
+  width:100% !important;
+}
+.analytics-page .rank-list--large .rank-info strong,
+.analytics-page .rank-list--large .rank-info small {
+  display:block !important;
+  min-width:0 !important;
+  white-space:normal !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+  hyphens:none !important;
+}
+.analytics-page .rank-list--large .rank-info strong {
+  color:var(--text-primary) !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+}
+.analytics-page .rank-list--large .rank-info small {
+  color:var(--text-secondary) !important;
+  font-size:10px !important;
+  line-height:1.4 !important;
+}
+html[data-theme="dark"] .analytics-page .view-all,
+.analytics-page[data-theme="dark"] .view-all {
+  color:#34D399 !important;
+}
+.analytics-page .analytics-theme-toggle {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:42px !important;
+  min-width:66px !important;
+  padding:9px 13px !important;
+  border:1px solid var(--border-subtle) !important;
+  border-radius:11px !important;
+  background:var(--bg-surface) !important;
+  color:var(--text-primary) !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  white-space:nowrap !important;
+}
+.analytics-page .analytics-theme-toggle:hover {
+  border-color:var(--accent-primary) !important;
+}
+@media(max-width:480px) {
+  .analytics-page .topbar__actions .analytics-theme-toggle,
+  .analytics-page .topbar__actions .notif { width:100% !important; }
+  .analytics-page .topbar__actions .notif { display:flex; justify-content:flex-end; }
+}
