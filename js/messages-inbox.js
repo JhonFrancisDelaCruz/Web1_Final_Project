@@ -30,7 +30,7 @@ root.addEventListener('submit',event=>{
  const thread=threads.find(item=>item.id===active);
  if(!text||!thread)return;
  thread.messages=Array.isArray(thread.messages)?thread.messages:[];
- thread.messages.push({from:'owner',text,date:new Date().toLocaleString('en-PH')});
+ thread.messages.push({from:'owner',text,date:new Date().toISOString()});
  if(write())render();
 });
 window.addEventListener('storage',event=>{if(event.key===KEY){threads=read();if(!threads.some(thread=>thread.id===active))active=null;render()}});
