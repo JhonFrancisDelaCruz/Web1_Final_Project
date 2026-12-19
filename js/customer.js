@@ -3,6 +3,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => "₱" + Number(n).toLocaleString("en-PH", { maximumFractionDigits: 2 });
+const formatDate = value => window.AdiliComponents?.formatDate ? window.AdiliComponents.formatDate(value) : "—";
+const formatDateTime = value => window.AdiliComponents?.formatDateTime ? window.AdiliComponents.formatDateTime(value) : "—";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toast = msg => {
   let el = $("#marketToast");
@@ -218,7 +220,7 @@ if (bookingForm) {
     const booking = service.book({ restaurantId: r.id, restaurantName: r.name, guestName, phone, date: dateVal, time, guests, notes: String(data.get("notes") || "").trim() });
     if (!booking) { toast("Could not save your reservation. Check browser storage and try again."); return; }
     const conf = $("#bookingConfirmation");
-    if (conf) conf.innerHTML = `<div class="confirmation-card"><p class="market-eyebrow">Request saved</p><h3>Reservation request received</h3><p><strong>Reference:</strong> ${esc(booking.id)}<br><strong>Restaurant:</strong> ${esc(r.name)}<br><strong>When:</strong> ${esc(booking.date)} at ${esc(booking.time)}<br><strong>Guests:</strong> ${booking.guests}</p><p>Status: <strong>Pending confirmation (demo)</strong>. This request is saved only in your browser and has not been sent to the restaurant.</p><a class="market-link" href="my-reservations.html">View my reservations</a></div>`;
+    if (conf) conf.innerHTML = `<div class="confirmation-card"><p class="market-eyebrow">Request saved</p><h3>Reservation request received</h3><p><strong>Reference:</strong> ${esc(booking.id)}<br><strong>Restaurant:</strong> ${esc(r.name)}<br><strong>When:</strong> ${esc(formatDate(booking.date))} at ${esc(booking.time)}<br><strong>Guests:</strong> ${booking.guests}</p><p>Status: <strong>Pending confirmation (demo)</strong>. This request is saved only in your browser and has not been sent to the restaurant.</p><a class="market-link" href="my-reservations.html">View my reservations</a></div>`;
     bookingForm.reset();
     if (date) { const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset()); date.min = today.toISOString().slice(0, 10); }
     toast("Reservation request saved.");
@@ -233,7 +235,7 @@ if (ordersHost) {
       <div>
         <p class="market-eyebrow">Order reference</p>
         <h3>${esc(o.id)}</h3>
-        <p class="order-meta">${new Date(o.createdAt).toLocaleString()} · ${esc(o.fulfillment || "Order")}</p>
+        <p class="order-meta">${esc(formatDateTime(o.createdAt))} · ${esc(o.fulfillment || "Order")}</p>
       </div>
       <div style="text-align:right">
         <span class="status-pill status-${esc((o.status || "received").toLowerCase())}">${esc(o.status || "Received")}</span>
