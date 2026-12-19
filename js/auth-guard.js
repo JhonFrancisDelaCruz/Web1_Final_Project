@@ -1,14 +1,11 @@
-/* Workspace access requires a locally registered owner or administrator account. */
+/* Restaurant workspace access is limited to registered restaurant-owner accounts. */
 (() => {
   "use strict";
   try {
     const raw = localStorage.getItem("adili.session") || sessionStorage.getItem("adili.session");
     const session = raw ? JSON.parse(raw) : null;
-    const allowed = session && session.mode === "user" && ["partner", "admin"].includes(session.role);
-    const adminPage = document.body.classList.contains("admin-operations");
-    if (!allowed || (adminPage && session.role !== "admin")) {
-      window.location.replace("../login?role=" + (adminPage ? "admin" : "partner"));
-    }
+    const allowed = session && session.mode === "user" && session.role === "partner";
+    if (!allowed) window.location.replace("../login?role=partner");
   } catch {
     window.location.replace("../login?role=partner");
   }
