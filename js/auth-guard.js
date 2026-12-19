@@ -5,8 +5,8 @@
     const raw = localStorage.getItem("adili.session") || sessionStorage.getItem("adili.session");
     const session = raw ? JSON.parse(raw) : null;
     const allowed = session && session.mode === "user" && session.role === "partner";
-    if (!allowed) window.location.replace("../login?role=partner");
+    if (!allowed) window.location.replace("login.html?role=partner");
   } catch {
-    window.location.replace("../login?role=partner");
+    window.location.replace("login.html?role=partner");
   }
 })();
