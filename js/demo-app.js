@@ -226,7 +226,22 @@
   if (categoryBody) {
     let selectedCategoryRow = null;
     categoryBody.addEventListener("click", event => {
-      if (event.target.closest(".js-more")) selectedCategoryRow = event.target.closest("tr");
+      const more = event.target.closest(".js-more");
+      if (more) { selectedCategoryRow = more.closest("tr"); return; }
+      const edit = event.target.closest('button[aria-label^="Edit "]');
+      if (!edit) return;
+      const row = edit.closest("tr[data-name]");
+      if (!row) return;
+      const currentName = row.dataset.name || "";
+      const nextName = prompt("Category name:", currentName);
+      if (!nextName || !nextName.trim()) return;
+      row.dataset.name = nextName.trim();
+      const nameNode = row.querySelector(".cat-name span:last-child");
+      if (nameNode) nameNode.textContent = nextName.trim();
+      else row.querySelector("td")?.replaceChildren(document.createTextNode(nextName.trim()));
+      persistTable("catRows");
+      document.getElementById("tableSearch")?.dispatchEvent(new Event("input", { bubbles: true }));
+      toast("Category updated.");
     });
     const menu = document.getElementById("rowMenu");
     if (menu) menu.addEventListener("click", event => {
