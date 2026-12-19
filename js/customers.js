@@ -107,7 +107,7 @@
                 '<td class="ctable__left">' + c.email + '</td>' +
                 '<td class="ctable__left">' + c.phone + '</td>' +
                 '<td>' + c.orders + '</td>' +
-                '<td>$' + c.spent.toFixed(2) + '</td>' +
+                '<td>₱' + c.spent.toFixed(2) + '</td>' +
                 '<td><span class="badge ' + badge + '">' + c.status + '</span></td>' +
                 '<td>' + c.joined + '</td>' +
                 '<td><button class="icon-action" type="button" aria-label="More options for ' + c.name + '">' +
