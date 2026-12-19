@@ -148,3 +148,9 @@ body.theme-dark .topbar > #mainNav.main-nav a { color:#edf4ef !important; }
 body.theme-dark .topbar > #mainNav.main-nav a:hover,
 body.theme-dark .topbar > #mainNav.main-nav a:focus-visible,
 body.theme-dark .topbar > #mainNav.main-nav a.active { background:#294235 !important; border-color:#456b55 !important; color:#c8ecd5 !important; }
+
+@media(max-width:1100px){
+  .topbar>.main-nav{background:#fff!important}
+  .topbar>.main-nav a{font-size:14px!important}
+  body.theme-dark .topbar>.main-nav{background:#17271f!important}
+}
