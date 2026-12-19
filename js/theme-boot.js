@@ -57,10 +57,17 @@
       : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
   }
 
+  function syncBodyThemeClass(theme) {
+    if (!document.body) return;
+    document.body.classList.toggle("theme-dark", theme === "dark");
+    document.body.classList.toggle("theme-light", theme === "light");
+  }
+
   function applyTheme(theme) {
     theme = theme === "light" ? "light" : "dark";
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
+    syncBodyThemeClass(theme);
     try { localStorage.setItem(KEY, theme); } catch (error) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0E0D0B" : "#FAF8F5");
@@ -78,6 +85,7 @@
 
   function placeButton() {
     if (!document.body) return;
+    syncBodyThemeClass(root.dataset.theme === "light" ? "light" : "dark");
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
 
     if (isWorkspacePage()) {
