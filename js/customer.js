@@ -3,7 +3,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => "₱" + Number(n).toLocaleString("en-PH", { maximumFractionDigits: 2 });
-const esc = s => String(s ? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toast = msg => {
   let el = $("#marketToast");
   if (!el) { el = document.createElement("div"); el.id = "marketToast"; el.className = "market-toast"; el.setAttribute("role","status"); el.setAttribute("aria-live","polite"); document.body.append(el); }
