@@ -123,9 +123,9 @@
     }).join("\n");
   }
 
-  document.querySelectorAll("[data-export], #exportBtn, #exportCustomers, button.btn").forEach((btn) => {
+  document.querySelectorAll("[data-export], #exportBtn").forEach((btn) => {
     const label = (btn.textContent || "").toLowerCase();
-    const isExport = btn.hasAttribute("data-export") || btn.id === "exportBtn" || btn.id === "exportCustomers" || label.includes("export");
+    const isExport = btn.hasAttribute("data-export") || btn.id === "exportBtn";
     if (!isExport) return;
     if (btn.dataset.boundExport === "1") return;
     btn.dataset.boundExport = "1";
