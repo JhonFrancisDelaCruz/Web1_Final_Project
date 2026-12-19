@@ -51,3 +51,10 @@ The `services/restaurant-service.js` file is a service layer using browser `loca
 - Put presentation only in `css/`.
 - Put route/page markup in `pages/`.
 - Keep images, icons, and static media in `assets/` or `components/`.
+
+
+## Public dining marketplace
+
+The root route (`/`) now serves the Adili diner-facing static marketplace. Clean routes include `/restaurants`, `/restaurants/:slug`, `/checkout`, `/reserve/:slug`, `/activity`, `/partners`, `/about`, `/login`, and `/register`. Vercel rewrites these paths to the root app shell while preserving existing static files under `/pages/` for the restaurant management workspace and earlier customer pages.
+
+The public marketplace is implemented in the repository's existing vanilla HTML/CSS/JavaScript stack (no React or additional package dependencies). `css/marketplace.css` contains its responsive design system and `js/marketplace.js` contains the mock Philippine restaurant/menu data, client-side route rendering, filters, cart, checkout, reservations, partner pricing preview, and local activity state. Cart, order, and reservation records use browser `localStorage` only. No backend, account authentication, payment processing, live restaurant availability, or real order transmission is connected. Restaurant names, sample menus, ratings, order records, and partner dashboard figures are illustrative prototype content.
