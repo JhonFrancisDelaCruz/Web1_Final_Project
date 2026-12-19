@@ -9,6 +9,10 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   if (!rowsBody || !countText || !searchBox) return;
 
+  function readActualOrders() {
+    try { var value = JSON.parse(localStorage.getItem('adili.orders') || '[]'); return Array.isArray(value) ? value : []; }
+    catch (error) { return []; }
+  }
   function readOrders() { return readActualOrders(); }
   function saveOrders(items) {
     try { localStorage.setItem('adili.orders', JSON.stringify(items)); } catch (error) {}
@@ -51,7 +55,7 @@
         '<td><strong>' + esc(order.name || 'Restaurant') + '</strong><small class="order-items-detail">' + esc(order.items || '') + '</small></td>' +
         '<td>' + money(order.total) + '</td>' +
         '<td><span class="badge ' + badge + '">' + esc(label) + '</span></td>' +
-        '<td>Not processed</td>' +
+        '<td>' + esc(order.payment || '—') + '</td>' +
         '<td><label class="sr-only" for="order-status-' + esc(order.id) + '">Update order ' + id + ' status</label>' +
         '<select class="order-status-select" id="order-status-' + esc(order.id) + '" data-order-status="' + id + '">' +
         '<option value="Pending"' + (currentStatus === 'Pending' ? ' selected' : '') + '>Pending</option>' +
