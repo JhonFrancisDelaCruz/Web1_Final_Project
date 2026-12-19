@@ -17,7 +17,7 @@ const visibleThreads=()=>threads.filter(thread=>{
  const match=[thread.customer,thread.email,thread.restaurant,thread.subject,lastMessage(thread)?.text].join(' ').toLowerCase().includes(query.toLowerCase());
  return match&&(filter==='all'||needsReply(thread));
 });
-const empty=(title,detail)=>'<div class="inbox-empty"><span class="inbox-empty__icon" aria-hidden="true">✉</span><strong>'+esc(title)+'</strong><p>'+esc(detail)+'</p></div>';
+const empty=(title,detail)=>'<div class="inbox-empty"><span class="inbox-empty__icon" aria-hidden="true">'+(UI.icon?UI.icon('messages',21):'')+'</span><strong>'+esc(title)+'</strong><p>'+esc(detail)+'</p></div>';
 function renderList(items){
  if(!items.length)return empty(query?'No matching conversations':'Your inbox is clear',query?'Try another name, restaurant, or keyword.':'Customer enquiries will appear here when someone contacts your restaurant.');
  return '<div class="inbox-thread-list" role="list">'+items.map(thread=>{
