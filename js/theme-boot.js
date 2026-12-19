@@ -94,15 +94,21 @@
     var staticHeader = document.querySelector("header.topbar, .page-header, .site-header");
     if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
     else if (customerHeader) customerHeader.appendChild(button);
-    else if (staticHeader) {
-      var staticActions = staticHeader.querySelector(".topbar__actions, .topbar-actions, .header-actions");
-      if (!staticActions) {
-        staticActions = document.createElement("div");
-        staticActions.className = "topbar__actions";
-        staticHeader.appendChild(staticActions);
+    else {
+      if (!staticHeader) {
+        staticHeader = document.createElement("header");
+        staticHeader.className = "topbar adili-generated-topbar";
+        staticHeader.innerHTML = '<div class="topbar-inner"><a class="wordmark" href="/" aria-label="Adili home"><span class="brand-mark">a.</span><span class="brand-lockup"><strong>adili</strong><small>THE DINING EXPERIENCE</small></span></a><div class="header-controls" aria-label="Header controls"></div></div>';
+        document.body.insertBefore(staticHeader, document.body.firstChild);
       }
-      staticActions.appendChild(button);
-    } else button.remove();
+      var staticControls = staticHeader.querySelector(".header-controls, .topbar__actions, .topbar-actions, .header-actions");
+      if (!staticControls) {
+        staticControls = document.createElement("div");
+        staticControls.className = "header-controls";
+        staticHeader.querySelector(".topbar-inner")?.appendChild(staticControls);
+      }
+      staticControls.appendChild(button);
+    }
     button.className = "theme-toggle";
     button.removeAttribute("role");
     button.removeAttribute("aria-checked");
