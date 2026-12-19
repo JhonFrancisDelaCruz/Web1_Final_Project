@@ -63,3 +63,18 @@ input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Smooth workspace theme crossfade without animating layout. */
+html,body,.layout,.main,.main-content,.sidebar,.topbar,.card,.panel,.section-card,
+.table-card,.set-card,.kpi,.stat-card,.chart-card,.billing,.market-panel,
+input,select,textarea,button,a{
+  transition-property:background-color,color,border-color,box-shadow,fill,stroke;
+  transition-duration:200ms;
+  transition-timing-function:ease;
+}
+@media(prefers-reduced-motion:reduce){
+  html,body,.layout,.main,.main-content,.sidebar,.topbar,.card,.panel,.section-card,
+  .table-card,.set-card,.kpi,.stat-card,.chart-card,.billing,.market-panel,
+  input,select,textarea,button,a{transition:none!important}
+}
