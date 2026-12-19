@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storefront Menu | Adili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/admin-operations.css"><link rel="stylesheet" href="../css/admin-responsive-recovery.css"><link rel="stylesheet" href="../css/admin-workspace-redesign.css"><link rel="stylesheet" href="../css/admin-compact-polish.css"><link rel="stylesheet" href="../css/responsive-experience.css">
+<script src="../js/theme-boot.js"></script>
+</head>
+<body class="admin-operations">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="layout">
+<aside class="sidebar"><a class="brand" href="dashboard.html">Adili</a><a class="sidebar-customer-link" href="../index.html">↗ Customer View</a>
+<nav class="nav" aria-label="Main"><a href="dashboard.html">Dashboard</a><a href="orders.html">Orders</a><a href="admin-reservations.html">Reservations</a><a href="owner-menu.html" aria-current="page">Storefront Menu</a><a href="admin-restaurants.html">Restaurants</a></nav>
+<nav class="nav nav--bottom" aria-label="Account"><a href="login.html" id="logoutLink" data-logout-link>Log out</a></nav></aside>
+<main class="main" id="mainContent">
+<header class="topbar"><div><p class="market-eyebrow">Restaurant owner workspace</p><h1>Storefront Menu</h1><p class="page-subtitle">Add dishes and control what diners can order. Changes appear on the diner storefront in this browser.</p></div></header>
+<section class="section-card"><div class="section-head"><div><h2>Choose restaurant</h2><p>Manage menu items for a listed restaurant.</p></div><select id="ownerRestaurant" aria-label="Choose restaurant"></select></div>
+<form id="ownerMenuForm" class="form-grid"><label class="form-field">Dish name<input id="dishName" required maxlength="80"></label><label class="form-field">Category<select id="dishCategory"><option>Popular</option><option>Main Dishes</option><option>Drinks</option><option>Desserts</option></select></label><label class="form-field">Price (₱)<input id="dishPrice" type="number" min="1" step="1" required></label><label class="form-field full">Description<textarea id="dishDescription" rows="2" maxlength="180"></textarea></label><div class="form-actions"><button class="btn btn-primary" type="submit">Add menu item</button></div></form></section>
+<section class="section-card"><div class="section-head"><div><h2>Menu availability</h2><p id="ownerMenuCount" aria-live="polite"></p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Dish</th><th>Category</th><th>Price</th><th>Availability</th><th>Action</th></tr></thead><tbody id="ownerMenuRows"></tbody></table></div></section>
+</main></div>
+<script src="../js/owner-menu.js"></script><script src="../js/auth-guard.js" defer></script>
+</body></html>
