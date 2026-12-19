@@ -21,7 +21,7 @@
   products.forEach(product => { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
   orders.forEach(order => {
     const text = String(order.items || '');
-    const pattern = /([^,]+?)(?:\\s*×\\s*(\\d+))?(?:,|$)/g;
+    const pattern = /([^,]+?)(?:\s*×\s*(\d+))?(?:,|$)/g;
     let match;
     while ((match = pattern.exec(text)) !== null) {
       const name = match[1].trim(); if (!name) continue;
