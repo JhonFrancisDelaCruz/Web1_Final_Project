@@ -166,8 +166,9 @@
     var list = document.getElementById('recentOrders');
     if (!list) return;
     clear(list);
-    if (!validOrders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
-    validOrders.slice(0, 6).forEach(function (order) {
+    var recentOrders = orders.filter(function (order) { return !['cancelled','canceled'].includes(String(order.status || '').toLowerCase()); }).slice(0, 6);
+    if (!recentOrders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
+    recentOrders.forEach(function (order) {
       var item = el('li', 'order-item');
       var thumb = el('span', 'thumb', order.icon);
       thumb.setAttribute('aria-hidden', 'true');
