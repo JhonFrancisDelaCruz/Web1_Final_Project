@@ -21,7 +21,10 @@
       }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
     }
     const scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll(revealSelector).forEach((element, index) => {
+    const candidates = [];
+    if (scope.matches && scope.matches(revealSelector)) candidates.push(scope);
+    candidates.push(...scope.querySelectorAll(revealSelector));
+    candidates.forEach((element, index) => {
       if (seen.has(element)) return;
       seen.add(element);
       element.classList.add("motion-reveal");
