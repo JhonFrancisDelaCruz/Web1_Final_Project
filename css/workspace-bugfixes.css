@@ -32,7 +32,7 @@
  min-width:0;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important
 }
 .status-list .status__row small,.status-list .status__row strong,.activity time{white-space:nowrap}
-.activity li{grid-template-columns:minmax(0,1fr) auto!important;gap:12px}
+.activity li{grid-template-columns:32px minmax(0,1fr) max-content!important;gap:12px}
 .activity li>span{display:block;white-space:normal}
 .activity strong,.activity small{display:block;white-space:normal}
 .activity strong{overflow-wrap:anywhere}
@@ -42,5 +42,7 @@
 .category-add-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:16px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface);color:var(--text-primary)}
 .category-add-panel p{margin:4px 0 0;color:var(--text-secondary)}
 .category-add-panel button{white-space:nowrap}
-@media(max-width:760px){.activity li{grid-template-columns:minmax(0,1fr)!important}.activity time{justify-self:start}.orders-scroll .otable{min-width:880px}}
+@media(max-width:760px){.activity li{grid-template-columns:32px minmax(0,1fr)!important}.activity time{grid-column:2;justify-self:start}.orders-scroll .otable{min-width:880px}}
 @media(prefers-reduced-motion:reduce){.orders-scroll{scroll-behavior:auto!important}}
+
+.activity .analytics-order-id,.activity .analytics-status,.activity .analytics-currency{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none}
