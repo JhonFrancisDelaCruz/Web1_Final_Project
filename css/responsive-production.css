@@ -610,3 +610,235 @@ body{min-width:320px}
     transform: none;
   }
 }
+
+
+/* =========================================================
+   MOBILE WORKSPACE — horizontal card rails + compact layouts
+   Applies to dashboard, analytics, customers, products,
+   categories, reservations, messages, menu and settings.
+   ========================================================= */
+@media (max-width: 680px) {
+  body:not(.market) {
+    overflow-x: clip;
+  }
+
+  body:not(.market) .layout,
+  body:not(.market) .layout > .main,
+  body:not(.market) .main {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body:not(.market) .layout > .main {
+    padding: 14px 0 max(28px, env(safe-area-inset-bottom)) !important;
+  }
+
+  body:not(.market) .main > :not(.topbar) {
+    margin-inline: 14px;
+    max-width: calc(100% - 28px);
+  }
+
+  body:not(.market) .main > .topbar {
+    margin: 0 14px 16px !important;
+    padding: 12px 0 14px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  body:not(.market) .main > .topbar > div:first-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body:not(.market) .main > .topbar h1 {
+    font-size: clamp(23px, 6vw, 29px) !important;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  body:not(.market) .main > .topbar .page-subtitle {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  body:not(.market) .main > .topbar .topbar__actions {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  body:not(.market) .main > .topbar .topbar__actions > * {
+    flex: 1 1 145px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* KPI/stat cards become swipeable horizontal rails. */
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 11px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 0 17px !important;
+    padding: 2px 14px 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 14px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) > :is(.kpi, .pstat) {
+    flex: 0 0 clamp(230px, 76vw, 310px) !important;
+    width: clamp(230px, 76vw, 310px) !important;
+    min-width: 0 !important;
+    max-width: 86vw !important;
+    min-height: 104px !important;
+    scroll-snap-align: start;
+    margin: 0 !important;
+  }
+
+  /* Dashboard and analytics chart/summary cards scroll one card at a time. */
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid
+  ) {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 0 18px !important;
+    padding: 2px 14px 13px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 14px;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid
+  ) > :is(.card, .cat-card, .panel, .section-card) {
+    flex: 0 0 clamp(270px, 84vw, 360px) !important;
+    width: clamp(270px, 84vw, 360px) !important;
+    min-width: 0 !important;
+    max-width: 88vw !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+    scroll-snap-align: start;
+  }
+
+  /* Category tiles and settings cards use the same swipe pattern. */
+  body:not(.market) .main :is(.cat-grid, .categories-grid, .set-grid) {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 0 18px !important;
+    padding: 2px 14px 13px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body:not(.market) .main :is(.cat-grid, .categories-grid, .set-grid) > * {
+    flex: 0 0 clamp(270px, 84vw, 360px) !important;
+    min-width: 0 !important;
+    max-width: 88vw !important;
+    scroll-snap-align: start;
+  }
+
+  body:not(.market) .main :is(.card, .section-card, .set-card, .table-card, .panel) {
+    border-radius: 16px !important;
+    min-width: 0 !important;
+  }
+
+  body:not(.market) .main .card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  body:not(.market) .main .card__head > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body:not(.market) .main :is(.chart, .chart-wrap, .donut-wrap) {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body:not(.market) .main :is(.table-wrap, .table-scroll, .orders-scroll, .table-responsive) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body:not(.market) .main :is(.table-wrap, .table-scroll, .orders-scroll, .table-responsive) table {
+    min-width: 620px !important;
+  }
+
+  body:not(.market) .main :is(.form-grid, .two-col, .product-editor-grid, .split-grid, .content-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:not(.market) .main :is(input, select, textarea) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    font-size: 16px !important;
+  }
+
+  /* Preserve vertical scrolling inside pages and horizontal swipe on rails. */
+  body:not(.market) .main :is(
+    .kpis, .pstats, .row--a, .row--b, .row--sales, .row--insights,
+    .row--cats, .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) {
+    touch-action: pan-x pan-y;
+  }
+}
+
+@media (max-width: 380px) {
+  body:not(.market) .main > :not(.topbar) {
+    margin-inline: 11px;
+    max-width: calc(100% - 22px);
+  }
+
+  body:not(.market) .main :is(.kpis, .kpis--4, .kpis--5, .pstats) {
+    padding-inline: 11px !important;
+  }
+
+  body:not(.market) .main :is(
+    .row--a, .row--b, .row--sales, .row--insights, .row--cats,
+    .row--dash-primary, .row--dash-secondary, .insight-grid,
+    .cat-grid, .categories-grid, .set-grid
+  ) {
+    padding-inline: 11px !important;
+  }
+}
