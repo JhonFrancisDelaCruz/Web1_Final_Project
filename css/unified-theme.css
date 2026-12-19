@@ -424,3 +424,11 @@ body .product .thumb{overflow:hidden}
  body .search-panel{grid-template-columns:minmax(0,1fr)}
  body .owner-menu-product{min-width:180px}
 }
+
+/* Section wrappers and their heading rows stay on the canvas; data cards remain surfaced. */
+body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.table-head){
+  background:transparent!important;background-color:transparent!important;
+  border-color:transparent!important;box-shadow:none!important;
+}
+body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.table-head)::before,
+body :is(.section-card,.section-head,.section-heading,.card__head,.set-head,.table-head)::after{box-shadow:none!important}
