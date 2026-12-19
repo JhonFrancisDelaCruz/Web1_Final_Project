@@ -77,7 +77,10 @@
     },
     orders(){
       const shared=readList(ORDER_KEY);
-      if(shared.length)return shared.map(order=>({...order,createdAt:order.createdAt||new Date(order.date||Date.now()).toISOString(),items:toLegacyItems(order.items)}));
+      if(shared.length)return shared.map(order=>{
+        const parsed=new Date(order.date||Date.now());
+        return {...order,createdAt:order.createdAt||(Number.isNaN(parsed.getTime())?new Date().toISOString():parsed.toISOString()),items:toLegacyItems(order.items)};
+      });
       return read().orders||[];
     },
     reservations(){
