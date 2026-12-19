@@ -117,6 +117,15 @@
         // 1) order the rows
         rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-name]'));
         var ordered = rows.slice();
+        if (!emptyRow || emptyRow.parentNode !== tbody) {
+            emptyRow = tbody.querySelector('#catEmpty');
+            if (!emptyRow && rows.length) {
+                emptyRow = document.createElement('tr');
+                emptyRow.id = 'catEmpty';
+                emptyRow.innerHTML = '<td colspan="6" class="empty">No categories match your search.</td>';
+                tbody.appendChild(emptyRow);
+            }
+        }
         if (sort === 'az' || sort === 'za') {
             ordered.sort(function (a, b) {
                 var result = a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
@@ -127,7 +136,10 @@
                 return Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
             });
         }
-        ordered.forEach(function (row) { tbody.appendChild(row); });
+        ordered.forEach(function (row) {
+            if (emptyRow && emptyRow.parentNode === tbody) tbody.insertBefore(row, emptyRow);
+            else tbody.appendChild(row);
+        });
 
         // 2) hide the rows that do not match the search / filter
         var shown = 0;
@@ -138,7 +150,7 @@
             if (!row.hidden) { shown++; }
         });
 
-        emptyRow.hidden = shown > 0;
+        if (emptyRow && emptyRow.parentNode === tbody) emptyRow.hidden = shown > 0;
     }
 
     tableSearch.addEventListener('input', updateTable);
