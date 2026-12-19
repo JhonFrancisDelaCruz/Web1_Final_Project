@@ -1,6 +1,8 @@
 /* Adili global theme controller: shared preference across customer and workspace pages. */
 (function () {
   "use strict";
+  if (window.__adiliThemeControllerLoaded) return;
+  window.__adiliThemeControllerLoaded = true;
   var KEY = "adili.theme";
   var root = document.documentElement;
   function readTheme() {
@@ -26,40 +28,44 @@
     button.title = light ? "Switch to dark mode" : "Switch to light mode";
   }
   function placeButton() {
-    if (!document.body || document.querySelector("[data-theme-toggle]")) return;
-    var button = document.createElement("button");
-    button.type = "button"; button.className = "theme-toggle"; button.setAttribute("data-theme-toggle", "");
-    button.addEventListener("click", function () { applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light"); });
-    var mobile = window.matchMedia("(max-width: 1023px)").matches;
-    var navActions = document.querySelector("#mainNav .nav-actions");
-    var workspaceBottom = document.querySelector(".sidebar .nav--bottom");
+    if (!document.body) return;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
+    var button = buttons.shift();
+    buttons.forEach(function (duplicate) { duplicate.remove(); });
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+      button.setAttribute("data-theme-toggle", "");
+      button.addEventListener("click", function () {
+        applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+      });
+    }
     var cart = document.querySelector("#cartOpen");
+    var customerHeader = document.querySelector(".topbar-inner");
     var workspaceActions = document.querySelector(".main .topbar__actions");
     var workspaceTopbar = document.querySelector(".main .topbar");
-    var customerHeader = document.querySelector(".topbar-inner");
-    if (mobile && navActions) navActions.appendChild(button);
-    else if (mobile && workspaceBottom) workspaceBottom.insertBefore(button, workspaceBottom.firstChild);
-    else if (cart) cart.insertAdjacentElement("afterend", button);
-    else if (workspaceActions) workspaceActions.appendChild(button);
-    else if (workspaceTopbar) workspaceTopbar.appendChild(button);
+    if (workspaceActions) workspaceActions.appendChild(button);
+    else if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
     else if (customerHeader) customerHeader.appendChild(button);
+    else if (workspaceTopbar) workspaceTopbar.appendChild(button);
     else document.body.appendChild(button);
     updateButton(button);
   }
   function moveButton() {
-    var button = document.querySelector("[data-theme-toggle]");
-    if (!button) return;
-    var mobile = window.matchMedia("(max-width: 1023px)").matches;
-    var navActions = document.querySelector("#mainNav .nav-actions");
-    var workspaceBottom = document.querySelector(".sidebar .nav--bottom");
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
+    var button = buttons.shift();
+    buttons.forEach(function (duplicate) { duplicate.remove(); });
+    if (!button) { placeButton(); return; }
     var cart = document.querySelector("#cartOpen");
+    var customerHeader = document.querySelector(".topbar-inner");
     var workspaceActions = document.querySelector(".main .topbar__actions");
     var workspaceTopbar = document.querySelector(".main .topbar");
-    if (mobile && navActions && button.parentNode !== navActions) navActions.appendChild(button);
-    else if (mobile && workspaceBottom && button.parentNode !== workspaceBottom) workspaceBottom.insertBefore(button, workspaceBottom.firstChild);
-    else if (!mobile && cart && button.previousElementSibling !== cart) cart.insertAdjacentElement("afterend", button);
-    else if (!mobile && workspaceActions && button.parentNode !== workspaceActions) workspaceActions.appendChild(button);
-    else if (!mobile && workspaceTopbar && button.parentNode !== workspaceTopbar && !workspaceActions) workspaceTopbar.appendChild(button);
+    if (workspaceActions && button.parentNode !== workspaceActions) workspaceActions.appendChild(button);
+    else if (cart && customerHeader && button.previousElementSibling !== cart) cart.insertAdjacentElement("afterend", button);
+    else if (customerHeader && button.parentNode !== customerHeader) customerHeader.appendChild(button);
+    else if (workspaceTopbar && !workspaceActions && button.parentNode !== workspaceTopbar) workspaceTopbar.appendChild(button);
+    updateButton(button);
   }
   applyTheme(readTheme());
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", placeButton); else placeButton();
