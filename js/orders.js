@@ -15,7 +15,7 @@
   }
   function readOrders() { return readActualOrders(); }
   function saveOrders(items) {
-    try { localStorage.setItem('adili.orders', JSON.stringify(items)); } catch (error) {}
+    try { localStorage.setItem('adili.orders', JSON.stringify(items)); return true; } catch (error) { return false; }
   }
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -122,8 +122,9 @@
     var id = select.getAttribute('data-order-status');
     var order = orders.find(function (item) { return String(item.id) === id; });
     if (!order) return;
+    var previousStatus = order.status;
     order.status = select.value;
-    saveOrders(orders);
+    if (!saveOrders(orders)) { order.status = previousStatus; window.alert('The order status could not be saved. Please check browser storage and try again.'); render(); return; }
     render();
   });
   window.addEventListener('storage', function (event) {
