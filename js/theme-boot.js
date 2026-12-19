@@ -1,8 +1,9 @@
-/* Adili global theme controller: one consistent header toggle across storefront, workspace, and static pages. */
+/* Adili theme controller: workspace theme control is only in Settings > Preferences. */
 (function () {
   "use strict";
   if (window.__adiliThemeControllerLoaded) return;
   window.__adiliThemeControllerLoaded = true;
+
   var KEY = "adili.theme";
   var root = document.documentElement;
 
@@ -29,7 +30,22 @@
       !document.querySelector("body.market");
   }
 
-  function updateButton(button) {
+  function isSettingsPage() {
+    return isWorkspacePage() &&
+      !!document.querySelector('.set-card[aria-label="Preferences"]');
+  }
+
+  function updateWorkspaceSwitch() {
+    var toggle = document.querySelector('[data-theme-toggle]');
+    if (!toggle) return;
+    var dark = root.dataset.theme !== "light";
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-checked", dark ? "true" : "false");
+    toggle.setAttribute("aria-label", "Dark mode");
+    toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  }
+
+  function updateStorefrontToggle(button) {
     var light = root.dataset.theme === "light";
     button.className = "theme-toggle";
     button.removeAttribute("role");
@@ -48,10 +64,11 @@
     try { localStorage.setItem(KEY, theme); } catch (error) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0E0D0B" : "#FAF8F5");
-    document.querySelectorAll("[data-theme-toggle]").forEach(updateButton);
+    if (isWorkspacePage()) updateWorkspaceSwitch();
+    else document.querySelectorAll("[data-theme-toggle]").forEach(updateStorefrontToggle);
   }
 
-  function makeToggle() {
+  function makeWorkspaceSwitch() {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "switch theme-toggle theme-preference-switch";
@@ -65,57 +82,56 @@
   function placeButton() {
     if (!document.body) return;
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
-    var button = buttons.shift() || makeToggle();
-    buttons.forEach(function (duplicate) { duplicate.remove(); });
 
     if (isWorkspacePage()) {
-      var header = document.querySelector(".main > .topbar, main .topbar, .topbar");
-      if (!header) { button.remove(); return; }
-      var actions = header.querySelector(".topbar__actions, .topbar-actions, .header-actions");
-      if (!actions) {
-        actions = document.createElement("div");
-        actions.className = "topbar__actions";
-        header.appendChild(actions);
+      if (!isSettingsPage()) {
+        buttons.forEach(function (button) { button.remove(); });
+        document.querySelectorAll(".theme-preference-row").forEach(function (row) { row.remove(); });
+        return;
       }
-      button.className = "theme-toggle";
-      button.removeAttribute("role");
-      button.removeAttribute("aria-checked");
-      button.removeAttribute("aria-labelledby");
-      button.setAttribute("aria-label", "Toggle color theme");
-      button.innerHTML = root.dataset.theme === "light"
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
-      if (button.parentElement !== actions) actions.appendChild(button);
+
+      var preferences = document.querySelector('.set-card[aria-label="Preferences"]');
+      var heading = preferences && preferences.querySelector(".set-head");
+      if (!preferences || !heading) {
+        buttons.forEach(function (button) { button.remove(); });
+        return;
+      }
+
+      var row = preferences.querySelector(".theme-preference-row");
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "theme-preference-row";
+        row.innerHTML = '<span>Dark mode</span>';
+        heading.insertAdjacentElement("afterend", row);
+      }
+
+      var toggle = buttons.shift() || makeWorkspaceSwitch();
+      buttons.forEach(function (duplicate) { duplicate.remove(); });
+      toggle.className = "switch theme-toggle theme-preference-switch";
+      if (!toggle.dataset.themeBound) {
+        toggle.addEventListener("click", function () {
+          applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+        });
+        toggle.dataset.themeBound = "true";
+      }
+      row.appendChild(toggle);
+      updateWorkspaceSwitch();
       return;
     }
 
-    var cart = document.querySelector("#cartOpen");
-    var customerHeader = document.querySelector(".topbar-inner");
-    var staticHeader = document.querySelector("header.topbar, .page-header, .site-header");
-    if (cart && customerHeader) cart.insertAdjacentElement("afterend", button);
-    else if (customerHeader) customerHeader.appendChild(button);
-    else {
-      if (!staticHeader) {
-        staticHeader = document.createElement("header");
-        staticHeader.className = "topbar adili-generated-topbar";
-        staticHeader.innerHTML = '<div class="topbar-inner"><a class="wordmark" href="/" aria-label="Adili home"><span class="brand-mark">a.</span><span class="brand-lockup"><strong>adili</strong><small>THE DINING EXPERIENCE</small></span></a><div class="header-controls" aria-label="Header controls"></div></div>';
-        document.body.insertBefore(staticHeader, document.body.firstChild);
-      }
-      var staticControls = staticHeader.querySelector(".header-controls, .topbar__actions, .topbar-actions, .header-actions");
-      if (!staticControls) {
-        staticControls = document.createElement("div");
-        staticControls.className = "header-controls";
-        staticHeader.querySelector(".topbar-inner")?.appendChild(staticControls);
-      }
-      staticControls.appendChild(button);
+    /* Storefront pages retain their existing theme control; never inject one on static pages. */
+    buttons.forEach(function (duplicate, index) {
+      if (index > 0) duplicate.remove();
+    });
+    var existing = buttons[0];
+    if (!existing) return;
+    updateStorefrontToggle(existing);
+    if (!existing.dataset.themeBound) {
+      existing.addEventListener("click", function () {
+        applyTheme(root.dataset.theme === "light" ? "dark" : "light");
+      });
+      existing.dataset.themeBound = "true";
     }
-    button.className = "theme-toggle";
-    button.removeAttribute("role");
-    button.removeAttribute("aria-checked");
-    button.setAttribute("aria-label", "Toggle color theme");
-    button.innerHTML = root.dataset.theme === "light"
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"></path></svg><span>Dark</span>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 1.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>';
   }
 
   applyTheme(readTheme());
