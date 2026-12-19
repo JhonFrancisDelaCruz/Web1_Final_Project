@@ -4,6 +4,7 @@
   const body=document.getElementById("productRows");
   const addButton=document.getElementById("addProductButton");
   if(!body||!addButton)return;
+  const UI=window.AdiliComponents||{};
   const KEY="adili.products";
   const seed=[
     {id:"p-1",name:"Chicken Inasal",description:"Grilled chicken, garlic rice and atchara",category:"Filipino",price:189,stock:24,status:"active",sales:0,emoji:"🍗"},
@@ -27,8 +28,8 @@
       try{localStorage.setItem("adili.admin.restaurants",JSON.stringify(list));}catch(e){}
     }catch(e){}
   }
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const money=v=>"₱"+Number(v||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const esc=UI.escapeHTML||(v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
+  const money=UI.money||(v=>"₱"+Number(v||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2}));
   let filter="all";
   const tabs=[...document.querySelectorAll(".tab[data-filter]")];
   const search=document.querySelector(".adili-table-tools input");
@@ -38,7 +39,7 @@
   function render(){
     const q=search?search.value.trim().toLowerCase():"";
     const visible=products.filter(p=>(filter==="all"||p.status===filter)&&[p.name,p.description,p.category].join(" ").toLowerCase().includes(q));
-    body.innerHTML=visible.map(p=>'<tr data-status="'+esc(p.status)+'"><td class="col-check"><input type="checkbox" class="row-check" aria-label="Select '+esc(p.name)+'"></td><td><div class="product"><span class="thumb thumb--lg">'+esc(p.emoji||"🍽️")+'</span><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.description)+'</small></div></div></td><td><span class="chip">'+esc(p.category)+'</span></td><td>'+money(p.price)+'</td><td class="stock">'+Number(p.stock)+'</td><td><span class="badge '+(p.status==="active"?"badge--active":p.status==="out-of-stock"?"badge--pending":"badge--canceled")+'">'+(p.status==="active"?"Active":p.status==="out-of-stock"?"Out of stock":"Inactive")+'</span></td><td>'+Number(p.sales||0)+'</td><td><div class="actions"><button class="icon-action" type="button" data-edit-product="'+esc(p.id)+'" aria-label="Edit '+esc(p.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L20 7a2.8 2.8 0 0 0-4-4L4 15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-action" type="button" data-delete-product="'+esc(p.id)+'" aria-label="Delete '+esc(p.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></td></tr>').join("");
+    body.innerHTML=visible.map(p=>'<tr data-status="'+esc(p.status)+'"><td class="col-check"><input type="checkbox" class="row-check" aria-label="Select '+esc(p.name)+'"></td><td><div class="product"><span class="thumb thumb--lg">'+esc(p.emoji||"🍽️")+'</span><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.description)+'</small></div></div></td><td><span class="chip">'+esc(p.category)+'</span></td><td>'+money(p.price)+'</td><td class="stock">'+Number(p.stock)+'</td><td><span class="badge '+(p.status==="active"?"badge--active":p.status==="out-of-stock"?"badge--pending":"badge--canceled")+'">'+(p.status==="active"?"Active":p.status==="out-of-stock"?"Out of stock":"Inactive")+'</span></td><td>'+Number(p.sales||0)+'</td><td>'+(UI.iconButton?UI.iconButton({label:"Edit "+p.name,icon:"edit",className:"icon-action",data:{"edit-product":p.id}}):'<button class="icon-action" data-edit-product="'+esc(p.id)+'" aria-label="Edit '+esc(p.name)+'">✎</button>')+(UI.iconButton?UI.iconButton({label:"Delete "+p.name,icon:"delete",className:"icon-action",data:{"delete-product":p.id}}):'<button class="icon-action" data-delete-product="'+esc(p.id)+'" aria-label="Delete '+esc(p.name)+'">×</button>')+'</td></tr>').join("");
     if(empty)empty.hidden=visible.length>0;
     if(showing)showing.textContent="Showing "+visible.length+" products";
     if(selectAll){selectAll.checked=false;selectAll.indeterminate=false;}
