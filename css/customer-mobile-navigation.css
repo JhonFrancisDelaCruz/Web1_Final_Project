@@ -164,11 +164,11 @@ body.theme-dark .topbar > #mainNav.main-nav a.active { background:#294235 !impor
     align-items: center !important;
     justify-content: space-between !important;
     width: 100% !important;
-    max-width: 1280px !important;
+    max-width: none !important;
     min-height: 68px !important;
     height: 68px !important;
-    margin: 0 auto !important;
-    padding: 0 24px !important;
+    margin: 0 !important;
+    padding: 0 max(24px, calc((100% - 1280px) / 2)) !important;
     gap: 32px !important;
     overflow: visible !important;
   }
