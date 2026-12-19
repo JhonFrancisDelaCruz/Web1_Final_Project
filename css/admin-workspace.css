@@ -1,0 +1,77 @@
+/* Adili Admin Workspace — cohesive visual system layered over existing page styles.
+   Keeps existing markup and demo interactions intact. */
+:root{
+  --admin-ink:#202b36;--admin-muted:#71808d;--admin-paper:#f7f6f2;--admin-card:#fff;
+  --admin-line:#e8e5dd;--admin-navy:#172b40;--admin-navy-2:#203b54;--admin-gold:#b99a62;
+  --admin-green:#3f8064;--admin-shadow:0 12px 32px rgba(25,42,57,.065);
+}
+body:has(.layout) { background:#172b40; color:var(--admin-ink); }
+.layout{min-height:100vh;grid-template-columns:248px minmax(0,1fr);background:var(--admin-paper)}
+.sidebar{z-index:30;top:0;height:100vh;overflow-y:auto;padding:26px 16px 18px;background:linear-gradient(180deg,#172b40 0%,#1d344a 100%);border-right:1px solid rgba(255,255,255,.08);box-shadow:8px 0 28px rgba(16,34,50,.08)}
+.brand{display:flex;align-items:center;gap:11px;margin:0 8px 30px;padding:0 10px 22px;border-bottom:1px solid rgba(255,255,255,.12);font-family:Georgia,serif;font-size:27px;letter-spacing:-.7px;color:#fbf7ee}
+.brand:before{content:"A";display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(205,177,124,.7);border-radius:11px;color:#d2b77f;font:700 19px Georgia,serif}
+.nav{gap:5px;padding:0 4px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:11px 14px;border:0;border-radius:10px;color:#cbd5df;font-size:13px;font-weight:600;letter-spacing:.01em;transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav a:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(2px)}
+.nav a[aria-current=page]{background:rgba(185,154,98,.18);box-shadow:inset 3px 0 #c6a66d;color:#f4dfb7}
+.nav--bottom{margin:28px 4px 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.nav--bottom a:last-child{border:0;color:#e0b4a9}
+.main{min-width:0;padding:34px clamp(20px,3vw,46px) 48px;background:var(--admin-paper)!important}
+.topbar{align-items:flex-end;gap:20px;margin-bottom:30px!important}
+.market-eyebrow{margin-bottom:8px;color:#a18450;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.topbar h1{color:#1b3044;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3vw,39px);font-weight:600;letter-spacing:-.045em;line-height:1.12}
+.page-subtitle{max-width:680px;margin-top:9px;color:#74808a;font-size:13px;line-height:1.7}
+.topbar__actions{gap:10px}
+.main :is(button,.btn,.btn-primary,.date-range__btn,.pill-select){min-height:40px;border-radius:10px;font-weight:650;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.main :is(button,.btn,.btn-primary):hover{transform:translateY(-1px)}
+.main :is(input,select,textarea){border-color:#dedfd9;border-radius:9px;background:#fff;color:#263747}
+.main :is(input,select,textarea):focus{border-color:#b99a62;box-shadow:0 0 0 3px rgba(185,154,98,.14);outline:0}
+.main :is(.card,.kpi,.table-card,.set-card,.billing,.panel,.analytics-card,.message-panel,.customer-card,.product-card,.category-card){border:1px solid var(--admin-line);border-radius:15px;background:var(--admin-card);box-shadow:var(--admin-shadow)}
+.main .card{padding:21px}
+.main :is(.card__head h2,.section-title,.set-head,.billing__title){color:#24384a;font-size:15px;font-weight:750;letter-spacing:-.015em}
+.main :is(.card-note,.muted,.helper-text){color:#87919a}
+.kpis{gap:15px;margin-bottom:20px}
+.kpi{min-width:0;padding:19px;border-radius:15px;background:#fff}
+.kpi__label{color:#788590;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.kpi__value{color:#1c3348;font-size:clamp(22px,2.2vw,29px);font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.kpi__delta{color:#87919a}
+.row--a,.row--b,.row--dash-primary,.row--dash-secondary{gap:16px;margin-bottom:18px}
+.main table{width:100%;border-collapse:separate;border-spacing:0}
+.main table thead th{padding:14px 16px;background:#f7f6f2;color:#71808d;font-size:10px;font-weight:800;letter-spacing:.08em;text-align:left;text-transform:uppercase;border-bottom:1px solid var(--admin-line)}
+.main table tbody td{padding:15px 16px;border-bottom:1px solid #efeee9;color:#354555;font-size:12px;vertical-align:middle}
+.main table tbody tr:last-child td{border-bottom:0}
+.main table tbody tr:hover{background:#fbfaf7}
+.main :is(.toolbar,.tabs){gap:9px}
+.main .tab{padding:9px 14px;border:1px solid #e4e1d9;border-radius:999px;background:#fff;color:#697783}
+.main .tab.is-active,.main .tab[aria-pressed=true]{border-color:#b99a62;background:#f5efe3;color:#715a32}
+.main .badge{border-radius:999px;font-size:10px;font-weight:750}
+.main .search{border:1px solid var(--admin-line);border-radius:10px;background:#fff}
+.main .search input{border:0;box-shadow:none}
+.main .date-range__btn{border:1px solid var(--admin-line);background:#fff;color:#405264}
+.main .date-range__panel{border:1px solid var(--admin-line);border-radius:14px;box-shadow:0 18px 48px rgba(20,36,50,.16)}
+.main .btn,.main .btn-primary,.main button.is-primary{border:1px solid #1d3a52;background:#1d3a52;color:#fff;box-shadow:0 5px 12px rgba(29,58,82,.12)}
+.main .btn:hover,.main .btn-primary:hover,.main button.is-primary:hover{background:#294d68;box-shadow:0 8px 18px rgba(29,58,82,.18)}
+.main .icon-action{width:36px;min-width:36px;min-height:36px;border:1px solid var(--admin-line);background:#fff;color:#617080}
+.main .icon-action:hover{border-color:#c6a66d;background:#faf6ed;color:#7b633c}
+.main .empty-state,.main .empty-state *{color:#7c8993}
+.main .chart{max-width:100%;overflow:hidden}
+.main svg{max-width:100%}
+.main .set-card,.main .billing{padding:20px}
+.main .row-line{min-height:54px;border-bottom:1px solid #efeee9}
+.main .row-line:last-child{border-bottom:0}
+body.theme-dark .layout{background:#141f29}
+body.theme-dark .main{background:#141f29!important;color:#e7edf1}
+body.theme-dark .topbar h1,body.theme-dark .main :is(.card__head h2,.section-title,.set-head,.billing__title){color:#f0eee8}
+body.theme-dark .page-subtitle,body.theme-dark .market-eyebrow{color:#b5c0c8}
+body.theme-dark .main :is(.card,.kpi,.table-card,.set-card,.billing,.panel,.analytics-card,.message-panel,.customer-card,.product-card,.category-card){background:#1d2b37;border-color:#344553;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+body.theme-dark .kpi__value,body.theme-dark .main table tbody td{color:#e7edf1}
+body.theme-dark .kpi__label,body.theme-dark .kpi__delta,body.theme-dark .main :is(.card-note,.muted,.helper-text){color:#aab7c1}
+body.theme-dark .main table thead th{background:#243542;color:#b9c5cd;border-color:#344553}
+body.theme-dark .main table tbody td,body.theme-dark .main .row-line{border-color:#344553}
+body.theme-dark .main table tbody tr:hover{background:#243542}
+body.theme-dark .main :is(input,select,textarea,.search,.date-range__btn,.tab,.icon-action){background:#192733;border-color:#3a4b59;color:#e7edf1}
+body.theme-dark .main .tab.is-active,body.theme-dark .main .tab[aria-pressed=true]{background:#473d2d;border-color:#92794e;color:#f0d8aa}
+@media(max-width:1050px){.layout{grid-template-columns:218px minmax(0,1fr)}.main{padding:28px 22px 40px}.topbar{align-items:flex-start}}
+@media(max-width:760px){.layout{display:block}.sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0;padding:12px 14px;overflow:visible}.brand{margin:0 4px 12px;padding:0 8px 12px;font-size:23px}.brand:before{width:31px;height:31px}.nav{display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.nav a{flex:0 0 auto;min-height:38px;padding:9px 12px;border-radius:9px;white-space:nowrap;font-size:12px}.nav a[aria-current=page]{box-shadow:inset 0 -2px #c6a66d}.nav--bottom{margin:4px 2px 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}.main{padding:24px 16px 34px}.topbar{margin-bottom:22px!important}.topbar__actions{width:100%;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.main .card{padding:16px}.main .table-card,.main .orders-scroll{max-width:100%;overflow-x:auto}.main table{min-width:680px}}
+@media(max-width:460px){.main{padding:20px 12px 28px}.topbar h1{font-size:29px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi__icon{width:36px;height:36px}.kpi__value{font-size:21px}.topbar__actions>*{max-width:100%}.main .toolbar{align-items:stretch;flex-direction:column}.main .tabs{max-width:100%;overflow-x:auto}.main .tab{flex:0 0 auto}.main .date-range{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.layout *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
