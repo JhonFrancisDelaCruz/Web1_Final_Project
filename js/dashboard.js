@@ -278,7 +278,7 @@
     products.forEach(function (product) { categoryByName[String(product.name || '').toLowerCase()] = product.category || 'Other'; });
     orders.forEach(function (order) {
       var text = String(order.item || '');
-      var pattern = /([^,]+?)(?:\\s*×\\s*(\\d+))?(?:,|$)/g, match;
+      var pattern = /([^,]+?)(?:\s*×\s*(\d+))?(?:,|$)/g, match;
       while ((match = pattern.exec(text)) !== null) {
         var name = match[1].trim(); if (!name) continue;
         var quantity = Math.max(1, Number(match[2] || 1));
