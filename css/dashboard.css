@@ -249,3 +249,6 @@ body.theme-dark .date-range__apply--primary { background: #c5a46d; border-color:
   .kpi, .rank-item__fill { transition: none !important; }
   .kpi:hover { transform: none !important; }
 }
+
+
+:root { --chart-track: #eee8dd; --chart-text: #26384a; --chart-label: #78828d; --chart-grid: #e9e4da; }
