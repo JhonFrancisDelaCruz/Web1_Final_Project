@@ -149,7 +149,7 @@ body:not(.market) { overflow-x:clip; }
 body:not(.market) .layout { min-width:0; }
 body:not(.market) .sidebar { overscroll-behavior:contain; }
 body:not(.market) .main :is(.card,.kpi,.set-card,.table-card,.panel,.topbar) { min-width:0; }
-body:not(.market) .main :is(h1,h2,h3,p,a,button,span,td,th) { overflow-wrap:anywhere; }
+body:not(.market) .main :is(h1,h2,h3,p,a,button,span,td,th) { overflow-wrap:break-word; word-break:normal; }
 body:not(.market) .main :is(input,select,textarea,button) { max-width:100%; }
 body:not(.market) .main :is(.table-wrap,.table-scroll) { scrollbar-width:thin; }
 body:not(.market) .main :is(.table-wrap,.table-scroll) table { min-width:560px; }
