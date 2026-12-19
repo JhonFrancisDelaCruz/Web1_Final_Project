@@ -1,0 +1,190 @@
+/* Accessible mobile navigation drawer for both theme palettes. */
+@media (max-width: 900px) {
+  /* Separate dim/blur layer; the navigation panel itself stays sharp. */
+  body.market-nav-open::before {
+    content: "";
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 40;
+    display: block;
+    background: rgba(0, 0, 0, 0.38);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+  }
+
+  .topbar > .topbar-inner > #mainNav.main-nav {
+    z-index: 51 !important;
+    max-height: calc(100dvh - 64px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    background: #0F1713 !important;
+    color: #F9FAFB !important;
+    isolation: isolate;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32) !important;
+  }
+
+  .topbar > .topbar-inner > #mainNav.main-nav:not(.open) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .topbar > .topbar-inner > #mainNav.main-nav.open {
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+
+  .topbar .main-nav-links {
+    gap: 4px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .topbar .main-nav-links::before {
+    content: "EXPLORE ADILI";
+    display: block;
+    padding: 8px 12px 10px;
+    margin-bottom: 4px;
+    color: #9CA3AF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .topbar .main-nav-links > a {
+    color: #F9FAFB !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .topbar .main-nav-links > a:hover,
+  .topbar .main-nav-links > a:focus-visible {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .topbar .nav-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding-top: 14px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .topbar .nav-actions > #signInLink,
+  .topbar .nav-actions > #signOutButton,
+  .topbar .nav-actions > #getStartedLink,
+  .topbar .nav-actions > #cartOpen,
+  .topbar .nav-actions > [data-theme-toggle] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    border-radius: 11px !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .topbar .nav-actions > #signInLink,
+  .topbar .nav-actions > #signOutButton,
+  .topbar .nav-actions > #getStartedLink {
+    color: #FFFFFF !important;
+  }
+
+  .topbar .nav-actions > #signInLink,
+  .topbar .nav-actions > #signOutButton {
+    background: #176B4B !important;
+    border: 1px solid #176B4B !important;
+  }
+
+  .topbar .nav-actions > #signOutButton,
+  .topbar .nav-actions > #signOutButton:hover,
+  .topbar .nav-actions > #signOutButton:focus-visible {
+    color: #FFFFFF !important;
+  }
+
+  .topbar .nav-actions > #cartOpen {
+    gap: 8px !important;
+    background: #25352D !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+  }
+
+  .topbar .nav-actions > #cartOpen #cartBadge,
+  .topbar .nav-actions > #cartOpen span {
+    background: #10B981 !important;
+    color: #FFFFFF !important;
+  }
+
+  .topbar .nav-actions > [data-theme-toggle] {
+    gap: 8px !important;
+    background: #25352D !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+  }
+
+  .topbar .nav-actions > .hidden {
+    display: none !important;
+  }
+
+  [data-theme="light"] .topbar > .topbar-inner > #mainNav.main-nav {
+    background: #FAF8F5 !important;
+    color: #111827 !important;
+    border-color: rgba(17, 24, 39, 0.12) !important;
+    box-shadow: 0 18px 36px rgba(17, 24, 39, 0.16) !important;
+  }
+
+  [data-theme="light"] .topbar .main-nav-links::before {
+    color: #6B7280;
+    border-bottom-color: rgba(17, 24, 39, 0.12);
+  }
+
+  [data-theme="light"] .topbar .main-nav-links > a {
+    color: #111827 !important;
+  }
+
+  [data-theme="light"] .topbar .main-nav-links > a:hover,
+  [data-theme="light"] .topbar .main-nav-links > a:focus-visible {
+    color: #111827 !important;
+    background: rgba(17, 24, 39, 0.06) !important;
+  }
+
+  [data-theme="light"] .topbar .nav-actions {
+    border-top-color: rgba(17, 24, 39, 0.12) !important;
+  }
+
+  [data-theme="light"] .topbar .nav-actions > #cartOpen,
+  [data-theme="light"] .topbar .nav-actions > [data-theme-toggle] {
+    background: #FFFFFF !important;
+    border-color: rgba(17, 24, 39, 0.14) !important;
+    color: #111827 !important;
+  }
+
+  [data-theme="light"] .topbar .nav-actions > #cartOpen #cartBadge,
+  [data-theme="light"] .topbar .nav-actions > #cartOpen span {
+    color: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar > .topbar-inner > #mainNav.main-nav {
+    transition: none !important;
+  }
+}
