@@ -215,9 +215,6 @@ body:not(.market) .theme-preference-switch[aria-checked="true"]::after{
 body:not(.market) .theme-preference-switch:focus-visible{
   outline:2px solid var(--accent-primary)!important;outline-offset:3px;
 }
-body:not(.market):not(.settings-page) [data-theme-toggle]{
-  display:none!important;
-}
 @media(prefers-reduced-motion:reduce){
   body:not(.market) .theme-preference-switch::after{transition:none}
 }
@@ -300,4 +297,22 @@ body .main>.topbar>.header-actions{margin-left:auto!important}
 @media(max-width:760px){
   body :is(.topbar__actions,.topbar-actions,.header-actions){width:100%;justify-content:flex-start!important}
   body :is(.topbar__actions,.topbar-actions,.header-actions)>.theme-toggle{margin-left:auto!important}
+}
+
+/* Final cascade: keep headers transparent in both themes, including legacy light rules. */
+[data-theme="light"] body :is(.topbar,.topbar-inner,.page-header,.workspace-header,.header-wrap,.page-heading),
+[data-theme="dark"] body :is(.topbar,.topbar-inner,.page-header,.workspace-header,.header-wrap,.page-heading),
+body :is(.topbar,.topbar-inner,.page-header,.workspace-header,.header-wrap,.page-heading){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  border-width:0!important;
+  box-shadow:none!important;
+}
+body:not(.market) .main>.topbar{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
 }
