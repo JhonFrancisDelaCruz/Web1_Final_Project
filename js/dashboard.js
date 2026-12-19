@@ -327,7 +327,7 @@
   function render() {
     orders = getDashboardOrders();
     buildInsights();
-    var totalSales = orders.reduce(function (sum, order) { return sum + (order.status.toLowerCase() === 'cancelled' ? 0 : order.amount); }, 0);
+    var totalSales = orders.reduce(function (sum, order) { return sum + (['cancelled','canceled'].includes(order.status.toLowerCase()) ? 0 : order.amount); }, 0);
     var customers = Array.from(new Set(orders.map(function (order) { return order.name; }).filter(Boolean))).length;
     var values = billableOrders.slice(0, 7).reverse();
     var revenueData = { labels: values.map(function (o, i) { return o.id || ('Order ' + (i + 1)); }), values: values.map(function (o) { return o.amount; }) };
