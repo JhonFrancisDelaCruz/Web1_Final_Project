@@ -1,4 +1,4 @@
-/* Adili dashboard interactions and demo visualizations. */
+/* Adili dashboard interactions and local performance reporting. */
 (function () {
   'use strict';
 
@@ -164,6 +164,7 @@
     var list = document.getElementById('recentOrders');
     if (!list) return;
     clear(list);
+    if (!orders.length) { list.appendChild(el('li', 'empty', 'No orders have been received yet.')); return; }
     orders.forEach(function (order) {
       var item = el('li', 'order-item');
       var thumb = el('span', 'thumb', order.icon);
