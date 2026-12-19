@@ -53,3 +53,6 @@
   .topbar .main-nav-links>a,.topbar .main-nav-links>a:hover{color:#F9FAFB!important}
   [data-theme="light"] .topbar .main-nav-links>a,[data-theme="light"] .topbar .main-nav-links>a:hover{color:#111827!important}
 }
+
+:root:not([data-theme="light"]) .message-thread span{color:#FFFFFF!important}
+:root:not([data-theme="light"]) .message-thread small{color:rgba(255,255,255,.85)!important}
