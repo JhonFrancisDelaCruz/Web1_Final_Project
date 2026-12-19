@@ -145,3 +145,39 @@ header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::after{
   box-shadow:none!important;
   filter:none!important;
 }
+
+/* Dark-mode fix: these selectors intentionally do not exclude body.market. */
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-inline:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-box-shadow:none!important;
+}
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav::before,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav::after,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::before,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::after,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::before,
+html[data-theme="dark"] header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::after,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav::before,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav::after,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::before,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .main-nav-links::after,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::before,
+body.theme-dark header.topbar > .topbar-inner > nav#mainNav.main-nav > .nav-actions::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
