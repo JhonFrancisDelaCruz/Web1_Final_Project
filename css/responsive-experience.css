@@ -103,3 +103,45 @@ body.theme-dark:not(.market) .main .panel-head > div > * {
   background-color:transparent !important;
   background-image:none !important;
 }
+
+
+/* FINAL DARK-MODE TEXT BACKGROUND KILL SWITCH.
+   Theme is applied to both html and body by demo-app.js. Target the exact
+   heading wrapper and every nested text node, regardless of older selectors. */
+html.theme-dark body:not(.market) .main .card__head > div,
+body.theme-dark:not(.market) .main .card__head > div,
+html.theme-dark body:not(.market) .main .section-head > div,
+body.theme-dark:not(.market) .main .section-head > div,
+html.theme-dark body:not(.market) .main .panel-head > div,
+body.theme-dark:not(.market) .main .panel-head > div,
+html.theme-dark body:not(.market) .main .topbar > div,
+body.theme-dark:not(.market) .main .topbar > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html.theme-dark body:not(.market) .main .card__head > div *,
+body.theme-dark:not(.market) .main .card__head > div *,
+html.theme-dark body:not(.market) .main .section-head > div *,
+body.theme-dark:not(.market) .main .section-head > div *,
+html.theme-dark body:not(.market) .main .panel-head > div *,
+body.theme-dark:not(.market) .main .panel-head > div *,
+html.theme-dark body:not(.market) .main .topbar > div *,
+body.theme-dark:not(.market) .main .topbar > div * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.theme-dark body:not(.market) .main .card__head > div::before,
+html.theme-dark body:not(.market) .main .card__head > div::after,
+body.theme-dark:not(.market) .main .card__head > div::before,
+body.theme-dark:not(.market) .main .card__head > div::after {
+  content: none !important;
+  display: none !important;
+}
