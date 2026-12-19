@@ -30,7 +30,19 @@
       };
     });
   }
-  var orders = mapMarketplaceOrders(readMarketplaceOrders());
+  var sampleOrders = [
+    { id: 'ADL-1048', customer: 'Maria Santos', items: 'Chicken Inasal × 2', total: 398, status: 'Preparing' },
+    { id: 'ADL-1047', customer: 'Joshua Reyes', items: 'Beef Burger × 1, Iced Coffee × 1', total: 285, status: 'Pending' },
+    { id: 'ADL-1046', customer: 'Angela Cruz', items: 'Pasta Alfredo × 2', total: 520, status: 'Completed' },
+    { id: 'ADL-1045', customer: 'Miguel Garcia', items: 'Pancit Canton × 1, Calamansi Juice × 2', total: 245, status: 'Completed' },
+    { id: 'ADL-1044', customer: 'Sofia Lim', items: 'Chicken Inasal × 1, Halo-Halo × 1', total: 310, status: 'Cancelled' },
+    { id: 'ADL-1043', customer: 'Daniel Flores', items: 'Beef Burger × 2', total: 360, status: 'Preparing' }
+  ];
+  function getDashboardOrders() {
+    var saved = readMarketplaceOrders();
+    return mapMarketplaceOrders(saved.length ? saved : sampleOrders);
+  }
+  var orders = getDashboardOrders();
   var bestItems = [
     { name: 'Chicken Inasal', count: 284, share: 92, icon: '🍗' },
     { name: 'Beef Burger', count: 236, share: 76, icon: '🍔' },
@@ -252,7 +264,7 @@
   }
 
   window.addEventListener('storage', function (event) {
-    if (event.key === 'adili.orders') { orders = mapMarketplaceOrders(readMarketplaceOrders()); renderOrders(); }
+    if (event.key === 'adili.orders') { orders = getDashboardOrders(); renderOrders(); }
   });
 
   function setupExport() {
