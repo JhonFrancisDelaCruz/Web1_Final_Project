@@ -23,7 +23,7 @@
     const payload = {
       mode: "user",
       email: user.email,
-      firstName: user.firstName || "",
+      firstName: user.firstName || user.name || "",
       lastName: user.lastName || "",
       startedAt: new Date().toISOString()
     };
@@ -86,6 +86,10 @@
       const user = users.find((u) => u.email === email && u.password === password);
       if (!user) {
         showMessage("Invalid email or password. Sign up first if you do not have an account.", true);
+        return;
+      }
+      if (user.role && user.role !== "partner" && user.role !== "admin") {
+        showMessage("This is a diner account. Use the Restaurant Partner sign-in flow for the owner workspace.", true);
         return;
       }
 
@@ -156,6 +160,7 @@
         lastName,
         email,
         password,
+        role: "partner",
         createdAt: new Date().toISOString()
       });
       writeUsers(users);
