@@ -83,3 +83,19 @@ body :is(.brand-mark,.market-brand-mark){color:var(--adili-emerald)!important}
 ::selection{background:rgba(16,185,129,.35);color:#fff}
 :focus-visible{outline:2px solid var(--adili-emerald)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep legacy workspace layout wrappers on the signature palette */
+body:not(.market) .layout{background:var(--adili-night)!important;color:var(--adili-cream)!important}
+body:not(.market) .layout>.main{background:var(--adili-night)!important;color:var(--adili-cream)!important}
+body:not(.market) .layout>.sidebar{background:var(--adili-cacao)!important;border-right:1px solid var(--adili-line)!important}
+body:not(.market) .main .topbar{background:transparent!important}
+body:not(.market) .main .kpi__icon{background:rgba(16,185,129,.12)!important;color:#6ee7b7!important}
+body:not(.market) .main .kpi__delta .positive{color:#34d399!important}
+body:not(.market) .main .pill-select{background:var(--adili-bark)!important;color:var(--adili-cream)!important;border-color:var(--adili-line)!important}
+body:not(.market) .main .legend .dot{box-shadow:0 0 0 2px rgba(250,247,242,.06)}
+body:not(.market) .main .category-insight{background:rgba(16,185,129,.055)!important;border:1px solid rgba(16,185,129,.16)!important;border-radius:12px}
+body:not(.market) .main .category-insight__eyebrow{color:#d6aa55!important}
+body:not(.market) .main .category-insight__amount strong{color:#fbbf24!important}
+body:not(.market) .main .date-range__panel{background:var(--adili-cacao)!important;border:1px solid var(--adili-line)!important}
+body:not(.market) .main .date-range__btn{background:var(--adili-bark)!important;color:var(--adili-cream)!important;border-color:var(--adili-line)!important}
+body:not(.market) .main .sidebar-customer-link{color:var(--adili-cream)!important}
