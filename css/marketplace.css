@@ -540,3 +540,50 @@ body.theme-dark .demo-view-select{background:#17271f;color:#edf4ef;border-color:
 .mobile-register-link{display:none!important}
 @media(max-width:1100px){.topbar .main-nav .mobile-register-link{display:flex!important}}
 @media(max-width:600px){.topbar .nav-actions .header-location{display:none!important}.topbar .main-nav .mobile-register-link{display:flex!important;justify-content:center;margin-top:8px;background:var(--green);color:#fff!important}}
+
+
+/* Header alignment and action-group refinement */
+.topbar>.nav-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end;
+  gap:16px!important;flex-wrap:nowrap!important;
+}
+.topbar .cart-trigger,.topbar .signin-link,.topbar .nav-cta,.topbar .demo-view-control{
+  display:inline-flex;align-items:center;align-self:center;vertical-align:middle;
+}
+.topbar .cart-trigger{gap:8px}
+.topbar .cart-glyph{display:block;width:19px;height:19px;flex:0 0 19px;color:#15573f}
+.topbar .cart-trigger #cartBadge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:#176b4b;color:#fff;font-size:11px;font-weight:800;line-height:1;
+}
+.topbar .signin-link{min-height:42px;padding:0 2px;line-height:1}
+.topbar .nav-cta{min-height:42px;align-items:center}
+.demo-view-control{
+  gap:7px;padding:5px 8px 5px 11px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--muted);
+  font-size:11px;font-weight:700;white-space:nowrap;
+}
+.demo-view-control select{
+  max-width:142px;border:0;outline:0;background:transparent;color:var(--ink);
+  font:inherit;font-weight:750;cursor:pointer;
+}
+body.theme-dark .demo-view-control{background:#203629;border-color:#405947;color:#c2d0c6}
+body.theme-dark .demo-view-control select{color:#f0f5f1}
+@media(max-width:1100px){
+  .topbar>.nav-actions{gap:10px!important}
+  .demo-view-control>span{display:none}
+  .demo-view-control{padding-inline:8px}
+  .demo-view-control select{max-width:112px}
+}
+@media(max-width:780px){
+  .topbar>.nav-actions{gap:7px!important}
+  .demo-view-control{display:none!important}
+  .topbar>.nav-actions .nav-cta{display:none!important}
+  .topbar>.nav-actions .signin-link{min-height:38px!important;padding-inline:8px!important}
+}
+@media(max-width:380px){
+  .topbar>.nav-actions{gap:5px!important}
+  .topbar .cart-trigger{gap:5px;padding-inline:7px!important}
+  .topbar .cart-glyph{width:17px;height:17px;flex-basis:17px}
+}
