@@ -26,7 +26,7 @@
       if (!map.has(key)) map.set(key, { name, phone, email: "—", orders: 0, spent: 0, first: null, last: null });
       const item = map.get(key);
       item.orders += 1;
-      item.spent += Number(order.total) || 0;
+      item.spent += Number(order.total ?? order.amount) || 0;
       const date = dateValue(order.date);
       if (date && (!item.first || date < item.first)) item.first = date;
       if (date && (!item.last || date > item.last)) item.last = date;
