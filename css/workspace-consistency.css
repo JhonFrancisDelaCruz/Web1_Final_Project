@@ -86,7 +86,7 @@ input,select,textarea,button,a{
 .main>.topbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .main>.topbar__actions>.theme-toggle{margin-left:4px}
 
-/* Messages: reply field and bright-green conversation previews remain readable in Dark Mode. */
+/* Messages: keep the inbox controls consistent with the shared workspace theme. */
 :root[data-theme="dark"] .message-conversation textarea,
 :root[data-theme="dark"] #replyText{
  background:#161F1B!important;color:#F9FAFB!important;border:1px solid #34443D!important;
@@ -100,9 +100,9 @@ input,select,textarea,button,a{
 :root[data-theme="dark"] .message-thread .message-preview{
  color:rgba(255,255,255,.9)!important;opacity:1!important;
 }
-:root[data-theme="dark"] .message-thread{background:#176B4B!important;color:#FFFFFF!important}
-:root[data-theme="dark"] .message-thread:hover,
-:root[data-theme="dark"] .message-thread.is-active{background:#12583E!important}
+:root[data-theme="dark"] .message-thread{background:var(--bg-elevated)!important;color:var(--text-primary)!important}
+:root[data-theme="dark"] .message-thread:hover{background:color-mix(in srgb,var(--accent-primary) 7%,var(--bg-elevated))!important}
+:root[data-theme="dark"] .message-thread.is-active{background:color-mix(in srgb,var(--accent-primary) 11%,var(--bg-surface))!important;border-color:var(--accent-primary)!important}
 .message-bubble small{display:block;margin-top:4px;color:var(--text-secondary)!important;font-size:11px;line-height:1.35}
 
 /* Security logout action: brighter coral text/icon against dark cards. */
