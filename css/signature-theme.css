@@ -192,3 +192,7 @@ body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:
 .product-editor .btn-block{width:100%}
 @media(max-width:860px){.demo-workspace-switcher{margin:8px 0 0;order:5}.demo-workspace-switcher select{min-width:120px}}
 @media(max-width:480px){.product-editor-grid{grid-template-columns:minmax(0,1fr)}}
+
+body:not(.market) .cart-drawer[hidden],body:not(.market) .scrim[hidden]{display:none!important}
+body:not(.market) .cart-drawer{right:0;top:0;transform:translateX(100%)}
+body:not(.market) .cart-drawer.open{transform:translateX(0)}
