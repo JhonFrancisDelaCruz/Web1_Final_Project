@@ -45,11 +45,29 @@
     select.addEventListener("change", () => {
       const role = select.value;
       try { localStorage.setItem("adili.demoRole", role); } catch (error) {}
-      if (role === "diner") window.location.href = "../index.html";
-      else if (role === "partner") window.location.href = "dashboard.html";
-      else window.location.href = "admin-restaurants.html";
+      if (role === "diner") { try { localStorage.removeItem("adili_demo_session"); } catch (error) {} window.location.href = "../index.html"; }
+      else if (role === "partner") window.location.href = "dashboard.html?demo=1";
+      else window.location.href = "admin-restaurants.html?demo=1";
     });
     topbar.appendChild(wrap);
+  }
+
+
+  // Explicit demo entry links establish a browser-only preview session before auth-guard runs.
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("demo") === "1") {
+    const admin = document.body.classList.contains("admin-operations");
+    try {
+      localStorage.setItem("adili_demo_session", JSON.stringify({
+        mode: "demo", role: admin ? "admin" : "partner",
+        email: admin ? "admin@adili.local" : "owner@adili.local",
+        firstName: admin ? "Adili" : "Restaurant", lastName: admin ? "Admin" : "Owner",
+        startedAt: new Date().toISOString()
+      }));
+      params.delete("demo");
+      const query = params.toString();
+      history.replaceState({}, "", location.pathname + (query ? "?" + query : "") + location.hash);
+    } catch (error) {}
   }
 
   if (!sidebar.id) sidebar.id = "app-sidebar";
