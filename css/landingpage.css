@@ -585,3 +585,27 @@ body.theme-dark .price-featured::before { color: #182536; background: #d2b77f; }
 @media (prefers-reduced-motion: reduce) {
   .feature-card, .price-card, .step, .brand img { transition: none !important; }
 }
+
+
+/* Final cross-page polish: keep the established landing-page theme */
+.site-header {
+  backdrop-filter:blur(16px);
+}
+.site-header a,.site-header button { -webkit-tap-highlight-color:transparent; }
+.hero,.community,.journey,.price-card,.feature-card {
+  transform:translateZ(0);
+}
+.hero .btn,.hero a,.final-cta a {
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.hero .btn:hover,.hero a:hover,.final-cta a:hover {
+  transform:translateY(-2px);
+}
+:where(.landing-page,body) :focus-visible {
+  outline:3px solid rgba(185,154,98,.55);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero .btn,.hero a,.final-cta a { transition:none!important; }
+  .hero .btn:hover,.hero a:hover,.final-cta a:hover { transform:none; }
+}
