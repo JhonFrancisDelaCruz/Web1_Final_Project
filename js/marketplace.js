@@ -24,6 +24,17 @@ const mergeSavedRestaurants=saved=>{
 };
 if(Array.isArray(savedRestaurantListings))mergeSavedRestaurants(savedRestaurantListings);
 else save("admin.restaurants",restaurants);
+const ownerProducts=read("products",null);
+if(Array.isArray(ownerProducts)&&ownerProducts.length){
+  const ownerRestaurant=restaurants.find(item=>item.slug==="kusina-norte");
+  if(ownerRestaurant){
+    ownerRestaurant.menu=ownerProducts.filter(item=>item&&item.status==="active"&&Number(item.stock)>0).map(item=>{
+      const category=item.category==="Drinks"?"Drinks":item.category==="Dessert"?"Desserts":"Popular";
+      return [category,item.name,Number(item.price),item.description||"Freshly prepared for you.","photo-1547592180-85f173990554"];
+    });
+    save("admin.restaurants",restaurants);
+  }
+}
 let cart=read("cart",[]),orders=read("orders",initialOrders),bookings=read("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
 let session=read("session",null),users=read("users",[]);
 restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
