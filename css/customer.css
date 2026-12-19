@@ -55,3 +55,26 @@ body.market { background:var(--market-bg); color:var(--market-ink); }
   .restaurant-card,.market-button,.market-link,.filter-chip { transition:none!important; }
   .restaurant-card:hover,.market-button:hover { transform:none; }
 }
+
+/* Marketplace dark appearance, matching the shared site theme. */
+body.theme-dark.market {
+  --market-bg:#141e29; --market-card:#1d2a38; --market-ink:#f2f0eb;
+  --market-muted:#b2bdc8; --market-line:#354657; --market-soft:#2c3b4a;
+  background:var(--market-bg)!important; color:var(--market-ink)!important;
+}
+body.theme-dark .market-header { background:rgba(24,37,54,.96); border-color:#354657; }
+body.theme-dark .market-brand { color:#f2f0eb!important; }
+body.theme-dark .market-nav { color:#c1cbd4; }
+body.theme-dark .market-nav a:hover,body.theme-dark .market-nav a.active { color:#dfc28a; }
+body.theme-dark .market-title,body.theme-dark .market-section-head h2,
+body.theme-dark .restaurant-info h3 { color:#f2f0eb; }
+body.theme-dark .restaurant-card,body.theme-dark .market-panel {
+  background:#1d2a38; border-color:#354657; color:#f2f0eb;
+}
+body.theme-dark .filter-chip { background:#1d2a38; border-color:#435364; color:#d8e0e7; }
+body.theme-dark .filter-chip.active { background:#c3a46c; border-color:#c3a46c; color:#182536; }
+body.theme-dark .market-search { background:#1d2a38; border:1px solid #354657; }
+body.theme-dark .market-search input,body.theme-dark .market-search select { color:#f2f0eb; background:transparent; }
+body.theme-dark .market-link { background:#354657; color:#f2f0eb!important; }
+body.theme-dark .market-button { background:#c3a46c; color:#182536; }
+body.theme-dark .market-empty { border-color:#435364; color:#b2bdc8; }
