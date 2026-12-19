@@ -262,12 +262,13 @@
 /* ================= SAME ROW HEIGHT AS THE DASHBOARD (wide screens) ================= */
 
 @media (min-width: 1181px) {
-    /* bottom row: same height as the Dashboard's bottom row; the lists scroll inside the card */
+    /* Keep the lower analytics cards fully visible instead of clipping their content. */
     .row--tables > .card {
         display: flex;
         flex-direction: column;
-        height: 194px;
-        overflow: hidden;
+        min-height: 194px;
+        height: auto;
+        overflow: visible;
     }
 
     .row--tables .card__head {
@@ -277,15 +278,9 @@
 
     .row--tables .table-wrap,
     .row--tables .activity {
-        flex: 1;
+        flex: 1 1 auto;
         min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-    }
-
-    .row--tables .table th {
-        position: sticky;
-        top: 0;
+        overflow: visible;
     }
 }
 
