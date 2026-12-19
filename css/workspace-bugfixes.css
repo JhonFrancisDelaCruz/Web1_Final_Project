@@ -12,14 +12,10 @@
 #ownerRestaurant,#dishName,#dishCategory,#dishPrice,#dishDescription{
  background:var(--bg-elevated,#211e1a);color:var(--text-primary,#f9fafb);border:1px solid var(--border-subtle,#494139);border-radius:9px;
 }
-#ownerRestaurant option,#dishCategory option{background:#211e1a;color:#f9fafb}
+#ownerRestaurant option,#dishCategory option{background:var(--bg-elevated);color:var(--text-primary)}
 #changePasswordButton,#changePasswordButton span{color:#F9FAFB!important}
 :root[data-theme="light"] #changePasswordButton,
 :root[data-theme="light"] #changePasswordButton span{color:#24211d!important}
-.message-thread{background:#176b4b!important;border-color:#23845d!important;color:#fff!important}
-.message-thread strong,.message-thread span,.message-thread small{color:#fff!important}
-.message-thread:hover,.message-thread.is-active{background:#12583e!important;color:#fff!important}
-.message-thread small{opacity:.94}
 .otable .badge--ready{background:#dbeafe!important;color:#123b69!important;border:1px solid #93c5fd!important}
 :root[data-theme="dark"] .otable .badge--ready{background:#1e3a5f!important;color:#dbeafe!important;border-color:#315f91!important}
 .orders-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -47,7 +43,9 @@
 
 .activity .analytics-order-id,.activity .analytics-status,.activity .analytics-currency{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none}
 
-/* Force high-contrast white copy on green inbox conversation cards. */
-:root[data-theme="dark"] .message-thread,
-:root[data-theme="dark"] .message-thread *{color:rgba(255,255,255,.9)!important}
-:root[data-theme="dark"] .message-thread strong{color:#FFFFFF!important}
+
+/* Messages use neutral rows in both themes; selection is shown by a subtle accent. */
+.message-thread{background:var(--bg-elevated)!important;border:1px solid var(--border-subtle)!important;color:var(--text-primary)!important}
+.message-thread :is(strong,span){color:var(--text-primary)!important}
+.message-thread small{color:var(--text-secondary)!important;opacity:1!important}
+.message-thread:hover,.message-thread.is-active{background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface))!important;border-color:var(--accent-primary)!important}
