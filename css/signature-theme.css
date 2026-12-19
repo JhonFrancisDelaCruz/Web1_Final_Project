@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
 :root{
  --adili-night:#0E0D0B;--adili-cacao:#171512;--adili-bark:#211E1A;--adili-line:#2E2923;
- --adili-line-hover:#3F3830;--adili-green:#16A34A;--adili-emerald:#10B981;--adili-green-hover:#059669;
+ --adili-line-hover:#3F3830;--adili-green:#10B981;--adili-emerald:#10B981;--adili-green-hover:#059669;
  --adili-gold:#F59E0B;--adili-cream:#FAF7F2;--adili-stone:#A8A095;
  --adili-glow-green:rgba(16,185,129,.08);--adili-glow-gold:rgba(245,158,11,.05);
  color-scheme:dark;
@@ -119,9 +119,6 @@ body:not(.market)>.topbar .nav-actions{display:flex;flex:0 0 auto;align-items:ce
 body:not(.market)>.topbar .signin-link{display:inline-flex;align-items:center;white-space:nowrap}
 body:not(.market)>.topbar .nav-cta{white-space:nowrap}
 body:not(.market)>.topbar .mobile-menu{display:none}
-.demo-view-control{display:flex;align-items:center;gap:7px;padding:4px 7px 4px 10px;border:1px solid var(--adili-line);border-radius:999px;background:var(--adili-bark);white-space:nowrap}
-.demo-view-control span{font-size:10px;font-weight:700;color:var(--adili-stone)}
-.demo-view-control select{width:auto;min-width:90px;max-width:140px;padding:5px 22px 5px 7px;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--adili-cream)!important;font-size:11px;font-weight:700}
 body:not(.market)>.topbar .cart-trigger{white-space:nowrap;background:var(--adili-bark)!important;border:1px solid var(--adili-line)!important}
 body:not(.market)>.topbar .cart-trigger span{background:var(--adili-emerald)!important}
 body:not(.market)>.topbar .signin-link.hidden,body:not(.market)>.topbar .nav-cta.hidden{display:none!important}
@@ -139,12 +136,10 @@ body:not(.market) .cart-drawer.open{transform:translateX(0)}
 body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
 @media(min-width:781px){body:not(.market)>.topbar .mobile-menu{display:none!important}}
 @media(max-width:1100px) and (min-width:781px){
- body:not(.market)>.topbar{gap:14px;padding-inline:20px}
- body:not(.market)>.topbar .main-nav-links{gap:12px}
+ body:not(.market)>.topbar{gap:12px;padding-inline:18px}
+ body:not(.market)>.topbar .main-nav-links{gap:10px}
  body:not(.market)>.topbar .main-nav-links a{font-size:11px}
  body:not(.market)>.topbar .nav-actions{gap:8px}
- .demo-view-control span{display:none}
- .demo-view-control select{min-width:88px}
 }
 @media(max-width:780px){
  body:not(.market)>.topbar{height:68px;min-height:68px;padding-inline:16px;gap:12px}
@@ -172,9 +167,6 @@ body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:
 }
 
 /* Workspace role switcher and real product editor */
-.demo-workspace-switcher{display:flex;align-items:center;gap:8px;margin-left:auto;padding:6px 9px;border:1px solid var(--adili-line);border-radius:999px;background:var(--adili-bark);white-space:nowrap}
-.demo-workspace-switcher span{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--adili-stone)}
-.demo-workspace-switcher select{width:auto;min-width:135px;padding:6px 25px 6px 9px;border:0!important;background:transparent!important;color:var(--adili-cream)!important;font-size:11px;font-weight:700}
 .pstat{background:radial-gradient(ellipse at 90% 0%,rgba(16,185,129,.09),transparent 55%),var(--adili-cacao)!important;border:1px solid var(--adili-line)!important;color:var(--adili-cream)!important}
 .pstat__icon{background:rgba(16,185,129,.13)!important;color:#6ee7b7!important}
 .pstat__icon svg{stroke:currentColor!important}
@@ -190,7 +182,6 @@ body:not(.market) #goCheckout:disabled{opacity:.42;cursor:not-allowed;transform:
 .product-editor-close{position:absolute;right:18px;top:16px;width:34px;height:34px;border:1px solid var(--adili-line)!important;border-radius:50%!important;background:var(--adili-bark)!important;color:var(--adili-cream)!important;font-size:22px}
 .product-editor .micro-note{margin:0;color:var(--adili-stone);font-size:11px}
 .product-editor .btn-block{width:100%}
-@media(max-width:860px){.demo-workspace-switcher{margin:8px 0 0;order:5}.demo-workspace-switcher select{min-width:120px}}
 @media(max-width:480px){.product-editor-grid{grid-template-columns:minmax(0,1fr)}}
 
 body:not(.market) .cart-drawer[hidden],body:not(.market) .scrim[hidden]{display:none!important}
