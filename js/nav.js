@@ -35,34 +35,72 @@
 
 
 
-  // Keep every restaurant-owner page on the same grouped navigation structure.
+  // Rebuild every restaurant workspace sidebar from one canonical navigation map.
   if (!document.body.classList.contains("admin-operations")) {
     const primaryNav = sidebar.querySelector(".nav:not(.nav--bottom)");
-    if (primaryNav && !primaryNav.querySelector(".nav-group")) {
-      const links = [...primaryNav.querySelectorAll("a")].filter(link =>
-        !link.getAttribute("href").split("?")[0].endsWith("admin-restaurants.html")
-      );
+    const bottomNav = sidebar.querySelector(".nav--bottom");
+    const customerLink = sidebar.querySelector(".sidebar-customer-link");
+    const iconFor = {
+      "dashboard.html":"⌂","analytics.html":"▥","owner-menu.html":"☷",
+      "products.html":"▦","categories.html":"▤","orders.html":"▣",
+      "admin-reservations.html":"▦","customers.html":"♙","messages.html":"✉",
+      "settings.html":"⚙","login.html":"↪"
+    };
+    const labelFor = {
+      "dashboard.html":"Dashboard","analytics.html":"Analytics","owner-menu.html":"Storefront Menu",
+      "products.html":"Products","categories.html":"Categories","orders.html":"Orders",
+      "admin-reservations.html":"Reservations","customers.html":"Customers","messages.html":"Messages",
+      "settings.html":"Settings","login.html":"Log out"
+    };
+    const current = location.pathname.split("/").pop() || "dashboard.html";
+    function makeLink(href, active) {
+      const link = document.createElement("a");
+      link.href = href;
+      const icon = document.createElement("span");
+      icon.className = "nav-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = iconFor[href] || "•";
+      const label = document.createElement("span");
+      label.textContent = labelFor[href];
+      link.append(icon, label);
+      if (current === href || (href === "admin-reservations.html" && current === "reservations.html")) {
+        link.setAttribute("aria-current", "page");
+        link.classList.add("active");
+      } else if (active) {
+        link.setAttribute("aria-current", "page");
+        link.classList.add("active");
+      }
+      return link;
+    }
+    if (customerLink) {
+      customerLink.href = "../index.html";
+      customerLink.innerHTML = '<span aria-hidden="true">↗</span><span>View Customer Website</span>';
+    }
+    if (primaryNav) {
       const groups = [
-        { label: "WORKSPACE", paths: ["dashboard.html", "analytics.html"] },
-        { label: "MENU", paths: ["owner-menu.html", "products.html", "categories.html"] },
-        { label: "OPERATIONS", paths: ["orders.html", "admin-reservations.html"] },
-        { label: "CUSTOMERS", paths: ["customers.html", "messages.html"] }
+        { label:"WORKSPACE", paths:["dashboard.html","analytics.html"] },
+        { label:"MENU", paths:["owner-menu.html","products.html","categories.html"] },
+        { label:"OPERATIONS", paths:["orders.html","admin-reservations.html"] },
+        { label:"CUSTOMERS", paths:["customers.html","messages.html"] }
       ];
       primaryNav.replaceChildren();
+      primaryNav.classList.add("restaurant-nav");
+      primaryNav.setAttribute("aria-label","Restaurant workspace");
       groups.forEach(group => {
-        const matches = links.filter(link => group.paths.includes(link.getAttribute("href").split("?")[0]));
-        if (!matches.length) return;
         const section = document.createElement("div");
         section.className = "nav-group";
-        const label = document.createElement("span");
-        label.className = "nav-section-label";
-        label.textContent = group.label;
-        section.appendChild(label);
-        matches.forEach(link => section.appendChild(link));
+        const heading = document.createElement("span");
+        heading.className = "nav-section-label";
+        heading.textContent = group.label;
+        section.appendChild(heading);
+        group.paths.forEach(path => section.appendChild(makeLink(path, false)));
         primaryNav.appendChild(section);
       });
-      links.filter(link => !groups.some(group => group.paths.includes(link.getAttribute("href").split("?")[0])))
-        .forEach(link => primaryNav.appendChild(link));
+    }
+    if (bottomNav) {
+      bottomNav.replaceChildren();
+      bottomNav.setAttribute("aria-label","Account");
+      bottomNav.append(makeLink("settings.html", false), makeLink("login.html", false));
     }
   }
 
