@@ -241,7 +241,7 @@
   }
 
   window.addEventListener('storage', function (event) {
-    if (event.key === 'adili.orders') { render(); }
+    if (event.key === 'adili.orders' || event.key === 'adili.bookings') { render(); }
   });
 
   function setupExport() {
@@ -279,7 +279,8 @@
     if (kpis[0]) kpis[0].textContent = money.format(totalSales);
     if (kpis[1]) kpis[1].textContent = String(orders.length);
     if (kpis[2]) kpis[2].textContent = String(customers);
-    if (kpis[3]) kpis[3].textContent = String(customers);
+    var bookings = []; try { bookings = JSON.parse(localStorage.getItem('adili.bookings') || '[]'); } catch (error) {}
+    if (kpis[3]) kpis[3].textContent = String(Array.isArray(bookings) ? bookings.length : 0);
     var revenue = document.getElementById('revenueChart');
     var growth = document.getElementById('growthChart');
     var category = document.getElementById('categoryDonut');
