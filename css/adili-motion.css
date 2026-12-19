@@ -45,3 +45,6 @@ button:active,.btn:active,[data-add-item]:active{transform:scale(.975)}
  .motion-reveal{opacity:1!important;transform:none!important}
  .restaurant-card:hover,.menu-card:hover,.dish-card:hover,.menu-item-card:hover{transform:none!important}
 }
+
+/* Let scroll observation, rather than the legacy entrance keyframe, control card visibility. */
+.restaurant-card.motion-reveal{animation:none!important}
