@@ -36,12 +36,14 @@
   const nav = document.getElementById("landingNav");
   const closeMenu = () => {
     nav?.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
     menuBtn?.setAttribute("aria-expanded", "false");
     menuBtn?.setAttribute("aria-label", "Open navigation");
   };
   menuBtn?.addEventListener("click", () => {
     const open = !nav?.classList.contains("is-open");
     nav?.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   });
