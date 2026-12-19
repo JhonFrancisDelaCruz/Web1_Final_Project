@@ -46,3 +46,8 @@
 @media(prefers-reduced-motion:reduce){.orders-scroll{scroll-behavior:auto!important}}
 
 .activity .analytics-order-id,.activity .analytics-status,.activity .analytics-currency{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none}
+
+/* Force high-contrast white copy on green inbox conversation cards. */
+:root[data-theme="dark"] .message-thread,
+:root[data-theme="dark"] .message-thread *{color:rgba(255,255,255,.9)!important}
+:root[data-theme="dark"] .message-thread strong{color:#FFFFFF!important}
