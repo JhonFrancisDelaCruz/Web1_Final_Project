@@ -7,6 +7,7 @@
   const read=()=>{const v=UI.read?UI.read(KEY,[]):(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}})();return Array.isArray(v)?v:[];};
   const write=v=>UI.write?UI.write(KEY,v):(()=>{try{localStorage.setItem(KEY,JSON.stringify(v));return true;}catch{return false;}})();
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const photoForCategory=category=>({Seafood:"photo-1559737558-2f5a35f4523b",Japanese:"photo-1569718212165-3a8278d5f624",Cafés:"photo-1461023058943-07fcbe16d735",Drinks:"photo-1544145945-f90425340c7e",Desserts:"photo-1488477181946-6428a0291777","Street food":"photo-1529042410759-befb1204b468"}[category]||"photo-1547592180-85f173990554");
   let restaurants=read();
   const selector=$("ownerRestaurant"),rows=$("ownerMenuRows"),form=$("ownerMenuForm");
   function selected(){return restaurants.find(r=>r.slug===selector.value);}
@@ -32,7 +33,8 @@
     if(!Array.isArray(r.menu))r.menu=[];
     const name=$("dishName").value.trim(),price=Number($("dishPrice").value);
     if(!name||!Number.isFinite(price)||price<=0)return;
-    r.menu.push([$ ("dishCategory").value,name,price,$("dishDescription").value.trim(),"photo-1547592180-85f173990554",true]);
+    const category=$("dishCategory").value,photoUrl=$("dishImage")?.value.trim()||"",photoId=(photoUrl.match(/photo-[\\w-]+/)||[])[0]||photoForCategory(category);
+    r.menu.push([category,name,price,$("dishDescription").value.trim(),photoId,true]);
     if(!write(restaurants)){alert("Could not save menu changes in this browser.");return;}
     form.reset();render();
   });
