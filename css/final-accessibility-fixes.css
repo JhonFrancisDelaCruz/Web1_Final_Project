@@ -56,3 +56,32 @@
 
 :root:not([data-theme="light"]) .message-thread span{color:#FFFFFF!important}
 :root:not([data-theme="light"]) .message-thread small{color:rgba(255,255,255,.85)!important}
+
+/* Customer home hero: retain the food photograph in light mode.
+   Earlier theme rules replaced the background shorthand with a plain gradient. */
+:root[data-theme="light"] body:not(.market) main#app > .hero,
+html[data-theme="light"] body:not(.market) .hero {
+  background-color: #17271f !important;
+  background-image:
+    linear-gradient(90deg, rgba(13,30,21,.84) 0%, rgba(13,30,21,.58) 52%, rgba(13,30,21,.20) 100%),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=88") !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+:root[data-theme="light"] body:not(.market) main#app > .hero::before,
+html[data-theme="light"] body:not(.market) .hero::before {
+  display: block !important;
+  background: linear-gradient(90deg, rgba(13,30,21,.28), rgba(13,30,21,.08) 72%, transparent) !important;
+}
+:root[data-theme="light"] body:not(.market) main#app > .hero .hero-content,
+:root[data-theme="light"] body:not(.market) main#app > .hero .hero-content :is(h1,p,.hero-kicker),
+html[data-theme="light"] body:not(.market) .hero .hero-content,
+html[data-theme="light"] body:not(.market) .hero .hero-content :is(h1,p,.hero-kicker) {
+  color: #fff !important;
+}
+:root[data-theme="light"] body:not(.market) main#app > .hero .hero-kicker,
+html[data-theme="light"] body:not(.market) .hero .hero-kicker {
+  border-color: rgba(255,255,255,.5) !important;
+  background: rgba(13,30,21,.28) !important;
+}
