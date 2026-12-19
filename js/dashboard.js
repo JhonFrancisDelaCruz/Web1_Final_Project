@@ -327,12 +327,17 @@
     locationSets = { week: locations, month: locations };
     var byDate = {};
     validOrders.forEach(function (order) {
-      var date = new Date(order.date);
-      var key = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+      var date = order.date ? new Date(order.date) : null;
+      if (!date || Number.isNaN(date.getTime())) return;
+      var key = date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
       byDate[key] = (byDate[key] || 0) + 1;
     });
-    var dates = Object.keys(byDate);
-    growthSets = { week: { labels: dates, values: dates.map(function (key) { return byDate[key]; }) }, month: { labels: dates, values: dates.map(function (key) { return byDate[key]; }) } };
+    var keys = Object.keys(byDate).sort();
+    var dates = keys.map(function(key){return new Date(key+'T12:00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric'});});
+    growthSets = {
+      week: { labels: dates.slice(-7), values: keys.slice(-7).map(function(key){return byDate[key];}) },
+      month: { labels: dates, values: keys.map(function(key){return byDate[key];}) }
+    };
   }
 
   function render() {
