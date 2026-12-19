@@ -2,7 +2,7 @@
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const money = n => "?" + Number(n).toLocaleString("en-PH", { maximumFractionDigits: 2 });
+const money = n => "₱" + Number(n).toLocaleString("en-PH", { maximumFractionDigits: 2 });
 const esc = s => String(s ? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toast = msg => {
   let el = $("#marketToast");
@@ -26,13 +26,13 @@ const card = r => `<article class="restaurant-card">
   <div class="restaurant-info">
     <h3><a href="restaurant-details.html?id=${encodeURIComponent(r.id)}">${esc(r.name)}</a></h3>
     <div class="restaurant-meta">
-      <span>? ${r.rating.toFixed(1)}</span>
-      <span>${esc(r.location)} ? ${esc(r.area)}</span>
+      <span>★ ${Number(r.rating).toFixed(1)}</span>
+      <span>${esc(r.location)} · ${esc(r.area)}</span>
       <span>${esc(r.price)}</span>
     </div>
     <p>${esc(r.description)}</p>
     <div class="restaurant-card-foot">
-      <span class="restaurant-rating">?? ${r.delivery}?${r.delivery + 10} min</span>
+      <span class="restaurant-rating">Delivery: ${r.delivery}–${r.delivery + 10} min</span>
       <a class="market-link" href="restaurant-details.html?id=${encodeURIComponent(r.id)}">View menu</a>
     </div>
   </div>
@@ -62,7 +62,7 @@ const renderListing = () => {
   if (sort === "price") list.sort((a, b) => a.price.length - b.price.length);
   grid.innerHTML = list.length ? list.map(card).join("") : '<div class="market-empty"><h3>No restaurants found</h3><p>Try a different name, cuisine, or location. You can also turn off the &ldquo;Open now&rdquo; filter.</p><p style="margin-top:14px"><a class="market-link" href="restaurants.html">Clear search</a></p></div>';
   const count = $("#resultCount");
-  if (count) count.textContent = list.length + (list.length === 1 ? " restaurant found" : " restaurants found") + (openOnly ? " ? Open now" : "");
+  if (count) count.textContent = list.length + (list.length === 1 ? " restaurant found" : " restaurants found") + (openOnly ? " · Open now" : "");
 };
 
 $("#restaurantSearchForm")?.addEventListener("submit", e => { e.preventDefault(); renderListing(); });
@@ -85,9 +85,9 @@ if ($("#restaurantDetail") && restaurant) {
   host.innerHTML = `<div class="detail-hero" style="background-image:url('${esc(restaurant.image)}')" role="img" aria-label="${esc(restaurant.name)}"></div>
   <div class="market-section-head">
     <div>
-      <span class="market-eyebrow">${esc(restaurant.cuisine)} ? ${esc(restaurant.location)}</span>
+      <span class="market-eyebrow">${esc(restaurant.cuisine)} · ${esc(restaurant.location)}</span>
       <h1 class="market-title">${esc(restaurant.name)}</h1>
-      <p class="market-subtitle">${esc(restaurant.description)} ? ? ${Number(restaurant.rating).toFixed(1)} ? ${esc(restaurant.hours)}</p>
+      <p class="market-subtitle">${esc(restaurant.description)} · ★ ${Number(restaurant.rating).toFixed(1)} · ${esc(restaurant.hours)}</p>
     </div>
     <div class="inline-actions">
       <a class="market-link" href="reservations.html?restaurant=${encodeURIComponent(restaurant.id)}">Book a table</a>
@@ -101,7 +101,7 @@ if ($("#restaurantDetail") && restaurant) {
       <div id="menuItems">${restaurant.menu.map(m => `<div class="menu-item">
         <div>
           <h4>${esc(m.name)}</h4>
-          <p>${esc(m.description)} ? ${esc(m.category)}</p>
+          <p>${esc(m.description)} · ${esc(m.category)}</p>
           <strong>${money(m.price)}</strong>
         </div>
         <button class="market-button" data-add-item="${esc(m.id)}" type="button" aria-label="Add ${esc(m.name)} to cart">Add to cart</button>
@@ -109,10 +109,10 @@ if ($("#restaurantDetail") && restaurant) {
     </section>
     <aside class="market-panel" aria-labelledby="infoHeading">
       <h3 id="infoHeading">Restaurant information</h3>
-      <p>?? ${esc(restaurant.area)}, ${esc(restaurant.location)}</p>
-      <p>?? ${esc(restaurant.hours)}</p>
-      <p>?? Estimated delivery: ${restaurant.delivery}?${restaurant.delivery + 10} minutes</p>
-      <p>${restaurant.open ? "Accepting orders now." : "Currently closed ? you can still browse the menu."}</p>
+      <p>${esc(restaurant.area)}, ${esc(restaurant.location)}</p>
+      <p>${esc(restaurant.hours)}</p>
+      <p>Estimated delivery: ${restaurant.delivery}–${restaurant.delivery + 10} minutes</p>
+      <p>${restaurant.open ? "Accepting orders now." : "Currently closed · you can still browse the menu."}</p>
       <p class="demo-note" style="margin-top:16px">Demo only: ordering and reservations are saved locally in your browser.</p>
       <a class="market-button" style="display:block;text-align:center;margin-top:16px" href="reservations.html?restaurant=${encodeURIComponent(restaurant.id)}">Reserve a table</a>
     </aside>
@@ -126,7 +126,7 @@ if ($("#restaurantDetail") && restaurant) {
     toast(added ? "Added to your cart." : "Your cart has items from another restaurant. Complete or clear that cart first.");
   });
 } else if ($("#restaurantDetail") && id && !restaurant) {
-  $("#restaurantDetail").innerHTML = '<div class="market-empty"><h3>Restaurant not found</h3><p>The restaurant you?re looking for may have been moved or is unavailable.</p><p style="margin-top:14px"><a class="market-button" href="restaurants.html">Browse restaurants</a></p></div>';
+  $("#restaurantDetail").innerHTML = '<div class="market-empty"><h3>Restaurant not found</h3><p>The restaurant you are looking for may have been moved or is unavailable.</p><p style="margin-top:14px"><a class="market-button" href="restaurants.html">Browse restaurants</a></p></div>';
 }
 
 const cartHost = $("#cartItems");
@@ -136,15 +136,15 @@ if (cartHost) {
     cartHost.innerHTML = cart.length ? cart.map((x, i) => `<div class="menu-item">
       <div>
         <h4>${esc(x.name)}</h4>
-        <p>${esc(x.restaurantName)} ? ${money(x.price)} each</p>
+        <p>${esc(x.restaurantName)} · ${money(x.price)} each</p>
       </div>
       <div class="inline-actions">
-        <button class="filter-chip" data-qty="${i}" data-delta="-1" type="button" aria-label="Decrease quantity of ${esc(x.name)}">?</button>
+        <button class="filter-chip" data-qty="${i}" data-delta="-1" type="button" aria-label="Decrease quantity of ${esc(x.name)}">−</button>
         <strong aria-live="polite">${x.quantity}</strong>
         <button class="filter-chip" data-qty="${i}" data-delta="1" type="button" aria-label="Increase quantity of ${esc(x.name)}">+</button>
         <strong>${money(x.price * x.quantity)}</strong>
       </div>
-    </div>`).join("") : '<div class="market-empty"><h3>Your cart is empty</h3><p>Discover a restaurant and add dishes you?d like to order.</p><p style="margin-top:14px"><a class="market-button" href="restaurants.html">Browse restaurants</a></p></div>';
+    </div>`).join("") : '<div class="market-empty"><h3>Your cart is empty</h3><p>Discover a restaurant and add dishes you would like to order.</p><p style="margin-top:14px"><a class="market-button" href="restaurants.html">Browse restaurants</a></p></div>';
     const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
     const totalEl = $("#cartTotal"); if (totalEl) totalEl.textContent = money(total);
     const btn = $("#checkoutButton"); if (btn) btn.disabled = !cart.length;
@@ -232,14 +232,14 @@ if (ordersHost) {
       <div>
         <p class="market-eyebrow">Order reference</p>
         <h3>${esc(o.id)}</h3>
-        <p class="order-meta">${new Date(o.createdAt).toLocaleString()} ? ${esc(o.fulfillment || "Order")}</p>
+        <p class="order-meta">${new Date(o.createdAt).toLocaleString()} · ${esc(o.fulfillment || "Order")}</p>
       </div>
       <div style="text-align:right">
         <span class="status-pill status-${esc((o.status || "received").toLowerCase())}">${esc(o.status || "Received")}</span>
         <div class="order-total" style="margin-top:10px"><strong>${money(o.total)}</strong></div>
       </div>
     </div>
-    <p class="order-items">${(o.items || []).map(x => esc(x.name) + " ? " + x.quantity).join(", ")}</p>
+    <p class="order-items">${(o.items || []).map(x => esc(x.name) + " × " + x.quantity).join(", ")}</p>
     ${o.address ? `<p class="order-meta" style="margin-top:10px">Delivery to: ${esc(o.address)}</p>` : ""}
   </article>`).join("") : '<div class="market-empty"><h3>No orders yet</h3><p>Your demo orders will appear here after checkout.</p><p style="margin-top:14px"><a class="market-button" href="restaurants.html">Explore restaurants</a></p></div>';
 }
@@ -253,7 +253,7 @@ if (reservationsHost) {
         <div>
           <p class="market-eyebrow">Reservation request</p>
           <h3>${esc(b.restaurantName)}</h3>
-          <p class="order-meta">${esc(b.id)} ? ${esc(b.date)} at ${esc(b.time)} ? ${b.guests} guest(s)</p>
+          <p class="order-meta">${esc(b.id)} · ${esc(b.date)} at ${esc(b.time)} · ${b.guests} guest(s)</p>
         </div>
         <span class="status-pill status-${esc((b.status || "pending").toLowerCase())}">${esc(b.status || "Pending")}</span>
       </div>
