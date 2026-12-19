@@ -1744,3 +1744,64 @@ body.theme-dark .btn--primary {
     transform: none !important;
   }
 }
+
+
+
+/* =========================================================
+   ADILI DESIGN SYSTEM REFRESH — Midnight Navy / Antique Gold
+   Visual-only layer: preserves existing markup and behavior.
+   ========================================================= */
+:root {
+  --adili-navy: #17283b;
+  --adili-navy-deep: #101d2c;
+  --adili-gold: #c5a46d;
+  --adili-gold-light: #e5d2a8;
+  --adili-ivory: #f7f4ed;
+  --adili-paper: #fffdf8;
+  --adili-ink: #202a35;
+  --adili-muted: #727b84;
+  --adili-line: rgba(31, 47, 64, .12);
+  --adili-shadow: 0 14px 38px rgba(18, 31, 46, .08);
+  --adili-shadow-hover: 0 20px 46px rgba(18, 31, 46, .14);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]) {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+    box-shadow .22s ease, transform .22s cubic-bezier(.2,.7,.2,1), filter .22s ease;
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+  filter: brightness(1.035);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):not(:disabled):active {
+  transform: translateY(1px) scale(.985);
+}
+:where(button, .button, [role="button"], input[type="submit"], input[type="button"]):focus-visible,
+:where(a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--adili-gold) !important;
+  outline-offset: 3px;
+}
+:where(input, select, textarea) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--adili-gold) !important;
+  box-shadow: 0 0 0 3px rgba(197, 164, 109, .16);
+}
+:where(.card, .stat-card, .kpi-card, .metric-card, .panel, .table-card,
+       .set-card, .analytics-card, .restaurant-card, .menu-card,
+       .order-card, .reservation-card, .settings-card) {
+  border-radius: 16px;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .button, [role="button"], input, select, textarea, .card, .panel) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* Admin/demo workspace polish */
+:root { --app-accent:#b9965c; --app-accent-soft:#f0e6d2; --app-ink:#17283b; --app-line:rgba(23,40,59,.13); }
+:where(.app-card,.dashboard-card,.stat-card,.kpi-card,.chart-card,.table-card,.content-card) { border-radius:16px; border:1px solid var(--app-line); box-shadow:0 12px 32px rgba(18,31,46,.065); }
+:where(.app-card,.dashboard-card,.stat-card,.kpi-card,.chart-card,.content-card) h2,
+:where(.app-card,.dashboard-card,.stat-card,.kpi-card,.chart-card,.content-card) h3 { letter-spacing:-.025em; }

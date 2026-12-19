@@ -32,7 +32,7 @@ const card = r => `<article class="restaurant-card">
     </div>
     <p>${esc(r.description)}</p>
     <div class="restaurant-card-foot">
-      <span class="restaurant-rating">? ${r.delivery}?${r.delivery + 10} min</span>
+      <span class="restaurant-rating">?? ${r.delivery}?${r.delivery + 10} min</span>
       <a class="market-link" href="restaurant-details.html?id=${encodeURIComponent(r.id)}">View menu</a>
     </div>
   </div>
@@ -50,12 +50,17 @@ const renderListing = () => {
     (!loc || [r.location, r.area].join(" ").toLowerCase().includes(loc)) &&
     (cuisine === "all" || r.cuisine === cuisine)
   );
+  $$("[data-cuisine]").forEach(x => {
+    const isActive = x.dataset.cuisine === cuisine;
+    x.classList.toggle("active", isActive);
+    x.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
   const openOnly = $("#openOnly")?.checked;
   if (openOnly) list = list.filter(r => r.open);
   if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
   if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === "price") list.sort((a, b) => a.price.length - b.price.length);
-  grid.innerHTML = list.length ? list.map(card).join("") : '<div class="market-empty"><h3>No restaurants found</h3><p>Try a different name, cuisine, or location. You can also turn off the ?Open now? filter.</p><p style="margin-top:14px"><a class="market-link" href="restaurants.html">Clear search</a></p></div>';
+  grid.innerHTML = list.length ? list.map(card).join("") : '<div class="market-empty"><h3>No restaurants found</h3><p>Try a different name, cuisine, or location. You can also turn off the &ldquo;Open now&rdquo; filter.</p><p style="margin-top:14px"><a class="market-link" href="restaurants.html">Clear search</a></p></div>';
   const count = $("#resultCount");
   if (count) count.textContent = list.length + (list.length === 1 ? " restaurant found" : " restaurants found") + (openOnly ? " ? Open now" : "");
 };
@@ -64,7 +69,7 @@ $("#restaurantSearchForm")?.addEventListener("submit", e => { e.preventDefault()
 ["restaurantQuery", "restaurantLocation", "cuisineFilter", "sortFilter", "openOnly"].forEach(id => $("#" + id)?.addEventListener("input", renderListing));
 ["restaurantQuery", "restaurantLocation", "cuisineFilter", "sortFilter", "openOnly"].forEach(id => $("#" + id)?.addEventListener("change", renderListing));
 $$("[data-cuisine]").forEach(btn => btn.addEventListener("click", () => {
-  $$("#[data-cuisine]").forEach(x => x.classList.remove("active"));
+  $$("[data-cuisine]").forEach(x => x.classList.remove("active"));
   btn.classList.add("active");
   const select = $("#cuisineFilter");
   if (select) select.value = btn.dataset.cuisine;
@@ -82,7 +87,7 @@ if ($("#restaurantDetail") && restaurant) {
     <div>
       <span class="market-eyebrow">${esc(restaurant.cuisine)} ? ${esc(restaurant.location)}</span>
       <h1 class="market-title">${esc(restaurant.name)}</h1>
-      <p class="market-subtitle">${esc(restaurant.description)} ? ? ${restaurant.rating} ? ${esc(restaurant.hours)}</p>
+      <p class="market-subtitle">${esc(restaurant.description)} ? ? ${Number(restaurant.rating).toFixed(1)} ? ${esc(restaurant.hours)}</p>
     </div>
     <div class="inline-actions">
       <a class="market-link" href="reservations.html?restaurant=${encodeURIComponent(restaurant.id)}">Book a table</a>
@@ -104,9 +109,9 @@ if ($("#restaurantDetail") && restaurant) {
     </section>
     <aside class="market-panel" aria-labelledby="infoHeading">
       <h3 id="infoHeading">Restaurant information</h3>
-      <p>? ${esc(restaurant.area)}, ${esc(restaurant.location)}</p>
-      <p>? ${esc(restaurant.hours)}</p>
-      <p>? Estimated delivery: ${restaurant.delivery}?${restaurant.delivery + 10} minutes</p>
+      <p>?? ${esc(restaurant.area)}, ${esc(restaurant.location)}</p>
+      <p>?? ${esc(restaurant.hours)}</p>
+      <p>?? Estimated delivery: ${restaurant.delivery}?${restaurant.delivery + 10} minutes</p>
       <p>${restaurant.open ? "Accepting orders now." : "Currently closed ? you can still browse the menu."}</p>
       <p class="demo-note" style="margin-top:16px">Demo only: ordering and reservations are saved locally in your browser.</p>
       <a class="market-button" style="display:block;text-align:center;margin-top:16px" href="reservations.html?restaurant=${encodeURIComponent(restaurant.id)}">Reserve a table</a>
