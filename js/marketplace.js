@@ -14,7 +14,7 @@ const restaurants=[
 ];
 const initialOrders=[];
 const initialBookings=[];
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem("adili."+k))??f}catch(e){return f}};
+const read=(k,f)=>{try{const raw=localStorage.getItem("adili."+k);if(raw===null)return f;if(raw.length>2000000)return f;return JSON.parse(raw)??f}catch(e){return f}};
 const save=(k,v)=>{try{localStorage.setItem("adili."+k,JSON.stringify(v));return true}catch(e){return false}};
 const savedRestaurantListings=read("admin.restaurants",null);
 const mergeSavedRestaurants=(saved,{persist=true}={})=>{
@@ -51,7 +51,7 @@ if(Array.isArray(ownerProducts)&&ownerProducts.length){
     save("admin.restaurants",restaurants);
   }
 }
-const readArray=(key,fallback=[])=>{const value=read(key,fallback);return Array.isArray(value)?value:fallback.slice()};
+const readArray=(key,fallback=[])=>{const value=read(key,fallback);return Array.isArray(value)?value.slice(0,1500):fallback.slice()};
 let cart=readArray("cart",[]),orders=readArray("orders",initialOrders),bookings=readArray("bookings",initialBookings),filters={q:"",cuisine:"",location:"",price:"",rating:""};
 let session=read("session",null),users=readArray("users",[]);
 restaurants.forEach((restaurant,index)=>{if(!Number.isFinite(Number(restaurant.tablesAvailable)))restaurant.tablesAvailable=2+(index%7)});
