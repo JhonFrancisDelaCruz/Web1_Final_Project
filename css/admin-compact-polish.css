@@ -142,3 +142,31 @@ body.theme-dark:not(.market) .main :is(.set-card,.billing,.card,.panel,.table-ca
 body.theme-dark:not(.market) .main :is(.set-card,.billing,.card,.panel,.table-card,.msg-panel) :is(.notice,.note,.info-box,.helper-box,.empty-state,.empty-row) :is(p,span,strong,small) {
   color:inherit;
 }
+
+/* DARK MODE CLEAN TEXT — remove gray highlight blocks behind text.
+   Keep card surfaces, form controls, primary actions and status badges intact. */
+body.theme-dark:not(.market) .main :is(
+  p,span:not(.badge):not(.pill):not(.status-pill):not(.tag),
+  small,strong,em,label,h1,h2,h3,h4,h5,h6,li,
+  td,th,a:not(.btn):not(.button):not([role="button"]),
+  .muted,.subtext,.helper-text,.card-note,.page-subtitle,
+  .profile-demo-note,.empty,.empty-state,.market-empty,
+  .notice,.note,.info-box,.helper-box
+) {
+  background-color:transparent !important;
+  background-image:none !important;
+}
+body.theme-dark:not(.market) .main :is(.tab.is-active,.msg-tab.is-active) {
+  background:transparent !important;
+  border-color:transparent !important;
+  color:#d9c18f !important;
+  box-shadow:inset 0 -2px #c5a46d !important;
+}
+body.theme-dark:not(.market) .main :is(.empty,.empty-state,.market-empty,.notice,.note,.info-box,.helper-box,.profile-demo-note) {
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+body.theme-dark:not(.market) .main table tbody tr:hover,
+body.theme-dark:not(.market) .main table tbody tr:hover td {
+  background:transparent !important;
+}
