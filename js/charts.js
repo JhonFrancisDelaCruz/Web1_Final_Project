@@ -373,6 +373,12 @@
     }
 
     document.querySelectorAll('svg.donut').forEach(drawDonut);
+    document.querySelectorAll('ul.legend[id]').forEach(function (legend) {
+        if ('MutationObserver' in window) new MutationObserver(function () {
+            var target = document.querySelector('svg.donut[data-legend="' + legend.id + '"]');
+            if (target) drawDonut(target);
+        }).observe(legend, { childList: true, subtree: true, characterData: true, attributes: true });
+    });
     document.querySelectorAll('[data-bar-chart]').forEach(setupBarChart);
 
     var exportBtn = document.getElementById('exportBtn');
