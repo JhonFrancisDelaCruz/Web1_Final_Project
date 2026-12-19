@@ -447,3 +447,26 @@ body:not(.market) .main :is(.card,.panel,.section-card,.set-card,.table-card,.co
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Workspace page-intro text groups (the plain div wrapping eyebrow, title and subtitle)
+   must never render as a white/colored card. Apply to every workspace page, not Dashboard only. */
+body:not(.market) .main > .topbar > div:first-child,
+body:not(.market) .main > header.topbar > div:first-child,
+body:not(.market) .main > .page-header > div:first-child,
+body:not(.market) .main > .workspace-header > div:first-child,
+body:not(.market) .main > .topbar > div:first-child :is(.market-eyebrow,.page-subtitle),
+body:not(.market) .main > header.topbar > div:first-child :is(.market-eyebrow,.page-subtitle){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+body:not(.market) .main > .topbar > div:first-child::before,
+body:not(.market) .main > .topbar > div:first-child::after,
+body:not(.market) .main > header.topbar > div:first-child::before,
+body:not(.market) .main > header.topbar > div:first-child::after{
+  content:none!important;
+  display:none!important;
+}
