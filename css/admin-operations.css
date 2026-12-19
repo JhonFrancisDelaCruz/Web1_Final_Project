@@ -63,3 +63,23 @@ body.theme-dark.admin-operations .section-head input[type="search"] { background
 body.theme-dark.admin-operations .admin-market-metrics article{background:#1c2b23;border-color:#3a5144}
 body.theme-dark.admin-operations .admin-market-metrics article strong{color:#e7eee9}
 @media(max-width:700px){.admin-market-metrics{grid-template-columns:1fr}}
+
+
+/* Explicit theme styling for the Storefront Menu restaurant selector.
+   The control sits in the section heading, outside .form-field. */
+:root[data-theme="dark"] body.admin-operations #ownerRestaurant {
+  color-scheme: dark !important;
+  background-color: #17251D !important;
+  color: #E7EEE9 !important;
+  border-color: #405749 !important;
+}
+:root[data-theme="dark"] body.admin-operations #ownerRestaurant option {
+  background-color: #17251D !important;
+  color: #E7EEE9 !important;
+}
+:root[data-theme="light"] body.admin-operations #ownerRestaurant {
+  color-scheme: light !important;
+  background-color: #FFFFFF !important;
+  color: #26352C !important;
+  border-color: #DCE4DE !important;
+}
