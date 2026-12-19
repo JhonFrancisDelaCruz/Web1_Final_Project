@@ -20,7 +20,7 @@
     if(!Array.isArray(r.menu))r.menu=[];
     rows.innerHTML=r.menu.map((item,i)=>{
       const enabled=item[5]!==false;
-      return '<tr><td><strong>'+esc(item[1])+'</strong><small>'+esc(item[3]||"")+'</small></td><td>'+esc(item[0])+'</td><td>₱'+Number(item[2]||0).toLocaleString("en-PH")+'</td><td><span class="status '+(enabled?'completed':'cancelled')+'">'+(enabled?'Available':'Unavailable')+'</span></td><td><button class="btn btn-small" type="button" data-toggle-item="'+i+'">'+(enabled?'Mark unavailable':'Make available')+'</button></td></tr>';
+      return '<tr><td><div class="font-semibold">'+esc(item[1])+'</div><div class="text-sm text-muted">'+esc(item[3]||"")+'</div></td><td>'+esc(item[0])+'</td><td>₱'+Number(item[2]||0).toLocaleString("en-PH")+'</td><td><span class="status '+(enabled?'completed':'cancelled')+'">'+(enabled?'Available':'Unavailable')+'</span></td><td><button class="btn btn-small" type="button" data-toggle-item="'+i+'">'+(enabled?'Mark unavailable':'Make available')+'</button></td></tr>';
     }).join("")||'<tr><td colspan="5" class="empty">No menu items yet. Add the first dish above.</td></tr>';
     $("ownerMenuCount").textContent=r.menu.length+" menu items · "+r.menu.filter(x=>x[5]!==false).length+" available";
   }
