@@ -69,7 +69,7 @@
                 </span>
                 <div>
                     <p class="pstat__label">Total Products</p>
-                    <p class="pstat__value">42</p>
+                    <p class="pstat__value">0</p>
                     <p class="pstat__delta"><b class="up">&uarr; 8.3%</b> vs last month</p>
                 </div>
             </article>
@@ -80,7 +80,7 @@
                 </span>
                 <div>
                     <p class="pstat__label">Active Products</p>
-                    <p class="pstat__value">38</p>
+                    <p class="pstat__value">0</p>
                     <p class="pstat__delta"><b class="up">&uarr; 7.1%</b> vs last month</p>
                 </div>
             </article>
@@ -91,7 +91,7 @@
                 </span>
                 <div>
                     <p class="pstat__label">Inactive Products</p>
-                    <p class="pstat__value">4</p>
+                    <p class="pstat__value">0</p>
                     <p class="pstat__delta"><b class="down">&darr; 2.4%</b> vs last month</p>
                 </div>
             </article>
@@ -102,7 +102,7 @@
                 </span>
                 <div>
                     <p class="pstat__label">Out of Stock</p>
-                    <p class="pstat__value">3</p>
+                    <p class="pstat__value">0</p>
                     <p class="pstat__delta"><b class="down">&darr; 1.29%</b> vs last month</p>
                 </div>
             </article>
@@ -110,10 +110,10 @@
 
         <!-- ============ FILTER TABS ============ -->
         <div class="tabs" role="group" aria-label="Filter products">
-            <button class="tab is-active" type="button" data-filter="all" data-total="42" aria-pressed="true">All Products (42)</button>
-            <button class="tab" type="button" data-filter="active" data-total="38" aria-pressed="false">Active (38)</button>
-            <button class="tab" type="button" data-filter="inactive" data-total="4" aria-pressed="false">Inactive (4)</button>
-            <button class="tab" type="button" data-filter="out-of-stock" data-total="3" aria-pressed="false">Out of Stock (3)</button>
+            <button class="tab is-active" type="button" data-filter="all" data-total="0" aria-pressed="true">All Products (0)</button>
+            <button class="tab" type="button" data-filter="active" data-total="0" aria-pressed="false">Active (0)</button>
+            <button class="tab" type="button" data-filter="inactive" data-total="0" aria-pressed="false">Inactive (0)</button>
+            <button class="tab" type="button" data-filter="out-of-stock" data-total="0" aria-pressed="false">Out of Stock (0)</button>
         </div>
 
         <!-- ============ PRODUCT TABLE ============ -->
@@ -132,158 +132,7 @@
                             <th scope="col">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="productRows">
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Takoyaki"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#fbe0c0" aria-hidden="true">🐙</span>
-                                    <div><strong>Takoyaki</strong><small>Japanese octopus balls</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Takoyaki</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Takoyaki"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Cheeseburger"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#f7d4b0" aria-hidden="true">🍔</span>
-                                    <div><strong>Cheeseburger</strong><small>Beef patty with melted cheese</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Burgers</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Cheeseburger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Chocolate Donut"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#f3d9e4" aria-hidden="true">🍩</span>
-                                    <div><strong>Chocolate Donut</strong><small>Soft donut with chocolate glaze</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Donuts</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Chocolate Donut"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Iced Coffee"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#d9d2cb" aria-hidden="true">🥤</span>
-                                    <div><strong>Iced Coffee</strong><small>Cold coffee served over ice</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Drinks</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Iced Coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Milk Tea"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#fde7b8" aria-hidden="true">🧋</span>
-                                    <div><strong>Milk Tea</strong><small>Classic milk tea with pearls</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Drinks</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Milk Tea"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select Strawberry Drink"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#fbd3d8" aria-hidden="true">🍓</span>
-                                    <div><strong>Strawberry Drink</strong><small>Fresh strawberry fruit drink</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Drinks</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for Strawberry Drink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr data-status="active">
-                            <td class="col-check"><input type="checkbox" class="row-check" aria-label="Select French Fries"></td>
-                            <td>
-                                <div class="product">
-                                    <span class="thumb thumb--lg" style="--tint:#fdeab0" aria-hidden="true">🍟</span>
-                                    <div><strong>French Fries</strong><small>Crispy golden fries</small></div>
-                                </div>
-                            </td>
-                            <td><span class="chip">Sides</span></td>
-                            <td>₱6.50</td>
-                            <td class="stock">35</td>
-                            <td><span class="badge badge--active">Active</span></td>
-                            <td>320</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="icon-action" type="button" aria-label="Edit French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="Delete French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></button>
-                                    <button class="icon-action" type="button" aria-label="More options for French Fries"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr id="emptyRow" hidden>
-                            <td colspan="8" class="empty">No products in this view yet.</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="productRows"></tbody>
                 </table>
             </div>
             <p class="table-foot" id="showingText" aria-live="polite">Showing 1 to 7 of 42 products</p>
