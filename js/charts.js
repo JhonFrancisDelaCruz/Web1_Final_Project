@@ -23,7 +23,7 @@
       var points=salesPoints(select.value),W=Math.max(box.clientWidth||320,280),H=250,m={top:22,right:16,bottom:38,left:62},iw=W-m.left-m.right,ih=H-m.top-m.bottom;
       box.innerHTML='';
       var chart=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Sales from saved orders over the last 30 days',preserveAspectRatio:'xMidYMid meet'});
-      if(!readOrders().some(function(o){return dateOf(o.date)&&!['cancelled','canceled'].includes(String(o.status||'').toLowerCase());})){box.textContent='No dated sales recorded in the last 30 days.';return;}
+      if(!points.some(function(point){return Number(point.value)>0;})){box.textContent='No dated sales recorded in the last 30 days.';return;}
       var max=Math.max.apply(null,points.map(function(p){return p.value;})),scale=niceScale(max,4),x=function(i){return m.left+(points.length<2?iw/2:i*iw/(points.length-1));},y=function(v){return m.top+ih*(1-v/scale.max);};
       addDefs(chart,'salesAreaGradient','#0F9F82');
       for(var t=0;t<=4;t++){var val=t*scale.step,yy=y(val);chart.appendChild(svg('line',{x1:m.left,x2:W-m.right,y1:yy,y2:yy,stroke:'var(--chart-grid)','stroke-width':1,'stroke-dasharray':t===0?'0':'3 5'}));var lab=svg('text',{x:m.left-10,y:yy+4,'text-anchor':'end',class:'axis-label'});lab.textContent=money(val);chart.appendChild(lab);}
