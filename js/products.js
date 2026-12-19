@@ -15,8 +15,9 @@
     {id:"p-6",name:"Ube Latte",description:"Espresso with creamy ube milk",category:"Drinks",price:145,stock:4,status:"inactive",sales:0,emoji:"🥤"}
   ];
   const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:seed.slice();}catch(e){return seed.slice();}};
-  let products=read().map(item=>({...item,category:["Dessert","Drinks"].includes(item.category)?"Cafés":item.category}));
-  if(!localStorage.getItem(KEY))save();
+  const storedProducts=read();
+  let products=storedProducts.map(item=>({...item,category:["Dessert","Drinks"].includes(item.category)?"Cafés":item.category}));
+  if(!localStorage.getItem(KEY)||storedProducts.some((item,index)=>item.category!==products[index]?.category))save();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){} syncMenu();}
   function syncMenu(){
     try{
