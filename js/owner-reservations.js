@@ -13,8 +13,8 @@
     var q=search.value.trim().toLowerCase();
     var rows=bookings.filter(function(b){return [b.id,b.customer,b.phone,b.name,b.date,b.time,b.status].join(' ').toLowerCase().indexOf(q)!==-1;});
     body.innerHTML=rows.map(function(b){
-      var id=esc(b.id),status=String(b.status||'Pending');
-      return '<tr><td>'+id+'</td><td>'+esc(b.customer||'Marketplace guest')+'</td><td>'+esc(b.phone||'—')+'</td><td>'+esc(b.name||'—')+'</td><td>'+esc(b.date||'—')+' '+esc(b.time||'')+'</td><td>'+esc(b.guests||'—')+'</td><td><select aria-label="Status for reservation '+id+'" data-booking-status="'+id+'"><option'+(status==='Pending'?' selected':'')+'>Pending</option><option'+(status==='Confirmed'?' selected':'')+'>Confirmed</option><option'+(status==='Completed'?' selected':'')+'>Completed</option><option'+(status==='Cancelled'?' selected':'')+'>Cancelled</option></select></td><td><button type="button" class="btn btn-small" data-delete-booking="'+id+'">Delete</button></td></tr>';
+      var id=esc(b.id),status=String(b.status||'Pending');var formattedDate=window.AdiliComponents&&window.AdiliComponents.formatDate?window.AdiliComponents.formatDate(b.date):esc(b.date||'—');
+      return '<tr><td>'+id+'</td><td>'+esc(b.customer||'Marketplace guest')+'</td><td>'+esc(b.phone||'—')+'</td><td>'+esc(b.name||'—')+'</td><td>'+formattedDate+' '+esc(b.time||'')+'</td><td>'+esc(b.guests||'—')+'</td><td><select aria-label="Status for reservation '+id+'" data-booking-status="'+id+'"><option'+(status==='Pending'?' selected':'')+'>Pending</option><option'+(status==='Confirmed'?' selected':'')+'>Confirmed</option><option'+(status==='Completed'?' selected':'')+'>Completed</option><option'+(status==='Cancelled'?' selected':'')+'>Cancelled</option></select></td><td><button type="button" class="btn btn-small" data-delete-booking="'+id+'">Delete</button></td></tr>';
     }).join('');
     if(!rows.length) body.innerHTML='<tr><td colspan="8" class="empty">No reservation requests found. New customer reservation requests will appear here.</td></tr>';
     count.textContent='Showing '+rows.length+' of '+bookings.length+' reservation requests';
