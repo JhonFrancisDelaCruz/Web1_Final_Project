@@ -238,3 +238,37 @@ html[data-theme="dark"] .topbar #signInLink{
   border-radius:9999px!important;
   box-shadow:0 1px 2px rgba(0,0,0,.18)!important;
 }
+
+
+/* Adili storefront motion: calm entrances, responsive hover feedback, and accessible timing. */
+@keyframes adiliFadeUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes adiliSoftFade{from{opacity:0}to{opacity:1}}
+@keyframes adiliPop{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+.hero .hero-kicker,.hero h1,.hero-content>p,.hero .search-panel,.hero .quick-filters,.hero .hero-note{
+  animation:adiliFadeUp .65s cubic-bezier(.2,.7,.25,1) both;
+}
+.hero h1{animation-delay:.08s}
+.hero-content>p{animation-delay:.14s}
+.hero .search-panel{animation-delay:.2s}
+.hero .quick-filters{animation-delay:.26s}
+.hero .hero-note{animation-delay:.32s}
+.section-head{animation:adiliFadeUp .55s ease both}
+.restaurant-card{animation:adiliFadeUp .6s ease both;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.restaurant-card:nth-child(2){animation-delay:.08s}
+.restaurant-card:nth-child(3){animation-delay:.16s}
+.restaurant-card:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(0,0,0,.16)}
+.restaurant-card img{transition:transform .55s cubic-bezier(.2,.7,.25,1)}
+.restaurant-card:hover img{transform:scale(1.045)}
+.promo-band{animation:adiliFadeUp .65s ease both}
+.btn,.cart-trigger,.theme-toggle,.mobile-menu,.filter-chip,.icon-btn,.text-link{
+  transition:transform .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.btn:active,.cart-trigger:active,.theme-toggle:active,.mobile-menu:active,.filter-chip:active{transform:scale(.97)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,107,75,.24)}
+#mainNav{transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .2s ease}
+.cart-drawer{transition:transform .3s cubic-bezier(.2,.75,.25,1),opacity .22s ease}
+.restaurant-photo{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .restaurant-photo{will-change:auto}
+}
