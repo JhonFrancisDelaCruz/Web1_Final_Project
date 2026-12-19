@@ -2,13 +2,13 @@
 (() => {
   "use strict";
 
-  const SESSION_KEY = "adili_demo_session";
+  const SESSION_KEY = "adili.session";
 
   function clearSession() {
     try {
       localStorage.removeItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
-      localStorage.removeItem("adili.session");
+      localStorage.removeItem("session");
     } catch {
       /* ignore */
     }
