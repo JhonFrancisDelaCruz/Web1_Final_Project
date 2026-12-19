@@ -7,7 +7,7 @@
   var searchBox = document.getElementById('orderSearch');
   var scrollBox = document.querySelector('.orders-scroll');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  if (!rowsBody || !emptyRow || !countText || !searchBox) return;
+  if (!rowsBody || !countText || !searchBox) return;
 
   function readOrders() {
     try {
@@ -42,7 +42,7 @@
       var text = [order.id, order.name, order.items, order.customer, order.phone, order.date, order.status].join(' ').toLowerCase();
       return (currentFilter === 'all' || key === currentFilter) && text.indexOf(query) !== -1;
     });
-    rowsBody.innerHTML = visible.map(function (order) {
+    var markup = visible.map(function (order) {
       var key = statusKey(order.status);
       var label = key === 'delivered' ? 'Completed' : key === 'canceled' ? 'Cancelled' : (order.status || 'Preparing');
       var badge = key === 'delivered' ? 'badge--delivered' : key === 'canceled' ? 'badge--canceled' : 'badge--pending';
@@ -61,7 +61,7 @@
         '<option value="Cancelled"' + (key === 'canceled' ? ' selected' : '') + '>Cancelled</option>' +
         '</select></td></tr>';
     }).join('');
-    emptyRow.hidden = visible.length > 0;
+    rowsBody.innerHTML = markup || '<tr><td colspan="7" class="empty">No customer orders have been saved in this browser yet.</td></tr>';
     countText.textContent = 'Showing ' + visible.length + ' of ' + orders.length + ' orders saved in this browser';
     if (scrollBox) scrollBox.scrollTop = 0;
   }
