@@ -1849,3 +1849,66 @@ header.topbar #mainNav.main-nav{z-index:1301!important}
 @media (prefers-reduced-motion:reduce) {
   .mobile-bottom-nav { animation:none!important; }
 }
+
+
+/* Adili Wayfinder — compact, always-visible navigation with no overlay or fixed bar. */
+@media (max-width:1120px){
+  body{padding-bottom:0!important}
+  .footer{padding-bottom:initial!important}
+  .mobile-bottom-nav{display:none!important}
+  header.topbar{position:relative!important;z-index:30!important;padding:10px clamp(14px,3vw,28px) 0!important}
+  header.topbar>.topbar-inner{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;column-gap:12px!important;row-gap:8px!important;
+    width:100%!important;max-width:100%!important;
+  }
+  header.topbar .adili-wordmark{grid-column:1;grid-row:1}
+  header.topbar .header-controls{grid-column:2;grid-row:1;display:flex!important;align-items:center!important;gap:7px!important}
+  header.topbar .header-controls>#mobileMenu{display:none!important}
+  header.topbar #mainNav.main-nav{
+    grid-column:1/-1!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;transform:none!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+    width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;
+    overflow:visible!important;padding:0!important;margin:0!important;
+    border:0!important;border-top:1px solid var(--adili-nav-line)!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  }
+  header.topbar #mainNav .main-nav-links{
+    display:flex!important;flex:1 1 auto!important;flex-direction:row!important;align-items:center!important;
+    gap:clamp(5px,1.2vw,12px)!important;padding:7px 0 9px!important;margin:0!important;
+    min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;white-space:nowrap!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  header.topbar #mainNav .main-nav-links::-webkit-scrollbar{display:none!important}
+  header.topbar #mainNav .main-nav-links>a{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-height:36px!important;padding:0 13px!important;
+    border:1px solid transparent!important;border-radius:999px!important;
+    background:transparent!important;color:var(--adili-nav-ink)!important;
+    font-size:12px!important;font-weight:650!important;letter-spacing:.01em!important;
+    text-decoration:none!important;opacity:1!important;transform:none!important;
+    transition:background .22s ease,color .22s ease,border-color .22s ease!important;
+  }
+  header.topbar #mainNav .main-nav-links>a.active,
+  header.topbar #mainNav .main-nav-links>a[aria-current="page"]{
+    color:var(--adili-nav-accent)!important;
+    background:color-mix(in srgb,var(--adili-nav-accent) 9%,var(--adili-nav-paper))!important;
+    border-color:color-mix(in srgb,var(--adili-nav-accent) 18%,transparent)!important;
+  }
+  header.topbar #mainNav .main-nav-links>a::after{display:none!important;content:none!important}
+  header.topbar #mainNav .nav-actions{display:none!important}
+}
+@media (max-width:560px){
+  header.topbar{padding-top:8px!important}
+  header.topbar>.topbar-inner{column-gap:8px!important;row-gap:6px!important}
+  header.topbar #mainNav .main-nav-links{gap:3px!important;padding:6px 0 8px!important}
+  header.topbar #mainNav .main-nav-links>a{min-height:34px!important;padding:0 11px!important;font-size:11px!important}
+  header.topbar .header-controls>#cartOpen{min-height:38px!important}
+  header.topbar .header-controls>.theme-toggle{min-width:38px!important;min-height:38px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  header.topbar #mainNav .main-nav-links>a{transition:none!important}
+}
