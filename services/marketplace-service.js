@@ -10,16 +10,20 @@
   };
 
   const read = (key, fallback = null) => {
-    try {
-      for (const storageKey of [...(aliases[key] || []), "adili." + key]) {
-        const raw = localStorage.getItem(storageKey);
-        if (raw === null) continue;
-        if (raw.length > 2000000) return fallback;
+    for (const storageKey of [...(aliases[key] || []), "adili." + key]) {
+      let raw;
+      try {
+        raw = localStorage.getItem(storageKey);
+      } catch (error) {
+        return fallback;
+      }
+      if (raw === null || raw.length > 2000000) continue;
+      try {
         const value = JSON.parse(raw);
         if (value !== null) return value;
+      } catch (error) {
+        // A damaged legacy alias should not prevent trying the next key.
       }
-    } catch (error) {
-      return fallback;
     }
     return fallback;
   };
