@@ -1,0 +1,101 @@
+/* ADILI RESPONSIVE FINISH — shared, framework-free layout corrections.
+   Loaded last so page-level legacy rules cannot undo the core breakpoints. */
+:root{--adili-safe-gutter:clamp(14px,3vw,40px)}
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
+img,video,canvas,svg,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%;font:inherit}
+button,a,[role=button],input,select,textarea{touch-action:manipulation}
+:where(.layout,.main,.content,.container,.section,.card,.panel,.grid,.row,.form-grid,.toolbar,.topbar,.topbar__actions){min-width:0}
+:where(h1,h2,h3,h4,p,li,label,td,th,.page-subtitle,.helper-text){overflow-wrap:anywhere}
+:where(.table-wrap,.table-scroll,.table-responsive,.data-table-wrap,.orders-scroll,.product-table-wrap){display:block;width:100%;max-width:100%;overflow-x:auto!important;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+:where(.table-wrap,.table-scroll,.table-responsive,.data-table-wrap,.orders-scroll,.product-table-wrap) table{width:100%;min-width:620px}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){min-width:0;max-width:100%}
+:where(.modal,.dialog,[role=dialog]){max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{scroll-margin:100px}
+@media(min-width:1024px){
+ body:has(>.layout)>.layout{grid-template-columns:clamp(196px,18vw,240px) minmax(0,1fr)!important;grid-template-areas:"sidebar main"!important}
+ body:has(>.layout)>.layout>.sidebar{position:sticky!important;inset-block:0!important;width:auto!important;height:100dvh!important;max-height:100dvh!important;transform:none!important;overflow-y:auto!important}
+ body:has(>.layout)>.layout>.main{width:100%;max-width:100%;min-width:0;padding:clamp(18px,2vw,32px)!important}
+}
+@media(max-width:1023px){
+ body:has(>.layout)>.layout{display:block!important;min-height:100dvh}
+ body:has(>.layout)>.layout>.main{width:100%;max-width:100%;min-width:0;padding:clamp(16px,3vw,28px)!important}
+ body:has(>.layout)>.layout>.sidebar{position:fixed!important;inset:0 auto 0 0!important;z-index:1400!important;display:flex!important;width:min(320px,88vw)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;transform:translateX(-105%)!important;transition:transform .25s ease,visibility .25s ease!important;visibility:hidden!important;box-shadow:18px 0 48px rgba(0,0,0,.24)}
+ body:has(>.layout) body.nav-open>.layout>.sidebar,
+ body.nav-open:has(>.layout)>.layout>.sidebar{transform:translateX(0)!important;visibility:visible!important}
+ body:has(>.layout) .nav-backdrop{position:fixed!important;inset:0!important;z-index:1390!important;display:block!important;width:100%!important;height:100%!important;border:0!important;background:rgba(12,18,15,.58)!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+ body.nav-open:has(>.layout) .nav-backdrop{opacity:1;visibility:visible;pointer-events:auto}
+ body:has(>.layout) .burger{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--border-subtle,#d8dfda);border-radius:12px;background:var(--bg-surface,#fff);color:var(--text-primary,#17211c);cursor:pointer}
+ body:has(>.layout) .topbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+ body:has(>.layout) .topbar>div:first-of-type{flex:1 1 240px;min-width:0}
+ body:has(>.layout) .topbar__actions{flex:1 1 100%;width:100%;justify-content:flex-start}
+}
+@media(min-width:768px) and (max-width:1023px){
+ body:has(>.layout) .main :is(.kpis,.kpis--4,.pstats,.admin-market-metrics){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(>.layout) .main :is(.row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--dash-primary,.row--dash-secondary,.chart-grid,.dashboard-grid,.analytics-grid,.set-grid,.msg-grid,.feature-layout,.detail-body){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(>.layout) .main :is(.row,.row--a,.row--b,.row--dash-primary,.row--dash-secondary)>*{min-width:0}
+}
+@media(max-width:767px){
+ body:has(>.layout)>.layout>.main{padding:14px 14px 28px!important;gap:14px}
+ body:has(>.layout) .main>.topbar{align-items:flex-start;gap:10px;margin-bottom:8px}
+ body:has(>.layout) .main>.topbar h1{font-size:clamp(22px,6vw,30px);line-height:1.15}
+ body:has(>.layout) .main .topbar__actions{display:flex;flex-wrap:wrap;gap:8px}
+ body:has(>.layout) .main .topbar__actions>*{flex:1 1 150px;min-width:0}
+ body:has(>.layout) .main :is(.kpis,.kpis--4,.pstats,.admin-market-metrics,.row,.row--a,.row--b,.row--sales,.row--insights,.row--tables,.row--dash-primary,.row--dash-secondary,.chart-grid,.dashboard-grid,.analytics-grid,.set-grid,.msg-grid,.feature-layout,.detail-body,.form-grid,.grid-2,.main-grid,.content-grid,.two-col){grid-template-columns:minmax(0,1fr)!important}
+ body:has(>.layout) .main :is(.row,.row--a,.row--b,.row--dash-primary,.row--dash-secondary)>*{grid-column:auto!important}
+ body:has(>.layout) .main :is(.card,.table-card,.set-card,.panel,.section-card,.chart-card){min-width:0;max-width:100%;padding:clamp(13px,3.5vw,18px)!important}
+ body:has(>.layout) .main .toolbar{display:flex;flex-wrap:wrap;gap:9px}
+ body:has(>.layout) .main .tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch}
+ body:has(>.layout) .main .tabs>*{flex:0 0 auto}
+ body:has(>.layout) .main .table-tools{display:flex;flex-wrap:wrap;gap:8px}
+ body:has(>.layout) .main .table-tools>*{min-width:0;max-width:100%}
+ body:has(>.layout) .main .table-card{overflow:hidden}
+ body:has(>.layout) .main .table-card :is(.table-wrap,.table-scroll,.table-responsive){margin-inline:-2px;width:calc(100% + 4px)}
+ body:has(>.layout) .main .card__head{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ body:has(>.layout) .main .card__head>*{min-width:0}
+ body:has(>.layout) .main :is(.date-range__panel,.notif__panel,.dropdown-menu,.popover){max-width:calc(100vw - 24px)}
+ body:has(>.layout) .main .msg-grid{min-height:0}
+ body:has(>.layout) .main :is(.msg-list,.msg-chat,.msg-side,.conversation-list,.chat-panel){min-width:0;max-width:100%}
+ body:has(>.layout) .main .inbox-composer{flex-wrap:wrap}
+ body:has(>.layout) .main .inbox-composer>*{min-width:0;max-width:100%}
+ body:has(>.layout) .main .pstat{min-width:0}
+}
+@media(max-width:480px){
+ body:has(>.layout)>.layout>.main{padding:12px 10px 24px!important}
+ body:has(>.layout) .main :is(.kpis,.kpis--4,.pstats){grid-template-columns:minmax(0,1fr)!important}
+ body:has(>.layout) .main .topbar__actions>*{flex:1 1 100%}
+ body:has(>.layout) .main :is(.btn,.button,button){max-width:100%;white-space:normal}
+ body:has(>.layout) .main :is(input,select,textarea){font-size:16px}
+ body:has(>.layout) .main .pstat{padding:12px!important;gap:10px}
+ body:has(>.layout) .main .pstat__value{font-size:clamp(22px,7vw,30px)}
+ body:has(>.layout) .main .card__head h2{font-size:14px}
+ body:has(>.layout) .main .table-foot{display:flex;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:767px){
+ body:not(:has(>.layout)) .market-main,body:not(:has(>.layout)) .section-wrap{width:calc(100% - 28px)!important;max-width:100%}
+ body:not(:has(>.layout)) .hero{width:calc(100% - 20px)!important;max-width:100%;min-height:0}
+ body:not(:has(>.layout)) .hero .hero-content{width:100%;max-width:100%;padding:clamp(34px,9vw,56px) 18px}
+ body:not(:has(>.layout)) .hero h1{font-size:clamp(32px,9.5vw,48px);line-height:1.06}
+ body:not(:has(>.layout)) .hero .search-panel{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;gap:9px}
+ body:not(:has(>.layout)) .hero .search-panel>*{width:100%!important;min-width:0!important;max-width:100%}
+ body:not(:has(>.layout)) .hero .search-panel :is(input,select,button){width:100%;min-width:0}
+ body:not(:has(>.layout)) .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+ body:not(:has(>.layout)) .hero-actions>*{flex:1 1 100%;width:100%;max-width:100%}
+ body:not(:has(>.layout)) .quick-filters{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch}
+ body:not(:has(>.layout)) .quick-filters>*{flex:0 0 auto}
+ body:not(:has(>.layout)) .restaurant-grid,body:not(:has(>.layout)) .market-grid,body:not(:has(>.layout)) .experience-grid{grid-template-columns:minmax(0,1fr)!important}
+ body:not(:has(>.layout)) .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(:has(>.layout)) .market-header{gap:10px}
+ body:not(:has(>.layout)) .market-actions{width:100%;flex-wrap:wrap}
+}
+@media(max-width:380px){
+ body:not(:has(>.layout)) .footer-grid{grid-template-columns:minmax(0,1fr)}
+ body:not(:has(>.layout)) .hero h1{font-size:clamp(29px,9vw,36px)}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body:has(>.layout)>.layout>.sidebar{padding-bottom:20px}
+ body:not(:has(>.layout)) .hero{min-height:380px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
