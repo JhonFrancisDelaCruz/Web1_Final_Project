@@ -490,3 +490,8 @@ body.theme-dark header.topbar .header-controls .cart-trigger,html[data-theme="da
   header.topbar #mainNav .nav-actions{gap:10px!important}
   header.topbar #mainNav .nav-actions .nav-cta{padding-inline:16px!important}
 }
+
+/* Keep Get Started hidden for authenticated users, even against CTA display rules. */
+header.topbar .nav-actions #getStartedLink.hidden{
+  display:none!important;
+}
