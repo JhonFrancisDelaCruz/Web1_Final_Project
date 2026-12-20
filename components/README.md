@@ -11,7 +11,7 @@ Reusable, framework-free browser components used by the public marketplace and w
 
 ## Loading order
 
-- Public marketplace: load `components/ui.js` and the navbar component before `js/marketplace.js`.
+- Public marketplace: load `components/ui.js`, navbar, footer, and cart-drawer components, then `services/marketplace-service.js`, before `js/marketplace.js`.
 - Workspace pages: load `components/ui.js` and `components/workspace-sidebar.js` before `js/nav.js` and page-specific scripts.
 - Keep component script paths relative to the HTML document that includes them.
 
@@ -24,4 +24,4 @@ All components use browser APIs and localStorage; no frontend framework is requi
 - `footer.js` — shared public-site footer.
 - `cart-drawer.js` — cart overlay, drawer, and toast mount points.
 
-The root and discover entry documents contain mount points only. Load these components before `js/marketplace.js`, because the marketplace binds its existing event handlers to their rendered IDs. Keep component script order stable.
+The root and discover entry documents contain mount points only. The service layer is loaded after the shared UI components and before `js/marketplace.js`. Keep this order stable: components render the expected mount points and IDs; the service initializes the browser data API; then the marketplace binds its event handlers.
