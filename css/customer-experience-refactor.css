@@ -1,0 +1,182 @@
+/* Adili customer experience layer: theme tokens, responsive navigation, cards and drawers. */
+:root{
+  color-scheme:light;
+  --adili-page:#faf8f5;
+  --adili-surface:#ffffff;
+  --adili-surface-soft:#f3efe8;
+  --adili-ink:#252923;
+  --adili-muted:#687168;
+  --adili-line:#e5ded3;
+  --adili-accent:#a77b3f;
+  --adili-accent-strong:#805a2a;
+  --adili-button-text:#fff;
+  --adili-shadow:0 14px 38px rgba(36,31,22,.09);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --adili-page:#151713;
+  --adili-surface:#20231e;
+  --adili-surface-soft:#292d26;
+  --adili-ink:#f3f0e8;
+  --adili-muted:#b7b9ae;
+  --adili-line:#3b4037;
+  --adili-accent:#d0aa70;
+  --adili-accent-strong:#e1bd87;
+  --adili-button-text:#171711;
+  --adili-shadow:0 18px 42px rgba(0,0,0,.28);
+}
+html,body{background:var(--adili-page);color:var(--adili-ink)}
+body{overflow-x:clip}
+#app{min-height:45vh;color:var(--adili-ink)}
+#app :is(.panel,.restaurant-card,.activity-card,.auth-card,.success-card,.filter-bar,.detail-hero,.detail-summary,.empty-state,.promo-band){
+  color:var(--adili-ink);
+}
+#app :is(.panel,.activity-card,.auth-card,.success-card,.filter-bar,.empty-state){
+  background:var(--adili-surface);border-color:var(--adili-line);
+}
+#app :is(p,.muted,.eyebrow,.restaurant-meta,.restaurant-eta,.micro-note){color:var(--adili-muted)}
+#app :is(input,select,textarea,.form-control,.control){
+  color:var(--adili-ink);background:var(--adili-surface);border-color:var(--adili-line);
+}
+#app :is(input,select,textarea)::placeholder{color:var(--adili-muted);opacity:.82}
+#app select option{color:var(--adili-ink);background:var(--adili-surface)}
+#app :is(button,.btn,.choice,.filter-chip){min-height:44px}
+#app .btn-primary{background:var(--adili-accent);border-color:var(--adili-accent);color:var(--adili-button-text)}
+#app .btn-outline{background:transparent;border-color:var(--adili-line);color:var(--adili-ink)}
+#app :is(.tag,.price-tier,.rating,.status){color:var(--adili-ink)}
+#app :is(.restaurant-card,.menu-card,.panel,.activity-card,.auth-card){
+  border-color:var(--adili-line);
+}
+#app a{color:inherit}
+#app a:focus-visible,#app button:focus-visible,#app input:focus-visible,#app select:focus-visible,#app textarea:focus-visible{
+  outline:2px solid var(--adili-accent);outline-offset:3px;
+}
+
+/* Three-zone desktop header: brand, centered navigation, right-side actions. */
+header.topbar{background:var(--adili-surface)!important;border-bottom:1px solid var(--adili-line)!important}
+header.topbar>.topbar-inner{
+  width:min(100%,1280px)!important;margin-inline:auto!important;
+  display:flex!important;align-items:center!important;gap:clamp(14px,2vw,28px)!important;
+}
+header.topbar .wordmark{flex:0 0 auto!important}
+header.topbar #mainNav.main-nav{
+  position:static!important;display:flex!important;visibility:visible!important;pointer-events:auto!important;
+  transform:none!important;flex:1 1 auto!important;min-width:0!important;height:100%!important;
+  align-items:center!important;justify-content:space-between!important;gap:clamp(12px,2vw,28px)!important;
+  padding:0!important;margin:0!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+}
+header.topbar .main-nav-links{display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,2vw,26px)!important;min-width:0!important}
+header.topbar .main-nav-links>a{min-height:44px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+header.topbar .nav-actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;min-width:0!important;padding:0!important;border:0!important}
+header.topbar .header-controls{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:8px!important;margin:0!important}
+header.topbar .nav-actions .hidden{display:none!important}
+header.topbar :is(.nav-actions,.main-nav-links,.header-controls)::before,
+header.topbar :is(.nav-actions,.main-nav-links,.header-controls)::after{content:none!important;display:none!important}
+header.topbar :is(.nav-actions,.main-nav-links,.header-controls){border:0!important;outline:0!important;box-shadow:none!important}
+header.topbar .header-controls :is(.cart-trigger,[data-theme-toggle]){
+  min-height:44px!important;height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  color:var(--adili-ink)!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;
+}
+header.topbar .nav-actions #signOutButton{cursor:pointer;background:transparent;border:0;color:var(--adili-ink)}
+header.topbar .nav-actions .nav-cta{color:#fff!important}
+header.topbar #mobileMenu{display:none!important}
+
+/* Restaurant cards and menu grids. */
+#app .restaurant-grid,#app .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+#app .restaurant-card{
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  background:var(--adili-surface);border:1px solid var(--adili-line);border-radius:16px;
+  box-shadow:0 2px 10px rgba(20,20,16,.035);
+  transition:transform 200ms ease-out,opacity 200ms ease-out;
+  animation:adili-card-in 260ms ease-out both;
+}
+#app .restaurant-card:nth-child(2){animation-delay:25ms}
+#app .restaurant-card:nth-child(3){animation-delay:50ms}
+#app .restaurant-card:nth-child(4){animation-delay:75ms}
+#app .restaurant-card:nth-child(5){animation-delay:100ms}
+#app .restaurant-card:nth-child(6){animation-delay:125ms}
+#app .restaurant-card:hover{transform:translateY(-4px)}
+#app .restaurant-card-link{display:block;min-width:0;text-decoration:none}
+#app .restaurant-photo{display:block;width:100%;height:205px;object-fit:cover;transition:transform 200ms ease-out}
+#app .restaurant-card:hover .restaurant-photo{transform:scale(1.03)}
+#app .restaurant-info{padding:16px 17px 10px}
+#app .restaurant-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .restaurant-title-row h3{margin:0;color:var(--adili-ink)}
+#app .restaurant-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+#app .restaurant-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+#app .restaurant-eta{font-size:12px;margin:10px 0 0}
+#app .restaurant-card-actions{display:flex;gap:16px;align-items:center;padding:0 17px 16px}
+#app .restaurant-card-actions a{font-size:13px;font-weight:700;color:var(--adili-accent-strong)}
+@keyframes adili-card-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cart drawer and backdrop animate only opacity and transform. */
+.scrim{position:fixed;inset:0;z-index:200;background:rgba(12,14,11,.52);opacity:0;transition:opacity 220ms ease}
+.scrim.open{opacity:1}
+.scrim[hidden]{display:none!important}
+.cart-drawer{
+  position:fixed;z-index:201;top:0;right:0;bottom:0;width:min(420px,100vw);
+  display:flex;flex-direction:column;overflow:auto;
+  color:var(--adili-ink)!important;background:var(--adili-surface)!important;
+  border-left:1px solid var(--adili-line);box-shadow:var(--adili-shadow);
+  transform:translateX(100%);transition:transform 260ms ease;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-drawer[hidden]{display:none!important}
+.cart-drawer :is(h2,h3,p,span,strong){color:var(--adili-ink)}
+.cart-drawer .drawer-head,.cart-drawer .drawer-foot{background:var(--adili-surface);border-color:var(--adili-line)}
+.cart-drawer .drawer-items{flex:1 1 auto;background:var(--adili-surface)}
+.cart-drawer .drawer-row{border-bottom:1px solid var(--adili-line)}
+.cart-drawer .drawer-foot .micro-note{color:var(--adili-muted)}
+.cart-drawer #goCheckout:disabled{opacity:.45;cursor:not-allowed}
+#cartBadge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:22px;border-radius:99px}
+#cartBadge.pulse{animation:adili-cart-pop 220ms ease-out}
+@keyframes adili-cart-pop{50%{transform:scale(1.15)}}
+.toast{z-index:300}
+
+/* Small screens: navigation becomes an accessible slide-over menu. */
+@media(max-width:767px){
+  header.topbar{min-height:64px!important}
+  header.topbar>.topbar-inner{height:64px!important;min-height:64px!important;padding-inline:12px!important;gap:8px!important}
+  header.topbar #mobileMenu{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
+  header.topbar #mainNav.main-nav{
+    position:fixed!important;top:64px!important;right:0!important;bottom:0!important;left:auto!important;z-index:150!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+    gap:18px!important;width:min(360px,100vw)!important;height:calc(100dvh - 64px)!important;max-height:none!important;
+    padding:22px 20px 32px!important;overflow-y:auto!important;
+    background:var(--adili-surface)!important;border:1px solid var(--adili-line)!important;border-right:0!important;
+    border-radius:14px 0 0 0!important;box-shadow:var(--adili-shadow)!important;
+    transform:translateX(100%)!important;visibility:hidden!important;pointer-events:none!important;
+    transition:transform 240ms ease,visibility 240ms ease!important;
+  }
+  header.topbar #mainNav.main-nav.open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+  header.topbar .main-nav-links,header.topbar .nav-actions{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;width:100%!important;min-width:0!important;gap:7px!important;
+  }
+  header.topbar .main-nav-links>a,header.topbar .nav-actions>*{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:46px!important;
+    padding:10px 13px!important;white-space:normal!important;border-radius:9px!important;
+  }
+  header.topbar .nav-actions{padding-top:14px!important;border-top:1px solid var(--adili-line)!important}
+  header.topbar .nav-actions .nav-cta{justify-content:center!important}
+  header.topbar .header-controls{gap:4px!important}
+  header.topbar .header-controls .cart-trigger{padding-inline:7px!important;font-size:12px!important}
+  #app .restaurant-grid,#app .menu-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+}
+@media(max-width:360px){
+  #app .restaurant-grid,#app .menu-grid{grid-template-columns:minmax(0,1fr)}
+  header.topbar .brand-lockup small{display:none!important}
+  header.topbar .header-controls .cart-trigger{font-size:0!important;gap:2px!important}
+  header.topbar .header-controls .cart-trigger #cartBadge{font-size:11px!important}
+}
+@media(min-width:768px){
+  header.topbar #mobileMenu{display:none!important}
+  header.topbar #mainNav.main-nav{position:static!important;transform:none!important;visibility:visible!important;pointer-events:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app .restaurant-card,#app .restaurant-photo,.cart-drawer,.scrim,#cartBadge,
+  header.topbar #mainNav.main-nav{animation:none!important;transition:none!important}
+  #app .restaurant-card:hover{transform:none!important}
+  #app .restaurant-card:hover .restaurant-photo{transform:none!important}
+}
