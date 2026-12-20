@@ -24,7 +24,7 @@ mount.outerHTML=`<header class="topbar adili-header">
  </div>
 </header>`;
 const header=document.querySelector('.adili-header'),menu=document.getElementById('mobileMenu'),nav=document.getElementById('mainNav');
-const mobile=window.matchMedia('(max-width:767px)');
+const mobile=window.matchMedia('(max-width:1023px)');
 function setMenu(open){
  if(!header||!menu)return;
  const active=Boolean(open&&mobile.matches);
