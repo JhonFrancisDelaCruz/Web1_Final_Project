@@ -413,14 +413,14 @@ body.theme-dark header.topbar #mainNav .main-nav-links>a,html[data-theme="dark"]
 body.theme-dark header.topbar .nav-actions #signInLink,html[data-theme="dark"] header.topbar .nav-actions #signInLink{color:#fdf9f3!important}
 body.theme-dark header.topbar #mainNav .main-nav-links>a:hover,html[data-theme="dark"] header.topbar #mainNav .main-nav-links>a:hover{color:#ffc23c!important}
 body.theme-dark header.topbar .header-controls .cart-trigger,html[data-theme="dark"] header.topbar .header-controls .cart-trigger{background:rgba(253,249,243,.08)!important;border-color:rgba(253,249,243,.16)!important;color:#fdf9f3!important}
-@media(min-width:901px) and (max-width:1180px){
+@media(min-width:1025px) and (max-width:1180px){
   header.topbar>.topbar-inner{padding-inline:18px!important;gap:16px!important}
   header.topbar #mainNav.main-nav{gap:18px!important}
   header.topbar #mainNav .main-nav-links{gap:20px!important}
   header.topbar #mainNav .main-nav-links>a{font-size:12px!important}
   header.topbar .nav-actions{gap:10px!important}
 }
-@media(max-width:900px){
+@media(max-width:1024px){
   header.topbar>.topbar-inner{height:auto!important;min-height:68px!important;padding:10px 16px!important;flex-wrap:wrap!important;gap:10px!important}
   header.topbar .brand-lockup strong{font-size:19px!important}
   header.topbar .header-controls{margin-left:auto!important;gap:7px!important}
@@ -475,7 +475,7 @@ body.theme-dark header.topbar .header-controls .cart-trigger,html[data-theme="da
 }
 
 /* Compact laptop/tablet and phone widths use the same accessible inline menu. */
-@media(max-width:900px){
+@media(max-width:1024px){
   header.topbar>.topbar-inner{width:100%!important}
   header.topbar #mainNav.main-nav{max-height:0!important;overflow:hidden!important;transition:max-height .32s ease,opacity .22s ease!important;opacity:0!important}
   header.topbar #mainNav.main-nav.open{max-height:420px!important;overflow:visible!important;opacity:1!important}
@@ -498,7 +498,7 @@ header.topbar .nav-actions #getStartedLink.hidden{
 
 
 /* NAVBAR ALIGNMENT + GET STARTED CONTRAST — header only */
-@media(min-width:901px){
+@media(min-width:1025px){
   header.topbar>.topbar-inner{
     display:grid!important;
     grid-template-columns:minmax(150px,auto) minmax(0,1fr) auto!important;
@@ -544,7 +544,7 @@ html[data-theme="dark"] header.topbar .nav-actions .nav-cta{
   border-color:#ffc23c!important;
   color:#2a2438!important;
 }
-@media(max-width:900px){
+@media(max-width:1024px){
   header.topbar #mainNav .nav-actions .nav-cta,
   header.topbar #mainNav .nav-actions .nav-cta:hover{
     background:#ffc23c!important;
@@ -553,5 +553,50 @@ html[data-theme="dark"] header.topbar .nav-actions .nav-cta{
   }
   header.topbar #mainNav .nav-actions .nav-cta .nav-cta-arrow{
     stroke:#2a2438!important;
+  }
+}
+
+
+/* TABLET NAVIGATION: switch to the compact inline menu before the desktop
+   links/actions become crowded. Keep tablet controls aligned on one row. */
+@media (min-width: 601px) and (max-width: 1024px){
+  header.topbar>.topbar-inner{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    min-height:70px!important;
+    height:auto!important;
+    padding:10px clamp(18px,3vw,30px)!important;
+    gap:10px 16px!important;
+  }
+  header.topbar>.topbar-inner>.wordmark{order:1!important;margin:0!important}
+  header.topbar>.topbar-inner>.header-controls{
+    order:2!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    margin-left:auto!important;
+    gap:10px!important;
+  }
+  header.topbar #mainNav.main-nav{
+    order:3!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  header.topbar #mainNav .main-nav-links>a{
+    width:100%!important;
+    text-align:left!important;
+    justify-content:flex-start!important;
+  }
+  header.topbar #mainNav .nav-actions{
+    align-items:center!important;
+    flex-wrap:wrap!important;
+  }
+}
+@media (min-width: 901px) and (max-width: 1024px){
+  header.topbar #mainNav.main-nav.open{
+    max-height:460px!important;
   }
 }
