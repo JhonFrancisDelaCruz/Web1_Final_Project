@@ -1016,6 +1016,9 @@ header.topbar .header-controls > #mobileMenu {
   transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
 }
 header.topbar .header-controls > .cart-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   gap: 8px !important;
@@ -1029,7 +1032,8 @@ header.topbar .header-controls > .cart-trigger .cart-glyph {
   height: 18px !important;
 }
 header.topbar .header-controls > .cart-trigger .cart-label {
-  display: inline-block !important;
+  display: inline-flex !important;
+  align-items: center !important;
   flex: 0 0 auto !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1080,9 +1084,9 @@ header.topbar .header-controls > #mobileMenu {
 }
 header.topbar .header-controls > #mobileMenu .mobile-menu-icon {
   display: block !important;
-  flex: 0 0 20px !important;
-  width: 20px !important;
-  height: 20px !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
   margin: 0 !important;
   color: currentColor !important;
   fill: none !important;
