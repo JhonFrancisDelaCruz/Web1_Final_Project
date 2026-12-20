@@ -1184,7 +1184,7 @@ header.topbar .header-controls > .cart-trigger .cart-count {
   line-height:1!important;
   margin-block:0!important;
 }
-@media (min-width:1024px) {
+@media (min-width:1121px) {
   header.topbar .header-controls > #mobileMenu {display:none!important}
   header.topbar #mainNav.main-nav {
     position:static!important;
@@ -1221,7 +1221,7 @@ header.topbar .header-controls > .cart-trigger .cart-count {
     background:transparent!important;
   }
 }
-@media (max-width:1023px) {
+@media (max-width:1120px) {
   header.topbar .header-controls > #mobileMenu {
     display:inline-flex!important;
   }
@@ -1509,5 +1509,47 @@ header.topbar .header-controls > [data-theme-toggle] > svg.theme-toggle-icon {
   .story-grid > .partners-hero-image {
     height: 280px !important;
     min-height: 280px !important;
+  }
+}
+
+/* Final responsive drawer correction.
+   The JS mobile-nav breakpoint is 1120px, so CSS must use the same boundary. */
+@media (max-width:1120px) {
+  html[data-theme="dark"] body.theme-dark header.topbar #mainNav.main-nav.open,
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open,
+  body.theme-dark header.topbar #mainNav.main-nav.open,
+  body.theme-dark #mainNav.main-nav.open {
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    background:#171a18!important;
+    background-color:#171a18!important;
+    background-image:none!important;
+    color:#f5f5f0!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.58)!important;
+    isolation:isolate!important;
+    z-index:1301!important;
+  }
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open .main-nav-links,
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open .nav-actions,
+  body.theme-dark #mainNav.main-nav.open .main-nav-links,
+  body.theme-dark #mainNav.main-nav.open .nav-actions {
+    background:#171a18!important;
+    background-color:#171a18!important;
+    background-image:none!important;
+    opacity:1!important;
+  }
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open a,
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open button,
+  body.theme-dark #mainNav.main-nav.open a,
+  body.theme-dark #mainNav.main-nav.open button {
+    color:#f5f5f0!important;
+  }
+  html[data-theme="dark"] body.theme-dark #mainNav.main-nav.open .nav-cta,
+  body.theme-dark #mainNav.main-nav.open .nav-cta {
+    background:#176b4b!important;
+    color:#fff!important;
   }
 }
