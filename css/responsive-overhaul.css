@@ -943,3 +943,177 @@ body #heroSearch > label.search-field::after {
   content: none !important;
   display: none !important;
 }
+
+
+/* Tablet navigation refresh: a deliberate two-level Adili header, not a squeezed desktop row. */
+@media (min-width:768px) and (max-width:1100px) {
+  body.market .topbar {
+    position:relative!important;
+    z-index:1200!important;
+    padding:10px clamp(18px,3vw,34px) 0!important;
+    background:var(--bg-surface,#fff)!important;
+    border-bottom:1px solid var(--border-subtle,#e2e8e3)!important;
+    box-shadow:0 8px 24px rgba(24,38,29,.055)!important;
+  }
+  body.market .topbar > .topbar-inner {
+    width:100%!important;
+    max-width:1280px!important;
+    margin:0 auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:54px 54px!important;
+    align-items:center!important;
+    column-gap:20px!important;
+    row-gap:0!important;
+  }
+  body.market .topbar .wordmark {
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:start!important;
+    margin:0!important;
+  }
+  body.market .topbar .brand-lockup strong {
+    font-size:25px!important;
+    letter-spacing:-1.2px!important;
+  }
+  body.market .topbar .brand-lockup small {
+    display:block!important;
+    margin-top:1px!important;
+    font-size:8px!important;
+    letter-spacing:1.65px!important;
+  }
+  body.market .topbar .header-controls {
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:9px!important;
+    margin:0!important;
+  }
+  body.market .topbar .header-controls #mobileMenu,
+  body.market .topbar #mobileMenu.mobile-menu {
+    display:none!important;
+  }
+  body.market #mainNav.main-nav {
+    position:static!important;
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    height:46px!important;
+    min-height:46px!important;
+    margin:0!important;
+    padding:0 0 8px!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:14px!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:none!important;
+    overflow:visible!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  body.market #mainNav .main-nav-links {
+    display:flex!important;
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:6px!important;
+    padding:4px!important;
+    border:1px solid var(--border-subtle,#e2e8e3)!important;
+    border-radius:13px!important;
+    background:color-mix(in srgb,var(--bg-surface,#fff) 88%,var(--text-primary,#17211c) 4%)!important;
+  }
+  body.market #mainNav .main-nav-links > a {
+    position:relative!important;
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:34px!important;
+    width:auto!important;
+    padding:7px clamp(12px,1.7vw,20px)!important;
+    border:0!important;
+    border-radius:9px!important;
+    color:var(--text-muted,#526158)!important;
+    background:transparent!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    letter-spacing:.01em!important;
+    white-space:nowrap!important;
+    transition:background .18s ease,color .18s ease,transform .18s ease!important;
+  }
+  body.market #mainNav .main-nav-links > a:hover {
+    color:var(--text-primary,#17211c)!important;
+    background:rgba(23,107,75,.08)!important;
+    transform:translateY(-1px)!important;
+  }
+  body.market #mainNav .main-nav-links > a[aria-current="page"],
+  body.market #mainNav .main-nav-links > a.active {
+    color:#fff!important;
+    background:#176B4B!important;
+    box-shadow:0 3px 8px rgba(23,107,75,.17)!important;
+  }
+  body.market #mainNav .nav-actions {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+    width:auto!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  body.market #mainNav .nav-actions > :not(.hidden) {
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:max-content!important;
+    min-height:36px!important;
+    padding:7px 15px!important;
+    border-radius:10px!important;
+    font-size:12px!important;
+    font-weight:750!important;
+    white-space:nowrap!important;
+  }
+  body.market #mainNav .nav-actions #signInLink:not([href="/activity"]) {
+    color:var(--text-primary,#17211c)!important;
+    background:transparent!important;
+    border:1px solid var(--border-subtle,#d8dfda)!important;
+  }
+  body.market #mainNav .nav-actions #getStartedLink,
+  body.market #mainNav .nav-actions #signInLink[href="/activity"] {
+    color:#fff!important;
+    background:#176B4B!important;
+    border:1px solid #176B4B!important;
+    box-shadow:0 4px 10px rgba(23,107,75,.15)!important;
+  }
+  body.market #mainNav .nav-actions .hidden {display:none!important}
+}
+@media (min-width:768px) and (max-width:850px) {
+  body.market .topbar {padding-inline:14px!important}
+  body.market .topbar > .topbar-inner {column-gap:10px!important}
+  body.market #mainNav.main-nav {gap:8px!important}
+  body.market #mainNav .main-nav-links {gap:2px!important}
+  body.market #mainNav .main-nav-links > a {padding-inline:9px!important;font-size:11px!important}
+  body.market #mainNav .nav-actions {gap:5px!important}
+  body.market #mainNav .nav-actions > :not(.hidden) {padding-inline:10px!important;font-size:11px!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.market #mainNav .main-nav-links > a {transition:none!important}
+}
