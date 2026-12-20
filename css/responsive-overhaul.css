@@ -995,3 +995,135 @@ body.theme-dark header.topbar .header-controls > [data-theme-toggle] {
  }
 }
 @media(prefers-reduced-motion:reduce) { header.topbar button,header.topbar a { transition:none!important; } }
+
+
+/* Header controls: final alignment and icon correction. */
+header.topbar .header-controls > .cart-trigger,
+header.topbar .header-controls > [data-theme-toggle],
+header.topbar .header-controls > #mobileMenu {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  border: 1px solid var(--border-subtle, #d8dfda) !important;
+  border-radius: 10px !important;
+  background: var(--bg-surface, #fff) !important;
+  color: var(--text-primary, #17211c) !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
+}
+header.topbar .header-controls > .cart-trigger {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 0 11px !important;
+  white-space: nowrap !important;
+}
+header.topbar .header-controls > .cart-trigger .cart-glyph {
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+header.topbar .header-controls > .cart-trigger .cart-label {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #1a1a1a !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+header.topbar .header-controls > .cart-trigger .cart-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  line-height: 1 !important;
+}
+header.topbar .header-controls #cartBadge {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 22px !important;
+  width: auto !important;
+  height: 22px !important;
+  padding: 0 6px !important;
+  border-radius: 9999px !important;
+  background-color: #0d6e4e !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+header.topbar .header-controls > [data-theme-toggle],
+header.topbar .header-controls > #mobileMenu {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  padding: 0 !important;
+}
+header.topbar .header-controls > #mobileMenu .mobile-menu-icon {
+  display: block !important;
+  flex: 0 0 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  color: currentColor !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+header.topbar .header-controls > #mobileMenu .mobile-menu-icon::before,
+header.topbar .header-controls > #mobileMenu .mobile-menu-icon::after {
+  content: none !important;
+  display: none !important;
+}
+header.topbar .header-controls > :is(.cart-trigger, [data-theme-toggle], #mobileMenu):hover {
+  border-color: color-mix(in srgb, var(--accent-primary, #176b4b) 38%, var(--border-subtle, #d8dfda)) !important;
+  background: color-mix(in srgb, var(--accent-primary, #176b4b) 6%, var(--bg-surface, #fff)) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] header.topbar .header-controls > .cart-trigger .cart-label,
+body.theme-dark header.topbar .header-controls > .cart-trigger .cart-label {
+  color: #f7f2e9 !important;
+}
+@media (max-width: 600px) {
+  header.topbar .header-controls > .cart-trigger {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  header.topbar .header-controls > .cart-trigger .cart-label,
+  header.topbar .header-controls > .cart-trigger .cart-count {
+    display: none !important;
+  }
+  header.topbar .header-controls #cartBadge {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 5px !important;
+  }
+}
