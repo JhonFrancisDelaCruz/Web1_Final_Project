@@ -183,3 +183,27 @@ body:has(>.layout) .sidebar-drawer-close{display:none}
  body:has(>.layout) .main :is(.card,.table-card,.set-card,.panel,.section-card,.chart-card){padding:13px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Theme tokens are driven by theme-boot.js and shared by both storefront and workspace. */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --ar-bg:#171b17;--ar-paper:#202720;--ar-ink:#edf0e9;--ar-muted:#aab3a8;--ar-line:#343d34;
+ --ar-green:#9fc5a7;--ar-green-2:#b5d2b9;--ar-green-soft:#29382d;--ar-gold:#d8b477;
+ --ar-shadow:0 16px 44px rgba(0,0,0,.28);
+}
+:root[data-theme="dark"] body{background:var(--ar-bg);color:var(--ar-ink)}
+:root[data-theme="dark"] .adili-header{background:rgba(27,33,27,.94);border-color:var(--ar-line)}
+:root[data-theme="dark"] .main-nav-links a,:root[data-theme="dark"] .signin-link{color:#d0d8ce}
+:root[data-theme="dark"] .cart-trigger,:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .mobile-menu{background:#242d25;color:var(--ar-ink);border-color:var(--ar-line)}
+:root[data-theme="dark"] .adili-main-nav{background:#202720;border-color:var(--ar-line)}
+:root[data-theme="dark"] .restaurant-card,:root[data-theme="dark"] .experience-card,:root[data-theme="dark"] .auth-card,:root[data-theme="dark"] .cart-drawer,:root[data-theme="dark"] .partner-mock,:root[data-theme="dark"] .plan-card{background:var(--ar-paper);border-color:var(--ar-line);color:var(--ar-ink)}
+:root[data-theme="dark"] .restaurant-meta,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .experience-card p{color:var(--ar-muted)}
+:root[data-theme="dark"] .restaurant-bottom{border-color:var(--ar-line)}
+:root[data-theme="dark"] .promo-band{background:#263329;color:var(--ar-ink)}
+:root[data-theme="dark"] .footer{background:#111611}
+:root[data-theme="dark"] .scrim{background:#000a}
+:root[data-theme="dark"] body:has(>.layout){background:#171b17;color:var(--ar-ink)}
+:root[data-theme="dark"] body:has(>.layout) .main>.topbar h1{color:var(--ar-ink)}
+:root[data-theme="dark"] body:has(>.layout) .main :is(.card,.table-card,.set-card,.panel,.section-card,.chart-card){background:#202720;color:var(--ar-ink);border-color:var(--ar-line)}
+:root[data-theme="dark"] body:has(>.layout) .main :is(input,select,textarea){background:#171d18;color:var(--ar-ink);border-color:#465247}
+:root[data-theme="dark"] body:has(>.layout) .main .page-subtitle{color:var(--ar-muted)}
