@@ -95,7 +95,7 @@ const server = http.createServer((request, response) => {
   }
 
   const pathname = (() => {
-    try { return decodeURIComponent(new URL(request.url, "http://localhost").pathname); }
+    try { return decodeURIComponent(new URL(request.url, "http://localhost").pathname).replace(/\/+$/, "") || "/"; }
     catch { return ""; }
   })();
 
