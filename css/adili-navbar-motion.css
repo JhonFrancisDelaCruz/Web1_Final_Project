@@ -1,0 +1,134 @@
+/* Adili navbar-only concept: persistent editorial navigation, no popup or full-screen drawer.
+   The original Adili landing page and all non-header styling remain untouched. */
+header.topbar{
+  position:sticky!important;top:0!important;z-index:1000!important;
+  background:rgba(250,248,245,.94)!important;
+  border-bottom:1px solid rgba(32,41,35,.08)!important;
+  box-shadow:0 2px 14px rgba(25,35,29,.035)!important;
+  backdrop-filter:saturate(150%) blur(14px)!important;
+  -webkit-backdrop-filter:saturate(150%) blur(14px)!important;
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease!important;
+}
+header.topbar.is-scrolled{
+  background:rgba(250,248,245,.98)!important;
+  border-bottom-color:rgba(32,41,35,.13)!important;
+  box-shadow:0 8px 28px rgba(25,35,29,.075)!important;
+}
+header.topbar>.topbar-inner{
+  width:100%!important;max-width:1440px!important;margin-inline:auto!important;
+  min-height:78px!important;padding:10px clamp(18px,3.5vw,52px)!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center!important;gap:clamp(16px,2.4vw,34px)!important;
+}
+header.topbar .wordmark{flex:0 0 auto!important;text-decoration:none!important}
+header.topbar .brand-lockup strong{letter-spacing:-.065em!important}
+header.topbar #mainNav.main-nav{
+  position:static!important;inset:auto!important;z-index:auto!important;
+  width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:clamp(14px,2vw,28px)!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;opacity:1!important;visibility:visible!important;
+  pointer-events:auto!important;transform:none!important;transition:none!important;
+}
+header.topbar #mainNav.main-nav::before,
+header.topbar #mainNav.main-nav::after,
+header.topbar #mainNav .main-nav-links::before,
+header.topbar #mainNav .main-nav-links::after{content:none!important;display:none!important}
+header.topbar .main-nav-links{
+  display:flex!important;flex:0 1 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:clamp(5px,1vw,12px)!important;
+  min-width:0!important;padding:5px!important;margin:0!important;
+  border:1px solid rgba(32,41,35,.075)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.58)!important;
+}
+header.topbar .main-nav-links>a{
+  position:relative!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;min-height:42px!important;padding:0 clamp(11px,1.3vw,19px)!important;
+  border:0!important;border-radius:999px!important;background:transparent!important;
+  color:var(--ink,#202923)!important;font-size:12px!important;font-weight:650!important;
+  letter-spacing:.015em!important;text-decoration:none!important;white-space:nowrap!important;
+  transition:color .25s ease,background .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)!important;
+}
+header.topbar .main-nav-links>a::after{
+  content:""!important;position:absolute!important;left:19%!important;right:19%!important;bottom:6px!important;
+  height:1.5px!important;border-radius:2px!important;background:currentColor!important;
+  transform:scaleX(0)!important;transform-origin:left center!important;
+  transition:transform .38s cubic-bezier(.16,1,.3,1)!important;
+}
+header.topbar .main-nav-links>a:hover,
+header.topbar .main-nav-links>a:focus-visible{background:rgba(23,107,75,.075)!important;transform:translateY(-1px)!important}
+header.topbar .main-nav-links>a:hover::after,
+header.topbar .main-nav-links>a:focus-visible::after,
+header.topbar .main-nav-links>a.active::after{transform:scaleX(1)!important}
+header.topbar .main-nav-links>a.active{background:rgba(23,107,75,.09)!important;color:var(--green-dark,#10563b)!important}
+header.topbar .nav-actions{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;gap:9px!important;
+  width:auto!important;padding:0!important;margin:0!important;border:0!important;
+}
+header.topbar .nav-actions>*{white-space:nowrap!important}
+header.topbar .nav-actions #signInLink{font-size:12px!important;font-weight:650!important}
+header.topbar .nav-actions .nav-cta{min-height:42px!important;padding:0 17px!important;border-radius:999px!important}
+header.topbar .header-controls{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important}
+header.topbar #mobileMenu{display:none!important}
+body.theme-dark header.topbar,
+html[data-theme="dark"] header.topbar{
+  background:rgba(22,27,24,.94)!important;border-bottom-color:rgba(255,255,255,.1)!important;
+  box-shadow:0 2px 18px rgba(0,0,0,.18)!important;
+}
+body.theme-dark header.topbar.is-scrolled,
+html[data-theme="dark"] header.topbar.is-scrolled{
+  background:rgba(22,27,24,.98)!important;border-bottom-color:rgba(255,255,255,.15)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.3)!important;
+}
+body.theme-dark header.topbar .main-nav-links,
+html[data-theme="dark"] header.topbar .main-nav-links{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.11)!important}
+body.theme-dark header.topbar .main-nav-links>a,
+html[data-theme="dark"] header.topbar .main-nav-links>a{color:#f4f3ed!important}
+body.theme-dark header.topbar .main-nav-links>a.active,
+html[data-theme="dark"] header.topbar .main-nav-links>a.active{background:rgba(255,255,255,.1)!important;color:#fff!important}
+body.theme-dark header.topbar .main-nav-links>a:hover,
+html[data-theme="dark"] header.topbar .main-nav-links>a:hover{background:rgba(255,255,255,.09)!important}
+@media(max-width:1120px){
+  header.topbar>.topbar-inner{
+    min-height:unset!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;gap:8px 12px!important;padding:10px clamp(14px,3vw,28px)!important;
+  }
+  header.topbar>.topbar-inner>.wordmark{grid-column:1;grid-row:1}
+  header.topbar>.topbar-inner>.header-controls{grid-column:2;grid-row:1}
+  header.topbar #mainNav.main-nav{
+    grid-column:1/-1!important;grid-row:2!important;width:100%!important;
+    display:flex!important;flex-direction:row!important;justify-content:flex-start!important;
+    gap:10px!important;overflow:visible!important;
+  }
+  header.topbar .main-nav-links{
+    flex:1 1 auto!important;justify-content:flex-start!important;gap:4px!important;
+    width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;overscroll-behavior-x:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  header.topbar .main-nav-links::-webkit-scrollbar{display:none!important}
+  header.topbar .main-nav-links>a{flex:0 0 auto!important;min-height:40px!important;padding-inline:clamp(12px,2vw,20px)!important}
+  header.topbar .nav-actions{flex:0 0 auto!important}
+}
+@media(max-width:600px){
+  header.topbar>.topbar-inner{gap:7px 8px!important;padding:9px 12px 8px!important}
+  header.topbar .brand-lockup small{display:none!important}
+  header.topbar .brand-lockup strong{font-size:23px!important}
+  header.topbar .header-controls{gap:5px!important}
+  header.topbar .header-controls .cart-trigger{min-height:38px!important;padding:0 9px!important;font-size:11px!important}
+  header.topbar .header-controls [data-theme-toggle]{width:38px!important;min-width:38px!important;height:38px!important;padding:0!important}
+  header.topbar .main-nav-links{gap:2px!important;padding:3px!important}
+  header.topbar .main-nav-links>a{min-height:38px!important;padding:0 13px!important;font-size:11px!important}
+  header.topbar .main-nav-links>a::after{bottom:4px!important}
+  header.topbar .nav-actions{gap:5px!important}
+  header.topbar .nav-actions #signInLink{font-size:11px!important;padding-inline:8px!important}
+  header.topbar .nav-actions .nav-cta{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  header.topbar,header.topbar *,header.topbar *::before,header.topbar *::after{
+    scroll-behavior:auto!important;animation:none!important;transition:none!important
+  }
+}
