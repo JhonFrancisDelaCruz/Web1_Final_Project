@@ -573,7 +573,7 @@ html[data-theme="dark"],body.theme-dark{
   --text-primary:#f7f8f7;
   --text-muted:#c1cbc4;
   --border-subtle:#465149;
-  --accent-primary:#79c49b;
+  --accent-primary:#176b4b;
 }
 html[data-theme="light"],body.theme-light{
   --bg-surface:#fff;
