@@ -33,7 +33,7 @@ function resolveRequestPath(requestUrl) {
     return null;
   }
 
-  if (pathname.includes("\\0")) return null;
+  if (pathname.includes(String.fromCharCode(0))) return null;
   const relativePath = pathname.replace(/^\/+/, "");
   const resolved = path.resolve(ROOT, relativePath || "index.html");
   const relative = path.relative(ROOT, resolved);
