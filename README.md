@@ -1,61 +1,76 @@
 # Adili
 
-Adili is a multi-restaurant discovery, food-ordering, and table-reservation website demo.
+Adili is a framework-free restaurant discovery, ordering, and table-reservation website demo for local dining in the Philippines.
+
+## Run the website
+
+**Windows:** double-click `run.bat`.
+
+**Terminal:**
+```bash
+npm start
+```
+
+Then open [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop the server with `Ctrl+C`.
+
+Requirements: Node.js 18 or newer. The local server uses only Node's built-in modules; no `npm install` is required. You can change the port with the `PORT` environment variable.
 
 ## Project structure
 
 ```text
 .
-|-- assets/                 # Static media and shared assets
-|-- components/             # Shared visual components and layout pieces
-|-- css/                    # Shared and legacy workspace styles
-|   |-- pages/marketplace.css # Public marketplace styles
-|   `-- ...
-|-- js/                     # Browser interaction scripts
-|   |-- pages/marketplace.js # Public marketplace page controller
-|   `-- ...
-|-- services/               # Data access and business logic adapters
-|   |-- marketplace-service.js # Active public storefront storage and customer operations
-|   `-- restaurant-service.js  # Compatibility catalog/admin adapter
-|-- pages/                  # HTML pages
-|   |-- restaurants.html
-|   |-- restaurant-details.html
-|   |-- cart.html
-|   |-- reservations.html
-|   |-- my-orders.html
-|   `-- my-reservations.html
-`-- index.html
+├── assets/                  # Images, logos, and static media
+├── components/              # Shared storefront and workspace UI
+├── css/
+│   ├── pages/               # Public page styles
+│   └── workspace/           # Restaurant workspace page styles
+├── docs/                    # Architecture and audit notes
+├── js/
+│   ├── auth/                # Workspace access guard and logout
+│   ├── pages/               # Public marketplace controller
+│   ├── shared/              # Theme, localization, and sample-data bootstraps
+│   └── workspace/           # Dashboard and restaurant-management controllers
+├── pages/                   # Workspace pages and legacy route redirects
+├── services/                # Browser storage and domain operations
+├── index.html               # Public marketplace app shell
+├── main.js                  # Dependency-free local development server
+├── package.json             # npm run commands
+├── run.bat                  # One-click Windows launcher
+└── vercel.json              # Static hosting route rewrites
 ```
 
 ## Customer features
 
-- Search restaurants by restaurant name, cuisine, menu item, and location.
-- Filter cuisine and open restaurants; sort by rating, price, or name.
-- View restaurant profiles, menus, opening hours, and estimated delivery.
+- Search and filter restaurant listings by cuisine, location, and price.
+- View restaurant profiles, menus, opening hours, and reviews.
 - Add menu items to a cart and change quantities.
-- Submit a demo delivery or pickup order.
-- Request a table reservation and view/cancel saved reservation requests.
-- View locally saved demo order history.
+- Submit demo delivery, pickup, or dine-in order requests.
+- Request a table reservation and manage saved requests.
+- View locally saved orders, reservations, and messages.
 
-## Run locally
+## Restaurant workspace
 
-Open `index.html` through a local static server (recommended) or use VS Code Live Server. The customer pages are under `pages/`.
+- Dashboard and sales summaries.
+- Product and menu management.
+- Category management.
+- Order and reservation views.
+- Customer and message management.
+- Workspace preferences and theme controls.
 
 ## Demo data and limitations
 
-The active public storefront uses `services/marketplace-service.js` for browser `localStorage`, cart operations, order commits, and reservation changes. `services/restaurant-service.js` remains a compatibility adapter for the older catalog/admin data contract. Sample restaurant data is illustrative. Orders and reservation requests are saved only in the current browser and are not sent to real restaurants. There is no shared backend, real-time availability, payment processing, production-grade authentication, or cross-device synchronization. The storefront account flow only validates demo accounts saved in the current browser; it is not secure for real credentials. Replace the service adapter with a backend API/database before production use.
+Adili currently uses browser `localStorage` for demo accounts, cart contents, orders, reservations, reviews, messages, and menu data. Data is local to the browser and is not synchronized with restaurants or other devices. Authentication is not production-secure; passwords are stored in browser storage. Orders and reservation requests are not sent to real restaurants, availability is not live, and payments are not processed.
 
-## Folder conventions
+Do not enter real passwords, payment information, or sensitive personal information. A production release needs a backend, secure authentication, server-side authorization, persistent database, live inventory/availability, and payment integration.
 
-- Put data/API adapters and domain operations in `services/`.
-- Put page event handling and DOM rendering in `js/`.
-- Put presentation only in `css/`.
-- Put route/page markup in `pages/`.
-- Keep images, icons, and static media in `assets/` or `components/`.
+## Architecture
 
+- `components/` owns reusable UI.
+- `services/` owns browser data access and domain operations.
+- `js/pages/` owns the public marketplace page controller.
+- `js/workspace/` owns restaurant workspace controllers.
+- `js/shared/` owns common browser bootstraps.
+- `css/pages/` and `css/workspace/` keep page styles grouped by responsibility.
+- `main.js` is only the local static development server; the browser app starts from `index.html`.
 
-## Public dining marketplace
-
-The root route (`/`) now serves the Adili diner-facing static marketplace. Clean routes include `/restaurants`, `/restaurants/:slug`, `/checkout`, `/reserve/:slug`, `/activity`, `/partners`, `/about`, `/login`, and `/register`. Vercel rewrites these paths to the root app shell while preserving existing static files under `/pages/` for the restaurant management workspace and earlier customer pages.
-
-The public marketplace is implemented in the repository's existing vanilla HTML/CSS/JavaScript stack (no React or additional package dependencies). `css/pages/marketplace.css` contains the public marketplace design system. Shared public UI is mounted by `components/navbar.js`, `components/footer.js`, and `components/cart-drawer.js`. `js/pages/marketplace.js` owns client-side route rendering, filters, form events, and page interactions, while `services/marketplace-service.js` owns browser storage and cart/order/reservation operations. The service must load before the marketplace script. Cart, order, reservation, and demo account records use browser `localStorage` only. No backend, production authentication, payment processing, live restaurant availability, or real order transmission is connected. Restaurant names, sample menus, ratings, order records, and partner dashboard figures are illustrative prototype content.
+See [Frontend architecture](docs/FRONTEND_ARCHITECTURE.md) and [Code audit](docs/CODE_AUDIT.md).
