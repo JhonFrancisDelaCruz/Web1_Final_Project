@@ -1304,3 +1304,50 @@ header.topbar .header-controls > .cart-trigger .cart-count {
     text-overflow:clip!important;
   }
 }
+
+
+/* Normalize the header row after retiring the old two-row tablet navbar. */
+@media (min-width:1024px) {
+  header.topbar {
+    height:68px!important;
+    min-height:68px!important;
+    padding-block:0!important;
+  }
+  header.topbar>.topbar-inner {
+    display:flex!important;
+    height:68px!important;
+    min-height:68px!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+    align-items:center!important;
+    gap:clamp(12px,1.5vw,22px)!important;
+  }
+  header.topbar .wordmark,
+  header.topbar .header-controls,
+  header.topbar #mainNav.main-nav {
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+}
+@media (max-width:1023px) {
+  header.topbar {
+    height:68px!important;
+    min-height:68px!important;
+    padding-block:0!important;
+  }
+  header.topbar>.topbar-inner {
+    display:flex!important;
+    height:68px!important;
+    min-height:68px!important;
+    grid-template-columns:none!important;
+    grid-template-rows:none!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+  header.topbar .wordmark,
+  header.topbar .header-controls {
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+  header.topbar .wordmark {margin-right:auto!important}
+}
