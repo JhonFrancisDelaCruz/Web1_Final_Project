@@ -599,7 +599,7 @@ html[data-theme="light"],body.theme-light{
   flex-shrink:0!important;white-space:nowrap!important;
 }
 .topbar .wordmark{margin-left:0!important;min-width:max-content!important}
-.topbar .brand-lockup small{display:none!important}
+
 .topbar .main-nav{position:static!important;inset:auto!important;transform:none!important}
 .topbar .main-nav-links{gap:24px!important}
 .topbar .nav-actions{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
@@ -610,6 +610,7 @@ html[data-theme="light"],body.theme-light{
 .topbar #getStartedLink{display:none!important}
 @media(max-width:1120px){
   .topbar,.topbar>.topbar-inner{height:68px!important;min-height:68px!important}
+  .topbar .brand-lockup small{display:none!important}
   .topbar>.topbar-inner{gap:10px!important}
   .topbar #mainNav.main-nav{
     position:fixed!important;top:68px!important;right:clamp(12px,3vw,28px)!important;left:auto!important;
