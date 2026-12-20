@@ -4,14 +4,14 @@
   if (window.__adiliThemeControllerLoaded) return;
   window.__adiliThemeControllerLoaded = true;
 
-  var KEY = "adili.theme";
+  var KEY = "adili_theme";
   var root = document.documentElement;
 
   function readTheme() {
     try {
       var value = localStorage.getItem(KEY);
       if (value !== "light" && value !== "dark") {
-        var legacyKeys = ["foodo.theme", "foodo-theme", "foodoTheme", "theme"];
+        var legacyKeys = ["adili.theme", "foodo.theme", "foodo-theme", "foodoTheme", "theme"];
         for (var i = 0; i < legacyKeys.length; i++) {
           var legacy = localStorage.getItem(legacyKeys[i]);
           if (legacy === "light" || legacy === "dark") {
