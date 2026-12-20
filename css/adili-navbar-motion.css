@@ -132,3 +132,32 @@ html[data-theme="dark"] header.topbar .main-nav-links>a:hover{background:rgba(25
     scroll-behavior:auto!important;animation:none!important;transition:none!important
   }
 }
+
+
+/* Landing search fields: remove inner input outlines/borders in light theme.
+   Keep the rounded white search-panel container as the only visible boundary. */
+html[data-theme="light"] body .hero .search-panel .search-field input,
+body.theme-light .hero .search-panel .search-field input,
+html[data-theme="light"] body .hero .search-panel .search-field input:hover,
+html[data-theme="light"] body .hero .search-panel .search-field input:focus,
+html[data-theme="light"] body .hero .search-panel .search-field input:focus-visible,
+body.theme-light .hero .search-panel .search-field input:hover,
+body.theme-light .hero .search-panel .search-field input:focus,
+body.theme-light .hero .search-panel .search-field input:focus-visible{
+  border:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-left:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+html[data-theme="light"] body .hero .search-panel .search-field,
+body.theme-light .hero .search-panel .search-field{
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
