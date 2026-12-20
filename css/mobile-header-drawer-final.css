@@ -592,8 +592,8 @@ body.theme-dark.market .menu-tab {
 }
 html[data-theme="dark"] body.market .menu-tab.active,
 body.theme-dark.market .menu-tab.active {
-  background: #087A55 !important;
-  border-color: #10B981 !important;
+  background: #047857 !important;
+  border-color: #047857 !important;
   color: #FFFFFF !important;
 }
 html[data-theme="dark"] body.market :is(.menu-item h3,.menu-item-bottom strong,.panel h2,.activity-card h3,.empty-state h3),
@@ -656,9 +656,9 @@ body.theme-light.market .hero .search-panel .search-field input {
 :root[data-theme="dark"] body:not(.market) :is(input,select,textarea):focus {
   background-color: #211E1A !important;
   color: #FFFFFF !important;
-  border-color: #10B981 !important;
+  border-color: #047857 !important;
   outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(16,185,129,.16) !important;
+  box-shadow: 0 0 0 3px rgba(4,120,87,.18) !important;
 }
 :root[data-theme="dark"] body:not(.market) select option {
   background: #211E1A !important;
@@ -751,9 +751,9 @@ body[data-theme="dark"] .page-wrap :is(select, input, textarea):focus,
 html.theme-dark body .page-wrap :is(select, input, textarea):focus {
   background-color: #211E1A !important;
   color: #FFFFFF !important;
-  border-color: #10B981 !important;
+  border-color: #047857 !important;
   outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(16,185,129,.16) !important;
+  box-shadow: 0 0 0 3px rgba(4,120,87,.18) !important;
 }
 
 html[data-theme="light"] body .page-wrap :is(

@@ -1,7 +1,7 @@
 /* ADILI RESPONSIVE SYSTEM — final shared layer for diner and workspaces */
 :root{
   --adili-night:#0E0D0B;--adili-cacao:#171512;--adili-bark:#211E1A;
-  --adili-line:#2E2923;--adili-green:#10B981;--adili-green-hover:#059669;
+  --adili-line:#2E2923;--adili-green:#047857;--adili-green-hover:#065F46;
   --adili-gold:#F59E0B;--adili-cream:#FAF7F2;--adili-stone:#A8A095;
   --adili-gutter:clamp(14px,2.4vw,32px);
 }
@@ -63,7 +63,7 @@ body:not(.market) .main :is(input,select,textarea){background:var(--adili-bark)!
 body:not(.market) .main :is(button,.btn,.button,.btn-primary,.submit){background:var(--adili-green)!important;color:#fff!important;border-color:transparent!important}
 body:not(.market) .main :is(button,.btn,.button,.btn-primary,.submit):hover{background:var(--adili-green-hover)!important}
 body:not(.market) .main :is(.btn-outline,.btn-secondary,.icon-btn){background:var(--adili-bark)!important;color:var(--adili-cream)!important;border:1px solid var(--adili-line)!important}
-body:not(.market) .main .sidebar a[aria-current=page],body:not(.market) .sidebar .nav a[aria-current=page]{background:rgba(16,185,129,.13)!important;color:#6ee7b7!important;border-color:rgba(16,185,129,.3)!important}
+body:not(.market) .main .sidebar a[aria-current=page],body:not(.market) .sidebar .nav a[aria-current=page]{background:color-mix(in srgb,#047857 14%,transparent)!important;color:#6ee7b7!important;border-color:color-mix(in srgb,#047857 32%,transparent)!important}
 body:not(.market) .main table{background:var(--adili-cacao)!important;color:var(--adili-cream)!important;border-color:var(--adili-line)!important}
 body:not(.market) .main table th{background:var(--adili-bark)!important;color:var(--adili-stone)!important;border-color:var(--adili-line)!important}
 body:not(.market) .main table td{color:var(--adili-cream)!important;border-color:var(--adili-line)!important}
@@ -241,8 +241,8 @@ body:not(.market) .restaurant-card:hover,body:not(.market) .experience-card:hove
 
 
 /* Adili global theme palettes and shared contrast fixes. */
-:root{color-scheme:dark;--bg-canvas:#0E0D0B;--bg-surface:#171512;--bg-elevated:#211E1A;--border-subtle:#2E2923;--text-primary:#FAF7F2;--text-secondary:#A8A095;--accent-primary:#10B981;--accent-hover:#059669;--accent-gold:#F59E0B;--adili-night:var(--bg-canvas);--adili-cacao:var(--bg-surface);--adili-bark:var(--bg-elevated);--adili-line:var(--border-subtle);--adili-green:var(--accent-primary);--adili-emerald:var(--accent-primary);--adili-green-hover:var(--accent-hover);--adili-gold:var(--accent-gold);--adili-cream:var(--text-primary);--adili-stone:var(--text-secondary)}
-:root[data-theme="light"]{color-scheme:light;--bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-elevated:#F3EFEA;--border-subtle:#E2DBD1;--text-primary:#181613;--text-secondary:#5C564E;--accent-primary:#15803D;--accent-hover:#10B981;--accent-gold:#D97706;--adili-night:var(--bg-canvas);--adili-cacao:var(--bg-surface);--adili-bark:var(--bg-elevated);--adili-line:var(--border-subtle);--adili-green:var(--accent-primary);--adili-emerald:var(--accent-primary);--adili-green-hover:var(--accent-hover);--adili-gold:var(--accent-gold);--adili-cream:var(--text-primary);--adili-stone:var(--text-secondary)}
+:root{color-scheme:dark;--bg-canvas:#0E0D0B;--bg-surface:#171512;--bg-elevated:#211E1A;--border-subtle:#2E2923;--text-primary:#FAF7F2;--text-secondary:#A8A095;--accent-primary:#047857;--accent-hover:#065F46;--accent-gold:#F59E0B;--adili-night:var(--bg-canvas);--adili-cacao:var(--bg-surface);--adili-bark:var(--bg-elevated);--adili-line:var(--border-subtle);--adili-green:var(--accent-primary);--adili-emerald:var(--accent-primary);--adili-green-hover:var(--accent-hover);--adili-gold:var(--accent-gold);--adili-cream:var(--text-primary);--adili-stone:var(--text-secondary)}
+:root[data-theme="light"]{color-scheme:light;--bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-elevated:#F3EFEA;--border-subtle:#E2DBD1;--text-primary:#181613;--text-secondary:#5C564E;--accent-primary:#047857;--accent-hover:#065F46;--accent-gold:#D97706;--adili-night:var(--bg-canvas);--adili-cacao:var(--bg-surface);--adili-bark:var(--bg-elevated);--adili-line:var(--border-subtle);--adili-green:var(--accent-primary);--adili-emerald:var(--accent-primary);--adili-green-hover:var(--accent-hover);--adili-gold:var(--accent-gold);--adili-cream:var(--text-primary);--adili-stone:var(--text-secondary)}
 html,body{background:var(--bg-canvas)!important;color:var(--text-primary)!important}
 body :is(h1,h2,h3,h4,h5,h6,strong,b,.wordmark,.brand,.brand-lockup strong){color:var(--text-primary)}
 body :is(p,small,label,.muted,.page-subtitle,.helper-text,.card-note){color:var(--text-secondary)}

@@ -3,15 +3,15 @@
  color-scheme:dark;
  --bg-canvas:#0E0D0B;--bg-surface:#171512;--bg-elevated:#211E1A;
  --border-subtle:#2E2923;--text-primary:#FAF7F2;--text-secondary:#A8A095;
- --accent-primary:#10B981;--accent-gold:#F59E0B;
- --accent-hover:#059669;--surface-shadow:0 14px 40px rgba(0,0,0,.22);
+ --accent-primary:#047857;--accent-gold:#F59E0B;
+ --accent-hover:#065F46;--surface-shadow:0 14px 40px rgba(0,0,0,.22);
 }
 :root[data-theme="light"]{
  color-scheme:light;
  --bg-canvas:#FAF8F5;--bg-surface:#FFFFFF;--bg-elevated:#F3EFEA;
  --border-subtle:#E2DBD1;--text-primary:#181613;--text-secondary:#5C564E;
- --accent-primary:#10B981;--accent-gold:#D97706;
- --accent-hover:#059669;--surface-shadow:0 12px 32px rgba(44,35,24,.07);
+ --accent-primary:#047857;--accent-gold:#D97706;
+ --accent-hover:#065F46;--surface-shadow:0 12px 32px rgba(44,35,24,.07);
 }
 html,body{background:var(--bg-canvas)!important;color:var(--text-primary)!important}
 body *,body *::before,body *::after{border-color:var(--border-subtle)}
@@ -38,7 +38,7 @@ body :is(.empty,.empty-state,.empty-state-container,.cust-empty,.analytics-empty
 .search-bar,.search-panel,.search-controls{width:min(100%,860px);max-width:860px}
 input[placeholder="Search restaurants or dishes..."]{min-width:min(230px,100%);background:var(--bg-surface)!important}
 input[placeholder="City or municipality"]{min-width:min(175px,100%);background:var(--bg-surface)!important}
-.role-pill[aria-pressed="true"],.role-option[aria-checked="true"],.role-tab.is-active,.role-pill.is-active{background:#10B981!important;color:#fff!important;border-color:#10B981!important}
+.role-pill[aria-pressed="true"],.role-option[aria-checked="true"],.role-tab.is-active,.role-pill.is-active{background:var(--accent-primary)!important;color:#fff!important;border-color:var(--accent-primary)!important}
 .role-pill:not([aria-pressed="true"]),.role-option[aria-checked="false"],.role-tab:not(.is-active){background:var(--bg-elevated)!important;color:var(--text-secondary)!important}
 .product-editor,.product-editor form{background:var(--bg-surface)!important;color:var(--text-primary)!important;border-color:var(--border-subtle)!important}
 .product-editor label{color:var(--text-secondary)!important}
@@ -74,13 +74,13 @@ body dialog.product-editor::backdrop{background:rgba(0,0,0,.62);backdrop-filter:
 .topbar-inner>.main-nav{flex:1 1 auto;min-width:0}
 .topbar-inner>.cart-trigger{flex:0 0 auto;display:inline-flex!important;align-items:center;gap:8px;white-space:nowrap}
 .topbar-inner>#mobileMenu{flex:0 0 auto}
-#signOutButton{background:#10B981!important;border:1px solid #10B981!important;color:#FFFFFF!important;border-radius:999px!important;min-height:40px;padding:9px 16px;font-weight:700}
-#signOutButton:hover{background:#059669!important;border-color:#059669!important;color:#FFFFFF!important}
+#signOutButton{background:var(--accent-primary)!important;border:1px solid var(--accent-primary)!important;color:#FFFFFF!important;border-radius:10px!important;min-height:40px;padding:9px 16px;font-weight:700}
+#signOutButton:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:#FFFFFF!important}
 #signInLink{color:var(--text-primary)!important}
 [data-theme="light"] .topbar-inner{background:rgba(250,248,245,.92)!important}
 .role-switch{display:flex;gap:8px;flex-wrap:wrap;padding:5px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-elevated)}
 .role-switch button{flex:1 1 auto;min-height:42px;padding:9px 14px;border:1px solid transparent;border-radius:10px;background:var(--bg-elevated);color:var(--text-secondary);font:inherit;font-weight:600;cursor:pointer}
-.role-switch button.active{background:#10B981!important;color:#FFFFFF!important;border-color:#10B981!important}
+.role-switch button.active{background:var(--accent-primary)!important;color:#FFFFFF!important;border-color:var(--accent-primary)!important}
 .auth-card{background:var(--bg-surface)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important}
 .auth-card h1,.auth-card h2,.auth-card label{color:var(--text-primary)!important}
 .auth-card .muted{color:var(--text-secondary)!important}
@@ -748,14 +748,10 @@ body.theme-light :is(.sidebar,.card,.panel,.set-card,.table-card,.content-card,.
   border-color:var(--border-subtle)!important;
   box-shadow:var(--surface-shadow);
 }
-/* Header and navigation remain visually light and unobstructed. */
+/* Header and navigation remain visually light and unobstructed. (Warm tint handled by the earlier sticky-header rules.) */
 html[data-theme="light"] body :is(.topbar,.topbar-inner,.page-header,.workspace-header),
 body.theme-light :is(.topbar,.topbar-inner,.page-header,.workspace-header){
-  background:rgba(250,248,245,.96)!important;
-  background-image:none!important;
   color:var(--text-primary)!important;
-  border-color:var(--border-subtle)!important;
-  box-shadow:none!important;
 }
 html[data-theme="light"] body :is(.sidebar a,.nav a,.main-nav-links a,.wordmark,.brand-lockup strong),
 body.theme-light :is(.sidebar a,.nav a,.main-nav-links a,.wordmark,.brand-lockup strong){

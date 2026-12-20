@@ -9,9 +9,9 @@
     --border: #d8dbe2;
     --sidebar: #12141a;
     --sidebar-line: #2a2e38;
-    --purple: #6d4aff;
-    --purple-soft: #b9a8ff;
-    --green: #1f9d55;
+    --purple: var(--accent-primary, #047857);
+    --purple-soft: color-mix(in srgb, var(--accent-primary, #047857) 16%, #fff);
+    --green: var(--accent-primary, #047857);
     --red: #e0332e;
     --radius: 8px;
     --card-pad: 14px 16px;
@@ -1078,8 +1078,8 @@ button.btn:hover {
 :root {
   --ink:#202a35; --muted:#687583; --border:#e3e5e6;
   --sidebar:#182536; --sidebar-line:#2c4054;
-  --purple:#b99a62; --purple-soft:#dfc894;
-  --green:#416b52; --radius:14px;
+  --purple:var(--accent-primary, #047857); --purple-soft:color-mix(in srgb, var(--accent-primary, #047857) 16%, #fff);
+  --green:var(--accent-primary, #047857); --radius:14px;
   --card-pad:20px 22px;
   --shadow-soft:0 10px 30px rgba(24,37,54,.055);
 }
@@ -1492,7 +1492,7 @@ body.theme-dark .nav a[aria-current="page"]{color:#f3e6c9 !important;}
 
 
 /* Shared dashboard foundation — premium neutral surfaces */
-:root { --ink:#202a35; --muted:#727b84; --border:rgba(23,40,59,.13); --sidebar:#101d2c; --sidebar-line:rgba(229,210,168,.14); --purple:#b9965c; --purple-soft:#e5d2a8; --radius:14px; --shadow-soft:0 12px 32px rgba(18,31,46,.07); }
+:root { --ink:#202a35; --muted:#727b84; --border:rgba(23,40,59,.13); --sidebar:#101d2c; --sidebar-line:rgba(229,210,168,.14); --purple:var(--accent-primary, #047857); --purple-soft:color-mix(in srgb, var(--accent-primary, #047857) 16%, #fff); --radius:14px; --shadow-soft:0 12px 32px rgba(18,31,46,.07); }
 .main { background:linear-gradient(180deg,#f7f4ed 0%,#f0ede5 100%); }
 .sidebar { background:linear-gradient(180deg,#101d2c,#17283b); }
 .nav a[aria-current="page"] { background:rgba(197,164,109,.16); box-shadow:inset 3px 0 0 #c5a46d; color:#f1dfb8; }
