@@ -43,7 +43,7 @@ Open `index.html` through a local static server (recommended) or use VS Code Liv
 
 ## Demo data and limitations
 
-The active public storefront uses `services/marketplace-service.js` for browser `localStorage`, cart operations, order commits, and reservation changes. `services/restaurant-service.js` remains a compatibility adapter for the older catalog/admin data contract. Sample restaurant data is illustrative. Orders and reservation requests are saved only in the current browser and are not sent to real restaurants. There is no shared backend, real-time availability, payment processing, authentication, or cross-device synchronization. Replace the service adapter with a backend API/database before production use.
+The active public storefront uses `services/marketplace-service.js` for browser `localStorage`, cart operations, order commits, and reservation changes. `services/restaurant-service.js` remains a compatibility adapter for the older catalog/admin data contract. Sample restaurant data is illustrative. Orders and reservation requests are saved only in the current browser and are not sent to real restaurants. There is no shared backend, real-time availability, payment processing, production-grade authentication, or cross-device synchronization. The storefront account flow only validates demo accounts saved in the current browser; it is not secure for real credentials. Replace the service adapter with a backend API/database before production use.
 
 ## Folder conventions
 
