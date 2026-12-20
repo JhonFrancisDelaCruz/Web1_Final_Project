@@ -13,8 +13,8 @@ if errorlevel 1 (
 )
 
 echo Starting Adili...
-echo Open http://127.0.0.1:5500 in your browser.
-echo Press Ctrl+C in this window to stop the website.
+echo Opening http://127.0.0.1:3000 in your browser.
+echo Press Ctrl+C in this window to stop the website.\nstart "" /b cmd /c "ping 127.0.0.1 -n 3 >nul & start http://127.0.0.1:3000"
 echo.
 
 call npm start
