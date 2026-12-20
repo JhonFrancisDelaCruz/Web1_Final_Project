@@ -197,3 +197,19 @@ header.topbar #mobileMenu{display:none!important}
   header.topbar .nav-actions{gap:6px!important}
   header.topbar .brand-lockup small{display:none!important}
 }
+
+#app :is(.tag,.price-tier,.rating,.status){
+  background:var(--adili-surface-soft)!important;
+  color:var(--adili-ink)!important;
+  border-color:var(--adili-line)!important;
+}
+#app :is(.filter-chip,.choice){
+  color:var(--adili-ink)!important;
+  background:var(--adili-surface)!important;
+  border:1px solid var(--adili-line)!important;
+}
+#app :is(.filter-chip.active,.choice.selected){
+  color:var(--adili-button-text)!important;
+  background:var(--adili-accent)!important;
+  border-color:var(--adili-accent)!important;
+}
