@@ -99,3 +99,54 @@ button,a,[role=button],input,select,textarea{touch-action:manipulation}
  body:not(:has(>.layout)) .hero{min-height:380px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Cross-page responsive coverage for customer, account, legal and commerce routes.
+   These rules intentionally do not depend on :has(), so older mobile browsers
+   still receive the basic layout corrections. */
+body{min-height:100vh}
+body>*{min-width:0}
+#app{width:100%;max-width:100%;min-width:0;margin-inline:auto}
+#app>*{min-width:0;max-width:100%}
+:where(.auth-shell,.auth-layout,.auth-container,.auth-content,.page-layout,.page-container,.content-wrap,.content-container,.detail-layout,.restaurant-layout,.cart-layout,.checkout-layout,.reservation-layout,.policy-layout,.legal-layout){min-width:0;max-width:100%}
+:where(.auth-card,.auth-panel,.auth-form,.form-card,.cart-card,.checkout-card,.reservation-card,.detail-card,.restaurant-detail,.policy-content,.legal-content){min-width:0;max-width:100%}
+:where(.auth-form,.form-card,.checkout-form,.reservation-form){width:100%;min-width:0}
+:where(.auth-form,.form-card,.checkout-form,.reservation-form) :where(input,select,textarea){width:100%;min-width:0}
+:where(.cart-items,.cart-list,.order-items,.reservation-list,.restaurant-list,.detail-content){min-width:0;max-width:100%}
+:where(.cart-item,.order-item,.reservation-item,.restaurant-card,.menu-item){min-width:0;max-width:100%}
+:where(.site-header,.customer-header,.market-header,.navbar,.header-inner,.nav-container){min-width:0;max-width:100%}
+:where(.site-header,.customer-header,.market-header,.navbar) :where(.nav-links,.nav-actions,.header-actions){min-width:0;max-width:100%}
+:where(.hero,.page-hero,.detail-hero,.auth-hero){max-width:100%}
+:where(.hero img,.page-hero img,.detail-hero img,.restaurant-photo img){width:100%;max-width:100%;height:auto;object-fit:cover}
+:where(.map,.map-frame,iframe){max-width:100%}
+pre,code{max-width:100%;overflow-x:auto}
+@media(max-width:1023px){
+  :where(.page-layout,.detail-layout,.restaurant-layout,.cart-layout,.checkout-layout,.reservation-layout){grid-template-columns:minmax(0,1fr)!important}
+  :where(.page-container,.content-wrap,.content-container){width:calc(100% - 40px);margin-inline:auto}
+  :where(.detail-sidebar,.cart-summary,.checkout-summary,.reservation-summary){position:static!important;width:100%;max-width:100%}
+}
+@media(max-width:767px){
+  :where(.auth-shell,.auth-layout,.auth-container,.auth-content,.page-layout,.detail-layout,.restaurant-layout,.cart-layout,.checkout-layout,.reservation-layout,.policy-layout,.legal-layout,.form-grid,.two-column,.two-col,.content-grid){grid-template-columns:minmax(0,1fr)!important}
+  :where(.page-container,.content-wrap,.content-container){width:calc(100% - 28px);max-width:100%}
+  :where(.auth-card,.auth-panel,.form-card,.cart-card,.checkout-card,.reservation-card,.detail-card,.restaurant-detail,.policy-content,.legal-content){padding:clamp(14px,4vw,22px)!important}
+  :where(.auth-form,.form-card,.checkout-form,.reservation-form) :where(input,select,textarea,button){width:100%;max-width:100%;min-width:0}
+  :where(.cart-item,.order-item,.reservation-item){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  :where(.site-header,.customer-header,.market-header,.navbar) :where(.header-inner,.nav-container){width:100%;max-width:100%;padding-inline:14px}
+  :where(.page-hero,.detail-hero){min-height:0}
+  :where(.page-hero,.detail-hero) :where(h1,h2){font-size:clamp(26px,8vw,42px);line-height:1.12}
+  :where(.modal,.modal-content,.dialog,.dialog-panel,.cart-drawer){width:min(100% - 20px,560px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;margin-inline:auto}
+  :where(.table-wrap,.table-scroll,.table-responsive,.orders-scroll){max-width:100%;overflow-x:auto!important}
+  :where(.table-wrap,.table-scroll,.table-responsive,.orders-scroll) table{min-width:600px}
+  :where(.footer-grid,.footer-main,.footer-links){min-width:0}
+}
+@media(max-width:480px){
+  :where(.page-container,.content-wrap,.content-container){width:calc(100% - 22px)}
+  :where(.auth-card,.auth-panel,.form-card,.cart-card,.checkout-card,.reservation-card){border-radius:14px}
+  :where(.auth-form,.form-card,.checkout-form,.reservation-form) :where(input,select,textarea){font-size:16px}
+  :where(.page-actions,.form-actions,.cart-actions,.checkout-actions,.reservation-actions){display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  :where(.page-actions,.form-actions,.cart-actions,.checkout-actions,.reservation-actions)>*{width:100%;max-width:100%}
+}
+@media(max-width:360px){
+  :where(.page-container,.content-wrap,.content-container){width:calc(100% - 18px)}
+  :where(.auth-card,.auth-panel,.form-card,.cart-card,.checkout-card,.reservation-card){padding:12px!important}
+}
