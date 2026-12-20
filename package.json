@@ -6,7 +6,8 @@
   "main": "main.js",
   "scripts": {
     "start": "node main.js",
-    "dev": "node main.js"
+    "dev": "node main.js",
+    "test": "node scripts/check-project.js"
   },
   "engines": {
     "node": ">=18"
