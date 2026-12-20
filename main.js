@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const ROOT = __dirname;
 const HOST = process.env.HOST || "127.0.0.1";
-const PORT = Number(process.env.PORT) || 5500;
+const PORT = Number(process.env.PORT) || 3000;
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -131,7 +131,7 @@ server.listen(PORT, HOST, () => {
 
 server.on("error", error => {
   if (error.code === "EADDRINUSE") {
-    process.stderr.write("Port " + PORT + " is already in use. Close the other server or run with PORT=5501.\n");
+    process.stderr.write("Port " + PORT + " is already in use. Close the other server or run with PORT=3001.\n");
   } else {
     process.stderr.write(error.message + "\n");
   }
