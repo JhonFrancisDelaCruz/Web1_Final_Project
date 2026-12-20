@@ -7,7 +7,7 @@ Adili is a multi-restaurant discovery, food-ordering, and table-reservation webs
 ```text
 .
 |-- assets/                 # Static media and shared assets
-|-- components/             # Reusable visual assets/components
+|-- components/             # Shared navbar, footer, cart drawer, and UI helpers
 |-- css/                    # Page and shared stylesheets
 |   |-- customer.css        # Customer marketplace UI
 |   `-- ...
@@ -15,7 +15,8 @@ Adili is a multi-restaurant discovery, food-ordering, and table-reservation webs
 |   |-- customer.js         # Customer discovery, cart, booking UI
 |   `-- ...
 |-- services/               # Data access and business logic adapters
-|   `-- restaurant-service.js
+|   |-- marketplace-service.js # Active public storefront storage and customer operations
+|   `-- restaurant-service.js  # Compatibility catalog/admin adapter
 |-- pages/                  # HTML pages
 |   |-- restaurants.html
 |   |-- restaurant-details.html
@@ -42,7 +43,7 @@ Open `index.html` through a local static server (recommended) or use VS Code Liv
 
 ## Demo data and limitations
 
-The `services/restaurant-service.js` file is a service layer using browser `localStorage`. Sample restaurant data is illustrative. Orders and reservation requests are saved only in the current browser and are not sent to real restaurants. There is no shared backend, real-time availability, payment processing, authentication, or cross-device synchronization. Replace the service adapter with a backend API/database before production use.
+The active public storefront uses `services/marketplace-service.js` for browser `localStorage`, cart operations, order commits, and reservation changes. `services/restaurant-service.js` remains a compatibility adapter for the older catalog/admin data contract. Sample restaurant data is illustrative. Orders and reservation requests are saved only in the current browser and are not sent to real restaurants. There is no shared backend, real-time availability, payment processing, authentication, or cross-device synchronization. Replace the service adapter with a backend API/database before production use.
 
 ## Folder conventions
 
@@ -57,4 +58,4 @@ The `services/restaurant-service.js` file is a service layer using browser `loca
 
 The root route (`/`) now serves the Adili diner-facing static marketplace. Clean routes include `/restaurants`, `/restaurants/:slug`, `/checkout`, `/reserve/:slug`, `/activity`, `/partners`, `/about`, `/login`, and `/register`. Vercel rewrites these paths to the root app shell while preserving existing static files under `/pages/` for the restaurant management workspace and earlier customer pages.
 
-The public marketplace is implemented in the repository's existing vanilla HTML/CSS/JavaScript stack (no React or additional package dependencies). `css/marketplace.css` contains its responsive design system and `js/marketplace.js` contains the mock Philippine restaurant/menu data, client-side route rendering, filters, cart, checkout, reservations, partner pricing preview, and local activity state. Cart, order, and reservation records use browser `localStorage` only. No backend, account authentication, payment processing, live restaurant availability, or real order transmission is connected. Restaurant names, sample menus, ratings, order records, and partner dashboard figures are illustrative prototype content.
+The public marketplace is implemented in the repository's existing vanilla HTML/CSS/JavaScript stack (no React or additional package dependencies). `css/marketplace.css` contains its responsive design system. Shared public UI is mounted by `components/navbar.js`, `components/footer.js`, and `components/cart-drawer.js`. `js/marketplace.js` owns client-side route rendering, filters, form events, and page interactions, while `services/marketplace-service.js` owns browser storage and cart/order/reservation operations. The service must load before the marketplace script. Cart, order, and reservation records use browser `localStorage` only. No backend, account authentication, payment processing, live restaurant availability, or real order transmission is connected. Restaurant names, sample menus, ratings, order records, and partner dashboard figures are illustrative prototype content.
