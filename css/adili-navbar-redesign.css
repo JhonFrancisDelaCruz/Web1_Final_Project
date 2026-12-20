@@ -95,3 +95,39 @@ html[data-theme="dark"] .adili-header .adili-profile-avatar,body.theme-dark .adi
  .adili-header .cart-glyph{width:15px!important;height:15px!important}
 }
 @media(prefers-reduced-motion:reduce){.adili-header,.adili-header *,.adili-header *::before,.adili-header *::after{transition:none!important;animation:none!important}}
+
+/* Keep the cart control readable and fully sized on narrow screens.
+   These selectors intentionally outrank the older navbar motion rules. */
+@media(max-width:480px){
+  header.adili-header .header-controls .cart-trigger{
+    width:auto!important;
+    min-width:0!important;
+    height:38px!important;
+    min-height:38px!important;
+    padding:0 10px!important;
+    gap:6px!important;
+    font-size:13px!important;
+    line-height:1!important;
+  }
+  header.adili-header .header-controls .cart-trigger .cart-glyph{
+    width:16px!important;
+    height:16px!important;
+  }
+  header.adili-header .header-controls .cart-trigger #cartBadge{
+    display:inline-grid!important;
+    min-width:18px!important;
+    width:auto!important;
+    height:18px!important;
+    margin:0!important;
+    padding:0 5px!important;
+    font-size:10px!important;
+    line-height:1!important;
+  }
+}
+@media(max-width:380px){
+  header.adili-header .header-controls .cart-trigger{
+    padding:0 8px!important;
+    gap:5px!important;
+    font-size:12px!important;
+  }
+}
