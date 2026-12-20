@@ -820,3 +820,21 @@ html[data-theme="dark"] .hero .search-panel>#heroPrice{color-scheme:dark}
     min-height:42px!important;align-items:center!important;justify-content:center!important;
   }
 }
+
+
+@media(max-width:380px){
+  body:not(.market) header.topbar>.topbar-inner{gap:7px!important}
+  body:not(.market) header.topbar>.topbar-inner>.header-controls{gap:7px!important}
+  body:not(.market) header.topbar .header-controls #cartOpen,
+  body:not(.market) header.topbar .header-controls [data-theme-toggle]{padding:6px 10px!important}
+  body:not(.market) header.topbar .header-controls [data-theme-toggle]{
+    width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+    font-size:0!important;
+  }
+  body:not(.market) header.topbar .header-controls [data-theme-toggle] svg{
+    display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;
+  }
+  body:not(.market) header.topbar #mobileMenu.mobile-menu{
+    width:40px!important;min-width:40px!important;height:40px!important;flex-basis:40px!important;
+  }
+}
