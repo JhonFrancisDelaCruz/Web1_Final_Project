@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/marketplace.css"><script defer src="/components/ui.js"></script>
+<script defer src="/components/navbar.js"></script>
 <script defer src="/js/marketplace.js"></script>
 
  <link rel="stylesheet" href="/css/customer-mobile-navigation.css">
@@ -35,12 +36,7 @@
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to content</a>
-<header class="topbar"><div class="topbar-inner">
-<a class="wordmark adili-wordmark" href="/" data-link aria-label="Adili home"><span class="brand-lockup"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 9 5-9 5-9-5 9-5Zm-7.2 8.1L12 14l7.2-3.9L21 11l-9 5-9-5 1.8-.9Zm0 4L12 18l7.2-3.9L21 15l-9 5-9-5 1.8-.9Z"/></svg></span><strong>adili<span class="wordmark-period">.</span></strong><small>THE DINING EXPERIENCE</small></span></a>
-<nav class="main-nav" id="mainNav" aria-label="Main navigation"><div class="main-nav-links"><a href="/discover" data-link>Explore Restaurants</a><a href="/partners" data-link>For Restaurants</a><a href="/about" data-link>About</a></div><div class="nav-actions"><a class="signin-link" id="signInLink" href="/login" data-link>Sign In</a><a class="btn btn-primary nav-cta" id="getStartedLink" href="/register" data-link>Get Started <svg class="nav-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="signin-link hidden" id="signOutButton" type="button">Sign Out</button></div></nav>
-
-<div class="header-controls" aria-label="Header controls"><button class="cart-trigger" id="cartOpen" aria-label="Open cart" aria-expanded="false" aria-controls="cartDrawer"><svg class="cart-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cartBadge">0</span>)</button><button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme" title="Toggle color theme"></button><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span class="mobile-menu-icon" aria-hidden="true"></span></button></div>
-</div></header>
+<div data-adili-navbar></div>
 <main id="app" tabindex="-1" aria-live="polite"></main>
 <footer class="footer"><div class="footer-grid"><div class="footer-brand"><a class="wordmark wordmark-light adili-wordmark adili-wordmark-footer" href="/" data-link aria-label="Adili home"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong></span></a><p>Discover local places to eat across the Philippines.</p></div><div><h3>For Diners</h3><a href="/restaurants" data-link>Explore Restaurants</a><a href="/activity" id="footerActivityLink" class="hidden" data-link>My Activity</a><a href="/#how" data-link>How It Works</a></div><div><h3>For Restaurants</h3><a href="/login?role=partner" data-link>Owner Portal</a><a href="/partners#pricing" data-link>Plans & Pricing</a></div><div><h3>Company & Legal</h3><a href="/about" data-link>About Adili</a><a href="/privacy" data-link>Privacy</a><a href="/terms" data-link>Terms</a></div></div><div class="footer-bottom"><span>© 2026 Adili. All rights reserved.</span><span>Discover. Order. Dine.</span></div></footer>
 <div class="scrim" id="scrim" hidden></div><aside class="cart-drawer" id="cartDrawer" aria-label="Your shopping cart" aria-hidden="true" hidden><div class="drawer-head"><div><p class="eyebrow">YOUR ORDER</p><h2>Your cart <span id="drawerCount">(0)</span></h2></div><button class="icon-btn" id="cartClose" aria-label="Close cart">×</button></div><div class="drawer-items" id="drawerItems"></div><div class="drawer-foot"><div class="subtotal-line"><span>Subtotal</span><strong id="drawerSubtotal">₱0</strong></div><button class="btn btn-primary btn-block" id="goCheckout">Continue to checkout</button><p class="micro-note">No payment is charged during checkout.</p></div></aside>
