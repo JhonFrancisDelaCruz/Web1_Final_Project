@@ -600,3 +600,127 @@ html[data-theme="dark"] header.topbar .nav-actions .nav-cta{
     max-height:460px!important;
   }
 }
+
+
+/* NAVBAR BUTTON FIX — consistent sizing, spacing, and alignment */
+header.topbar .nav-actions,
+header.topbar .header-controls{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  align-items:center!important;
+}
+header.topbar .nav-actions{
+  gap:clamp(8px,1vw,13px)!important;
+  flex-wrap:nowrap!important;
+}
+header.topbar .nav-actions #signInLink,
+header.topbar .nav-actions #signOutButton{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:38px!important;
+  height:38px!important;
+  padding:0 10px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+header.topbar .nav-actions .nav-cta{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 15px!important;
+  font-size:12px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+header.topbar .nav-actions .nav-cta .nav-cta-arrow{
+  display:block!important;
+  flex:0 0 14px!important;
+  width:14px!important;
+  height:14px!important;
+}
+header.topbar .header-controls{
+  flex:0 0 auto!important;
+  gap:7px!important;
+}
+header.topbar .header-controls .cart-trigger,
+header.topbar .header-controls [data-theme-toggle],
+header.topbar #mobileMenu{
+  box-sizing:border-box!important;
+  flex:0 0 auto!important;
+  min-height:38px!important;
+  height:38px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+header.topbar .header-controls .cart-trigger{
+  display:inline-flex!important;
+  gap:6px!important;
+  padding:0 11px!important;
+  font-size:12px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+header.topbar .header-controls [data-theme-toggle]{
+  width:38px!important;
+  min-width:38px!important;
+  padding:0!important;
+}
+@media(min-width:1025px){
+  header.topbar>.topbar-inner{
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    column-gap:clamp(12px,1.6vw,22px)!important;
+  }
+  header.topbar #mainNav.main-nav{
+    min-width:0!important;
+    gap:clamp(12px,1.4vw,20px)!important;
+  }
+  header.topbar #mainNav .main-nav-links{
+    min-width:0!important;
+    gap:clamp(12px,1.4vw,20px)!important;
+  }
+  header.topbar #mainNav .main-nav-links>a{
+    font-size:12px!important;
+  }
+}
+@media(max-width:1024px){
+  header.topbar #mainNav .nav-actions{
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+    padding-top:8px!important;
+  }
+  header.topbar #mainNav .nav-actions .nav-cta{
+    min-height:38px!important;
+    height:38px!important;
+    padding-inline:14px!important;
+  }
+}
+@media(max-width:480px){
+  header.topbar .header-controls{gap:5px!important}
+  header.topbar .header-controls .cart-trigger{
+    width:38px!important;min-width:38px!important;padding:0!important;
+  }
+  header.topbar #mainNav .nav-actions{
+    flex-wrap:wrap!important;
+    gap:8px!important;
+  }
+  header.topbar #mainNav .nav-actions #signInLink,
+  header.topbar #mainNav .nav-actions #signOutButton,
+  header.topbar #mainNav .nav-actions .nav-cta{
+    min-height:38px!important;height:38px!important;
+  }
+}
