@@ -180,3 +180,20 @@ header.topbar #mobileMenu{display:none!important}
   #app .restaurant-card:hover{transform:none!important}
   #app .restaurant-card:hover .restaurant-photo{transform:none!important}
 }
+
+/* Keep any customer-side dialog surfaces readable in either theme. */
+#app :is(.modal,.modal-content,.dialog,.dialog-panel){
+  color:var(--adili-ink)!important;
+  background:var(--adili-surface)!important;
+  border-color:var(--adili-line)!important;
+}
+#app :is(.modal,.modal-content,.dialog,.dialog-panel) :is(input,select,textarea){
+  color:var(--adili-ink)!important;background:var(--adili-surface)!important;border-color:var(--adili-line)!important;
+}
+@media(min-width:768px) and (max-width:980px){
+  header.topbar>.topbar-inner{gap:12px!important;padding-inline:16px!important}
+  header.topbar .main-nav-links{gap:12px!important}
+  header.topbar .main-nav-links>a{font-size:12px!important}
+  header.topbar .nav-actions{gap:6px!important}
+  header.topbar .brand-lockup small{display:none!important}
+}
