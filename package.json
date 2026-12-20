@@ -1,0 +1,14 @@
+{
+  "name": "adili",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adili local restaurant discovery and reservation website",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "dev": "node main.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
