@@ -30,10 +30,27 @@
   };
 
   const save = (key, value) => {
+    const storageKeys = aliases[key] || ["adili." + key];
+    const previous = [];
     try {
       const serialized = JSON.stringify(value);
-      (aliases[key] || ["adili." + key]).forEach(storageKey => localStorage.setItem(storageKey, serialized));
-      if (key === "orders" || key === "bookings") {
+      storageKeys.forEach(storageKey => previous.push([storageKey, localStorage.getItem(storageKey)]));
+      storageKeys.forEach(storageKey => localStorage.setItem(storageKey, serialized));
+    } catch (error) {
+      previous.forEach(([storageKey, raw]) => {
+        try {
+          if (raw === null) localStorage.removeItem(storageKey);
+          else localStorage.setItem(storageKey, raw);
+        } catch (rollbackError) {}
+      });
+      return false;
+    }
+
+    // The primary order/booking records are authoritative. Keep the legacy
+    // activity mirror best-effort so a mirror failure cannot report a saved
+    // reservation/order as failed after its primary record was persisted.
+    if (key === "orders" || key === "bookings") {
+      try {
         const stored = name => {
           try {
             const result = JSON.parse(localStorage.getItem("adili." + name) || "[]");
@@ -46,11 +63,9 @@
           orders: key === "orders" ? (Array.isArray(value) ? value : []) : stored("orders"),
           reservations: key === "bookings" ? (Array.isArray(value) ? value : []) : stored("bookings")
         }));
-      }
-      return true;
-    } catch (error) {
-      return false;
+      } catch (error) {}
     }
+    return true;
   };
 
   const addCartItem = (current, item) => {
