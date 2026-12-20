@@ -4,12 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Atelier — considered tools, visual systems, and creative resources.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231B2633%27/%3E%3Ctext x=%2732%27 y=%2746%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2748%27 font-weight=%27bold%27 fill=%27%23D7B46A%27%3Ea%3C/text%3E%3C/svg%3E"><title>ATELIER — Design, Cut to Measure</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231B2633%27/%3E%3Ctext x=%2732%27 y=%2746%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2748%27 font-weight=%27bold%27 fill=%27%23D7B46A%27%3Ea%3C/text%3E%3C/svg%3E"><title>Adili — Discover Local Restaurants</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Archivo+Expanded:wght@400;500;600&display=swap" rel="stylesheet">
-<script>tailwind = window.tailwind || {}; tailwind.config = { theme: { extend: { colors: { ink: "#0a0a0a", paper: "#ffffff" }, fontFamily: { sans: ["Archivo", "sans-serif"], wide: ["Archivo Expanded", "sans-serif"] } } } };</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+
 <link rel="stylesheet" href="/css/marketplace.css"><script defer src="/components/ui.js"></script>
 <script defer src="/js/marketplace.js"></script>
 
@@ -35,53 +32,14 @@
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to content</a>
-<header id="nav" class="atelier-header">
-  <nav class="atelier-nav" aria-label="Main navigation">
-    <div class="atelier-nav-row">
-      <div class="atelier-left-zone">
-        <button class="atelier-menu-button" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="iconify" data-icon="ph:list" aria-hidden="true"></span></button>
-        <div class="main-nav-links atelier-left-links">
-          <a class="nav-link" href="/discover" data-link>New</a>
-          <a class="nav-link" href="/restaurants" data-link>Library</a>
-          <a class="nav-link" href="/partners" data-link>Studio</a>
-          <a class="nav-link" href="/about" data-link>About</a>
-        </div>
-      </div>
-      <a class="atelier-wordmark wordmark" href="/" data-link aria-label="Atelier home">ATELIER</a>
-      <div class="atelier-utilities">
-        <a class="nav-link atelier-desktop-utility" href="/restaurants" data-link>Search</a>
-        <a class="nav-link atelier-desktop-utility" id="mobileAccountLink" href="/login" data-link aria-label="Account">Account</a>
-        <button class="atelier-search-button" id="atelierSearch" type="button" aria-label="Search"><span class="iconify" data-icon="ph:magnifying-glass" aria-hidden="true"></span></button>
-        <button class="atelier-bag" id="cartOpen" type="button" aria-label="Bag, 0 items" aria-expanded="false" aria-controls="cartDrawer"><span class="iconify" data-icon="ph:handbag" aria-hidden="true"></span><span class="atelier-bag-count">(<span id="cartBadge">0</span>)</span></button>
-      </div>
-    </div>
-    <div class="atelier-drawer" id="drawer" aria-hidden="true">
-      <ul>
-        <li><a href="/discover" data-link>New</a></li>
-        <li><a href="/restaurants" data-link>Library</a></li>
-        <li><a href="/partners" data-link>Studio</a></li>
-        <li><a href="/about" data-link>About</a></li>
-      </ul>
-      <a class="atelier-drawer-account" id="atelierDrawerAccount" href="/login" data-link>Account</a>
-    </div>
-  </nav>
-  <div class="atelier-hidden-auth" aria-hidden="true">
-    <a id="signInLink" href="/activity" data-link></a><a id="getStartedLink" href="/register" data-link></a><button id="signOutButton" type="button"></button>
-  </div>
-</header>
+<header class="topbar"><div class="topbar-inner">
+<a class="wordmark adili-wordmark" href="/" data-link aria-label="Adili home"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong><small>THE DINING EXPERIENCE</small></span></a>
+<nav class="main-nav" id="mainNav" aria-label="Main navigation"><div class="main-nav-links"><a href="/discover" data-link>Discover</a><a href="/restaurants" data-link>Restaurants</a><a href="/partners" data-link>Partners</a><a href="/about" data-link>About</a><a href="/activity" id="mobileAccountLink" data-link>Account</a></div><div class="nav-actions"><a class="signin-link" id="signInLink" href="/login" data-link>Sign In</a><a class="btn btn-primary nav-cta" id="getStartedLink" href="/register" data-link>Get Started</a><button class="signin-link hidden" id="signOutButton" type="button">Sign Out</button></div></nav>
+<div class="header-controls" aria-label="Header controls"><button class="cart-trigger" id="cartOpen" aria-label="Open cart" aria-expanded="false" aria-controls="cartDrawer"><svg class="cart-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Cart (<span id="cartBadge">0</span>)</button><button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme" title="Toggle color theme"></button></div>
+</div></header>
 
 <main id="app" tabindex="-1" aria-live="polite"></main>
-<footer class="atelier-footer">
-  <div class="atelier-footer-main">
-    <a class="atelier-footer-mark" href="/" data-link>ATELIER</a>
-    <div class="atelier-footer-links">
-      <div><span>Explore</span><a href="/discover" data-link>New work</a><a href="/restaurants" data-link>Library</a><a href="/partners" data-link>Studio</a></div>
-      <div><span>Information</span><a href="/about" data-link>About</a><a href="/privacy" data-link>Privacy</a><a href="/terms" data-link>Terms</a></div>
-      <div><span>Account</span><a href="/login" data-link>Sign in</a><a href="/activity" id="footerActivityLink" class="hidden" data-link>My activity</a></div>
-    </div>
-  </div>
-  <div class="atelier-footer-bottom"><span>© 2026 ATELIER. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENTION.</span></div>
-</footer>
+<footer class="footer"><div class="footer-grid"><div class="footer-brand"><a class="wordmark wordmark-light adili-wordmark adili-wordmark-footer" href="/" data-link aria-label="Adili home"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong></span></a><p>Discover local places to eat across the Philippines.</p></div><div><h3>For Diners</h3><a href="/restaurants" data-link>Explore Restaurants</a><a href="/activity" id="footerActivityLink" class="hidden" data-link>My Activity</a><a href="/#how" data-link>How It Works</a></div><div><h3>For Restaurants</h3><a href="/login?role=partner" data-link>Owner Portal</a><a href="/partners#pricing" data-link>Plans & Pricing</a></div><div><h3>Company & Legal</h3><a href="/about" data-link>About Adili</a><a href="/privacy" data-link>Privacy</a><a href="/terms" data-link>Terms</a></div></div><div class="footer-bottom"><span>© 2026 Adili. All rights reserved.</span><span>Discover. Order. Dine.</span></div></footer>
 <div class="scrim" id="scrim" hidden></div><aside class="cart-drawer" id="cartDrawer" aria-label="Your shopping cart" aria-hidden="true" inert hidden><div class="drawer-head"><div><p class="eyebrow">YOUR ORDER</p><h2>Your cart <span id="drawerCount">(0)</span></h2></div><button class="icon-btn" id="cartClose" aria-label="Close cart">×</button></div><div class="drawer-items" id="drawerItems"></div><div class="drawer-foot"><div class="subtotal-line"><span>Subtotal</span><strong id="drawerSubtotal">₱0</strong></div><button class="btn btn-primary btn-block" id="goCheckout">Continue to checkout</button><p class="micro-note">No payment is charged during checkout.</p></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
