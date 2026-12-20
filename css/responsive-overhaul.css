@@ -1230,3 +1230,64 @@ body.market .topbar .header-controls #cartBadge {
     transition: none !important;
   }
 }
+
+
+/* Final repair: prevent the theme-toggle label from colliding with its icon. */
+body.market .topbar .header-controls > [data-theme-toggle] {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  width: auto !important;
+  min-width: 112px !important;
+  max-width: 132px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 11px !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-indent: 0 !important;
+  line-height: 1 !important;
+}
+body.market .topbar .header-controls > [data-theme-toggle] .theme-toggle-icon {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+body.market .topbar .header-controls > [data-theme-toggle] .theme-toggle-label {
+  position: static !important;
+  display: inline-block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 88px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  transform: none !important;
+  line-height: 1 !important;
+  font-size: 11px !important;
+}
+@media (min-width: 768px) and (max-width: 850px) {
+  body.market .topbar .header-controls > [data-theme-toggle] {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  body.market .topbar .header-controls > [data-theme-toggle] .theme-toggle-label {
+    display: none !important;
+  }
+}
