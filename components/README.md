@@ -1,15 +1,18 @@
-# Adili shared components
+# Shared components
 
-This folder contains reusable, framework-free UI building blocks.
+Reusable, framework-free browser components used by the public marketplace and workspace pages.
 
 ## Files
 
-- `ui.js`: exposes `window.AdiliComponents` with HTML escaping, Philippine peso formatting, JSON localStorage helpers, accessible empty states, SVG icon buttons, toast messages, and reusable native-dialog modals.
-- `workspace-sidebar.js`: renders the same workspace navigation groups, icons, active page state, customer-site link, and account links on every workspace page.
-- `components.css`: shared styles for empty states, toast messages, dialogs, and keyboard-only skip links.
+- `navbar.js` — injects the shared customer-facing Adili navbar into the page mount point.
+- `ui.js` — exposes `window.AdiliComponents` with HTML escaping, peso formatting, localStorage helpers, accessible empty states, icon buttons, toast messages, and native-dialog modals.
+- `workspace-sidebar.js` — renders workspace navigation groups, icons, active-page state, customer-site link, and account links.
+- `components.css` — shared styles for empty states, toast messages, dialogs, and keyboard-only skip links.
 
-## Script order
+## Loading order
 
-On workspace pages, load `components/ui.js` and `components/workspace-sidebar.js` before `js/nav.js` and before page-specific scripts. The customer storefront loads `components/ui.js` before `js/marketplace.js`.
+- Public marketplace: load `components/ui.js` and the navbar component before `js/marketplace.js`.
+- Workspace pages: load `components/ui.js` and `components/workspace-sidebar.js` before `js/nav.js` and page-specific scripts.
+- Keep component script paths relative to the HTML document that includes them.
 
-All components use plain browser APIs and `localStorage`; no framework or backend is required.
+All components use browser APIs and localStorage; no frontend framework is required.
