@@ -15,7 +15,9 @@ Reviewed the current `responsive-overhaul` branch structure, HTML entry document
 - Removed legacy scripts and stylesheets that were not referenced by the current HTML pages, including the unused customer/auth/landing controllers and the old restaurant adapter.
 - Moved the workspace access guard ahead of page data and controller scripts.
 - Moved the public theme bootstrap before the storefront controller to avoid applying the saved theme after the first render.
-- Corrected the checkout behavior for Dine-In: it no longer asks for a delivery address, labels the zero-fee line correctly, stores the selected fulfillment type, and preserves the selected state after re-render.\n- Kept guest orders and reservations visible in the local activity page when no account is signed in.\n- Updated storage reads to skip malformed legacy aliases and continue to the next valid key.
+- Corrected the checkout behavior for Dine-In: it no longer asks for a delivery address, labels the zero-fee line correctly, stores the selected fulfillment type, and preserves the selected state after re-render.
+- Kept guest orders and reservations visible in the local activity page when no account is signed in.
+- Updated storage reads to skip malformed legacy aliases and continue to the next valid key.
 - Hardened restaurant card and cart image rendering with URL validation and escaped attributes; encoded dynamic restaurant route segments.
 - Escaped directory filter option values and made location filtering tolerant of missing location values.
 - Removed an unused public landing renderer and a duplicate role-switch click handler.
