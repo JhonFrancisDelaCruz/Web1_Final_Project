@@ -860,3 +860,48 @@ html[data-theme="dark"] .hero .search-panel>#heroPrice{color-scheme:dark}
 .topbar .wordmark,.topbar .main-nav-links>a,.topbar .nav-actions .signin-link{
   color:var(--text-primary)!important;
 }
+
+
+/* Search pill inner-field reset: keep the wrapper as the only visible border. */
+.hero .search-panel .search-field{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding-inline:18px!important;
+  border:1px solid var(--border-subtle)!important;
+  border-radius:9999px!important;
+  background:var(--bg-surface)!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+.hero .search-panel .search-field input,
+.hero .search-panel .search-field input:hover,
+.hero .search-panel .search-field input:focus,
+.hero .search-panel .search-field input:focus-visible,
+.hero .search-panel .search-field input:active{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border:none!important;
+  outline:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:var(--text-primary)!important;
+  font:inherit!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+}
+.hero .search-panel .search-field input::placeholder{
+  color:var(--text-muted)!important;
+  opacity:1!important;
+}
+.hero .search-panel .search-field:focus-within{
+  outline:2px solid color-mix(in srgb,var(--accent-primary) 35%,transparent)!important;
+  outline-offset:2px!important;
+}
