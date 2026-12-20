@@ -838,3 +838,16 @@ html[data-theme="dark"] .hero .search-panel>#heroPrice{color-scheme:dark}
     width:40px!important;min-width:40px!important;height:40px!important;flex-basis:40px!important;
   }
 }
+
+
+.topbar .header-controls #cartOpen,
+.topbar .header-controls [data-theme-toggle],
+.topbar .header-controls #mobileMenu{
+  color:var(--text-primary)!important;background:var(--bg-surface)!important;
+  border:1px solid var(--border-subtle)!important;box-shadow:none!important;
+}
+.topbar .header-controls [data-theme-toggle] svg{
+  width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.topbar .header-controls #mobileMenu .mobile-menu-icon{color:var(--text-primary)!important}
