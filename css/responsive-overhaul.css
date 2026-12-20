@@ -1492,3 +1492,22 @@ header.topbar .header-controls > [data-theme-toggle] > svg.theme-toggle-icon {
   stroke-linecap: round !important;
   stroke-linejoin: round !important;
 }
+
+/* Partners hero image: fill the rounded story media area without edge gaps. */
+.story-grid { align-items: stretch !important; }
+.story-grid > .partners-hero-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 370px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+@media (max-width: 780px) {
+  .story-grid > .partners-hero-image {
+    height: 280px !important;
+    min-height: 280px !important;
+  }
+}
