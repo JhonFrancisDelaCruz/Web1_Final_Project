@@ -26,10 +26,10 @@ header.adili-header>.adili-header-inner{
 .adili-header .nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 7px 16px rgba(180,130,28,.22)!important}
 .adili-header .adili-profile-pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:5px 12px 5px 6px;border:1px solid rgba(24,34,30,.12);border-radius:999px;color:#18221e;font-size:13px;font-weight:600}
 .adili-header .adili-profile-avatar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e6f4ed;color:#047857;font-size:12px;font-weight:800}
-.adili-header .adili-signout{min-height:38px;padding:0 13px;border:1px solid rgba(24,34,30,.18);border-radius:999px;background:transparent;color:#374151;font:600 13px inherit;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.adili-header .adili-signout{min-height:38px;padding:0 13px;border:1px solid rgba(24,34,30,.18);border-radius:999px;background:transparent;color:#374151;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s ease,border-color .2s ease}
 .adili-header .adili-signout:hover{background:rgba(5,150,105,.07);border-color:#059669}
 .adili-header .header-controls{grid-column:4;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;margin:0!important}
-.adili-header>.adili-header-inner{grid-template-columns:minmax(110px,1fr) auto auto!important}
+.adili-header>.adili-header-inner{grid-template-columns:minmax(110px,1fr) auto auto auto!important}
 .adili-header .cart-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:40px!important;padding:0 12px!important;border:1px solid rgba(24,34,30,.12)!important;border-radius:999px!important;background:rgba(255,255,255,.55)!important;color:#18221e!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s ease,background .2s ease!important}
 .adili-header .cart-trigger:hover{transform:translateY(-2px)!important;border-color:rgba(5,150,105,.35)!important}
 .adili-header .cart-glyph{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
@@ -54,7 +54,7 @@ html[data-theme="dark"] .adili-header .adili-signout,body.theme-dark .adili-head
 html[data-theme="dark"] .adili-header .adili-signout:hover,body.theme-dark .adili-header .adili-signout:hover{background:rgba(5,150,105,.15)!important}
 html[data-theme="dark"] .adili-header .adili-profile-avatar,body.theme-dark .adili-header .adili-profile-avatar{background:rgba(5,150,105,.2);color:#6ee7b7}
 @media(max-width:1024px) and (min-width:768px){
- .adili-header>.adili-header-inner{grid-template-columns:auto 1fr auto!important;gap:16px!important;padding-inline:20px!important}
+ .adili-header>.adili-header-inner{grid-template-columns:auto minmax(0,1fr) auto auto!important;gap:16px!important;padding-inline:20px!important}
  .adili-header .main-nav-links{gap:18px!important}
  .adili-header .main-nav-links>a{font-size:14px!important}
  .adili-header .nav-actions{gap:8px!important}
@@ -78,10 +78,10 @@ html[data-theme="dark"] .adili-header .adili-profile-avatar,body.theme-dark .adi
  .adili-header.is-menu-open .mobile-menu-icon::after{top:0;transform:rotate(-45deg)}
  .adili-header #mainNav.adili-main-nav{display:none!important;position:absolute!important;top:calc(100% - 1px)!important;left:0!important;right:0!important;width:100%!important;height:auto!important;max-height:calc(100vh - 68px)!important;overflow:auto!important;padding:14px 18px 18px!important;background:rgba(253,249,243,.97)!important;border-top:1px solid rgba(24,34,30,.07)!important;border-bottom:1px solid rgba(24,34,30,.1)!important;box-shadow:0 16px 28px rgba(24,34,30,.1)!important;backdrop-filter:blur(16px)!important;transform:translateY(-8px)!important;opacity:0!important;visibility:hidden!important;transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important}
  .adili-header.is-menu-open #mainNav.adili-main-nav{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;opacity:1!important;visibility:visible!important;transform:translateY(0)!important}
- .adili-header .main-nav-links{display:grid!important;grid-template-columns:1fr!important;gap:2px!important;justify-content:stretch!important}
+ .adili-header .main-nav-links{grid-column:auto!important;display:grid!important;grid-template-columns:1fr!important;gap:2px!important;justify-content:stretch!important}
  .adili-header .main-nav-links>a{min-height:46px!important;padding:0 12px!important;border-radius:10px!important;font-size:15px!important}
  .adili-header .main-nav-links>a:hover,.adili-header .main-nav-links>a.active{background:rgba(5,150,105,.08)!important}
- .adili-header .nav-actions{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:10px!important;padding-top:12px!important;border-top:1px solid rgba(24,34,30,.09)!important}
+ .adili-header .nav-actions{grid-column:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:10px!important;padding-top:12px!important;border-top:1px solid rgba(24,34,30,.09)!important}
  .adili-header .nav-actions .signin-link{font-size:14px!important}
  .adili-header .nav-actions .nav-cta{display:inline-flex!important;min-height:40px!important}
  html[data-theme="dark"] .adili-header #mainNav.adili-main-nav,body.theme-dark .adili-header #mainNav.adili-main-nav{background:rgba(17,24,23,.98)!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 16px 28px rgba(0,0,0,.35)!important}
