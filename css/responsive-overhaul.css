@@ -148,3 +148,147 @@ body :is(.footer-grid,.footer-main,.footer-links){min-width:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Adili customer navbar — tablet layout (keep navigation inline on tablets). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:not(.market) header.topbar {
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 0 14px !important;
+    gap: 0 !important;
+  }
+  body:not(.market) header.topbar > .topbar-inner {
+    width: 100% !important;
+    max-width: 1280px !important;
+    min-height: 72px !important;
+    height: 72px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: clamp(10px, 1.5vw, 18px) !important;
+  }
+  body:not(.market) header.topbar > .topbar-inner > .wordmark {
+    grid-column: 1 !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+  }
+  body:not(.market) header.topbar .brand-lockup strong {
+    font-size: 22px !important;
+  }
+  body:not(.market) header.topbar .brand-lockup small {
+    display: none !important;
+  }
+  body:not(.market) header.topbar > .topbar-inner > #mainNav.main-nav {
+    grid-column: 2 !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(8px, 1.2vw, 14px) !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  body:not(.market) header.topbar .main-nav-links {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(8px, 1.25vw, 14px) !important;
+    white-space: nowrap !important;
+  }
+  body:not(.market) header.topbar .main-nav-links > a {
+    display: inline-flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 42px !important;
+    padding: 6px 0 !important;
+    font-size: clamp(10px, 1.15vw, 12px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  body:not(.market) header.topbar .nav-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: clamp(6px, .9vw, 10px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  body:not(.market) header.topbar .nav-actions > * {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 7px 9px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  body:not(.market) header.topbar .nav-actions .nav-cta {
+    min-height: 40px !important;
+    padding-inline: 10px !important;
+  }
+  body:not(.market) header.topbar > .topbar-inner > .header-controls {
+    grid-column: 3 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  body:not(.market) header.topbar .header-controls .cart-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  body:not(.market) header.topbar .header-controls [data-theme-toggle] {
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+  }
+  body:not(.market) header.topbar > .topbar-inner > #mobileMenu,
+  body:not(.market) header.topbar #mobileMenu.mobile-menu {
+    display: none !important;
+  }
+}
