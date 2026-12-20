@@ -1,0 +1,6 @@
+/* Shared public-site footer. Mount with <div data-adili-footer></div>. */
+(()=>{'use strict';
+const mount=document.querySelector('[data-adili-footer]');
+if(!mount)return;
+mount.outerHTML=`<footer class="footer"><div class="footer-grid"><div class="footer-brand"><a class="wordmark wordmark-light adili-wordmark adili-wordmark-footer" href="/" data-link aria-label="Adili home"><span class="brand-lockup"><strong>adili<span class="wordmark-period">.</span></strong></span></a><p>Discover local places to eat across the Philippines.</p></div><div><h3>For Diners</h3><a href="/restaurants" data-link>Explore Restaurants</a><a href="/activity" id="footerActivityLink" class="hidden" data-link>My Activity</a><a href="/#how" data-link>How It Works</a></div><div><h3>For Restaurants</h3><a href="/login?role=partner" data-link>Owner Portal</a><a href="/partners#pricing" data-link>Plans & Pricing</a></div><div><h3>Company & Legal</h3><a href="/about" data-link>About Adili</a><a href="/privacy" data-link>Privacy</a><a href="/terms" data-link>Terms</a></div></div><div class="footer-bottom"><span>© 2026 Adili. All rights reserved.</span><span>Discover. Order. Dine.</span></div></footer>`;
+})();

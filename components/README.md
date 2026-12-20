@@ -16,3 +16,12 @@ Reusable, framework-free browser components used by the public marketplace and w
 - Keep component script paths relative to the HTML document that includes them.
 
 All components use browser APIs and localStorage; no frontend framework is required.
+
+
+## Storefront shell components
+
+- `navbar.js` — customer navigation.
+- `footer.js` — shared public-site footer.
+- `cart-drawer.js` — cart overlay, drawer, and toast mount points.
+
+The root and discover entry documents contain mount points only. Load these components before `js/marketplace.js`, because the marketplace binds its existing event handlers to their rendered IDs. Keep component script order stable.
