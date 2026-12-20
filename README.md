@@ -11,7 +11,7 @@ Adili is a framework-free restaurant discovery, ordering, and table-reservation 
 npm start
 ```
 
-Then open [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop the server with `Ctrl+C`.
+Then open [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop the server with `Ctrl+C`. Run `npm test` to check JavaScript syntax, CSS balance, local file references, and core marketplace storage flows.
 
 Requirements: Node.js 18 or newer. The local server uses only Node's built-in modules; no `npm install` is required. You can change the port with the `PORT` environment variable.
 
