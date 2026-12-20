@@ -1457,3 +1457,38 @@ header.topbar .nav-actions > #getStartedLink:not(.hidden) {
     letter-spacing:-.01em!important;
   }
 }
+
+/* Final fix: keep the header theme control icon-only so injected labels/text
+   cannot overflow its fixed-width button at any viewport size. */
+header.topbar .header-controls > [data-theme-toggle] {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+header.topbar .header-controls > [data-theme-toggle] > :not(svg) {
+  display: none !important;
+}
+header.topbar .header-controls > [data-theme-toggle] > svg.theme-toggle-icon {
+  display: block !important;
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
