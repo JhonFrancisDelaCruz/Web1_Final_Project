@@ -207,3 +207,16 @@ body:has(>.layout) .sidebar-drawer-close{display:none}
 :root[data-theme="dark"] body:has(>.layout) .main :is(.card,.table-card,.set-card,.panel,.section-card,.chart-card){background:#202720;color:var(--ar-ink);border-color:var(--ar-line)}
 :root[data-theme="dark"] body:has(>.layout) .main :is(input,select,textarea){background:#171d18;color:var(--ar-ink);border-color:#465247}
 :root[data-theme="dark"] body:has(>.layout) .main .page-subtitle{color:var(--ar-muted)}
+
+@media(min-width:768px) and (max-width:1023px){
+ .adili-header-inner{grid-template-columns:1fr auto;gap:14px}
+ .adili-utilities{grid-column:2;grid-row:1}
+ .mobile-menu{display:flex}
+ .adili-main-nav{position:absolute;top:calc(100% + 8px);right:var(--ar-gutter);width:min(390px,calc(100vw - 32px));display:none;align-items:stretch;gap:16px;padding:20px;background:#fff;border:1px solid var(--ar-line);border-radius:18px;box-shadow:0 22px 60px #1c2b2040}
+ .is-menu-open .adili-main-nav{display:flex;flex-direction:column}
+ .main-nav-links,.adili-auth-actions{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .main-nav-links a,.signin-link{padding:13px 8px;border-bottom:1px solid var(--ar-line);font-size:14px}
+ .adili-auth-actions{gap:9px;padding-top:8px}
+ .nav-cta{justify-content:center}
+}
+:root[data-theme="dark"] .adili-main-nav{background:#202720;border-color:var(--ar-line)}
