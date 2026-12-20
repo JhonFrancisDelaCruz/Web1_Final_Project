@@ -229,3 +229,80 @@ html body.theme-dark .burger > span:not(#_),
 html[data-theme="dark"] body .burger > span:not(#_) {
   background: #EDE7DB !important;
 }
+
+/* =========================================================
+   9. Creative layer (additive - the existing look is unchanged)
+   ========================================================= */
+:root { --rf-ease: cubic-bezier(.22, .8, .24, 1); }
+
+/* Scroll-reveal (classes are added by js/enhancements.js, so no-JS stays visible) */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--rf-ease), transform .6s var(--rf-ease); transition-delay: var(--rv-delay, 0ms); }
+.rv.is-in { opacity: 1; transform: none; }
+
+/* Header gains depth once the page scrolls */
+header.topbar { transition: box-shadow .25s ease, background-color .25s ease; }
+header.topbar.is-scrolled { box-shadow: 0 6px 24px rgba(40, 28, 10, .10); }
+
+/* Hero: a warm glow that follows the pointer (set by enhancements.js) */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgba(245, 158, 11, .16), transparent 62%);
+  transition: background-position .2s linear;
+}
+.hero .hero-content { z-index: 1; }
+
+/* Hover polish only on devices that can hover (no sticky hover on phones) */
+@media (hover: hover) {
+  .restaurant-card, .plan-card, .experience-card, .menu-item {
+    transition: transform .35s var(--rf-ease), box-shadow .35s var(--rf-ease), border-color .25s ease;
+  }
+  .restaurant-card:hover .restaurant-photo { transform: scale(1.045); }
+  .restaurant-photo { transition: transform .6s var(--rf-ease); }
+  .restaurant-card { overflow: hidden; }
+  .menu-item:hover { transform: translateY(-3px); box-shadow: var(--rf-shadow-md); }
+}
+
+/* Buttons feel physical */
+:where(.btn, .nav-cta, .cart-trigger, .tab, .choice, .small-btn) { transition: transform .18s var(--rf-ease), box-shadow .25s ease, background-color .2s ease, border-color .2s ease; }
+:where(.btn, .nav-cta, .small-btn):active { transform: translateY(1px) scale(.985); }
+.btn-primary, .nav-cta { box-shadow: 0 6px 16px rgba(4, 120, 87, .22); }
+.btn-primary:hover, .nav-cta:hover { box-shadow: 0 10px 24px rgba(4, 120, 87, .30); }
+
+/* Cart badge: a small spring when items are added (class already toggled by app) */
+@keyframes rf-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+#cartBadge.pulse { animation: rf-pop .45s var(--rf-ease); }
+
+/* Section eyebrows get a little accent rule */
+.eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; margin-right: 10px; vertical-align: middle; background: currentColor; opacity: .55; border-radius: 2px; }
+
+/* Cart drawer + toast: softer entrance */
+.toast { border-radius: 12px; box-shadow: 0 14px 34px rgba(20, 12, 0, .28); }
+.cart-drawer { box-shadow: -24px 0 60px rgba(20, 12, 0, .22); }
+
+/* Friendly 404 */
+.nf { display: grid; place-items: center; }
+.nf-card { max-width: 560px; margin-inline: auto; padding: clamp(28px, 6vw, 56px) clamp(20px, 5vw, 44px) !important; }
+.nf-plate { font-size: clamp(54px, 14vw, 84px); line-height: 1; margin-bottom: 8px; display: inline-block; animation: rf-wobble 5s ease-in-out infinite; }
+@keyframes rf-wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+
+/* Skeleton shimmer helper for any image still loading */
+.restaurant-photo, .detail-hero img { background: linear-gradient(100deg, #EDE6DA 30%, #F6F1E8 50%, #EDE6DA 70%); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant-photo:not([src]), .restaurant-photo[src=""] { animation: rf-shimmer 1.4s linear infinite; }
+}
+@keyframes rf-shimmer { to { background-position: -200% 0; } }
+
+/* Reduced motion: show everything, move nothing */
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .nf-plate { animation: none; }
+  .hero::after { display: none; }
+}
+
+/* Sign Out / Get Started both showed for signed-out visitors: older rules set
+   display on these ids with !important, which beat the app's .hidden toggle. */
+html body:not(.market) header.topbar .nav-actions > #signOutButton.hidden,
+html body:not(.market) header.topbar .nav-actions > #getStartedLink.hidden,
+html body:not(.market) header.topbar .nav-actions > #signInLink.hidden,
+html body:not(.market) .footer #footerActivityLink.hidden { display: none !important; }
