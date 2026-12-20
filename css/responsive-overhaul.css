@@ -1351,3 +1351,109 @@ header.topbar .header-controls > .cart-trigger .cart-count {
   }
   header.topbar .wordmark {margin-right:auto!important}
 }
+
+
+/* Dark-mode mobile drawer, icon contrast, cart badge anchor, and auth visibility. */
+@media (max-width: 1120px) {
+  html[data-theme="dark"] header.topbar #mainNav.main-nav.open,
+  body.theme-dark header.topbar #mainNav.main-nav.open,
+  html.dark header.topbar #mainNav.main-nav.open,
+  body.dark header.topbar #mainNav.main-nav.open,
+  [data-theme="dark"] header.topbar #mainNav.main-nav.open,
+  .dark header.topbar #mainNav.main-nav.open {
+    background-color:#161817!important;
+    background-image:none!important;
+    color:#f5f5f0!important;
+    border:1px solid rgba(255,255,255,.12)!important;
+    box-shadow:0 16px 40px rgba(0,0,0,.55)!important;
+    z-index:1301!important;
+    opacity:1!important;
+  }
+  html[data-theme="dark"] header.topbar #mainNav.main-nav.open .main-nav-links>a,
+  body.theme-dark header.topbar #mainNav.main-nav.open .main-nav-links>a,
+  html.dark header.topbar #mainNav.main-nav.open .main-nav-links>a,
+  body.dark header.topbar #mainNav.main-nav.open .main-nav-links>a,
+  [data-theme="dark"] header.topbar #mainNav.main-nav.open .main-nav-links>a,
+  .dark header.topbar #mainNav.main-nav.open .main-nav-links>a {
+    color:#f5f5f0!important;
+    background:transparent!important;
+  }
+  html[data-theme="dark"] header.topbar #mainNav.main-nav.open .nav-actions,
+  body.theme-dark header.topbar #mainNav.main-nav.open .nav-actions,
+  html.dark header.topbar #mainNav.main-nav.open .nav-actions,
+  body.dark header.topbar #mainNav.main-nav.open .nav-actions,
+  [data-theme="dark"] header.topbar #mainNav.main-nav.open .nav-actions,
+  .dark header.topbar #mainNav.main-nav.open .nav-actions {
+    border-top-color:rgba(255,255,255,.12)!important;
+    background:#161817!important;
+  }
+  html[data-theme="dark"] header.topbar .header-controls > #mobileMenu,
+  body.theme-dark header.topbar .header-controls > #mobileMenu,
+  html.dark header.topbar .header-controls > #mobileMenu,
+  body.dark header.topbar .header-controls > #mobileMenu,
+  [data-theme="dark"] header.topbar .header-controls > #mobileMenu,
+  .dark header.topbar .header-controls > #mobileMenu {
+    background:transparent!important;
+    color:#f5f5f0!important;
+    border-color:rgba(255,255,255,.18)!important;
+  }
+  html[data-theme="dark"] header.topbar .header-controls > #mobileMenu .mobile-menu-icon,
+  body.theme-dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon,
+  html.dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon,
+  body.dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon,
+  [data-theme="dark"] header.topbar .header-controls > #mobileMenu .mobile-menu-icon,
+  .dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon {
+    background:transparent!important;
+    fill:none!important;
+    stroke:#f5f5f0!important;
+    color:#f5f5f0!important;
+  }
+  html[data-theme="dark"] header.topbar .header-controls > #mobileMenu .mobile-menu-icon line,
+  body.theme-dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon line,
+  html.dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon line,
+  body.dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon line,
+  [data-theme="dark"] header.topbar .header-controls > #mobileMenu .mobile-menu-icon line,
+  .dark header.topbar .header-controls > #mobileMenu .mobile-menu-icon line {
+    stroke:#f5f5f0!important;
+  }
+}
+header.topbar .header-controls > #cartOpen {position:relative!important}
+@media (max-width:600px) {
+  header.topbar .header-controls > #cartOpen {
+    position:relative!important;
+    overflow:visible!important;
+  }
+  header.topbar .header-controls #cartBadge {
+    position:absolute!important;
+    top:-4px!important;
+    right:-4px!important;
+    z-index:3!important;
+  }
+}
+/* The auth actions are mutually exclusive; hidden must win over nav layout rules. */
+header.topbar .nav-actions > #signInLink.hidden,
+header.topbar .nav-actions > #getStartedLink.hidden,
+header.topbar .nav-actions > #signOutButton.hidden {
+  display:none!important;
+}
+header.topbar .nav-actions > #signInLink:not(.hidden),
+header.topbar .nav-actions > #signOutButton:not(.hidden) {
+  display:inline-flex!important;
+}
+header.topbar .nav-actions > #getStartedLink:not(.hidden) {
+  display:inline-flex!important;
+}
+@media (min-width:1024px) and (max-width:1120px) {
+  .hero .search-panel {
+    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.9fr) auto!important;
+  }
+  .hero .search-panel>.search-field:first-child {
+    min-width:0!important;
+    flex:1.7 1 0!important;
+  }
+  .hero .search-panel>.search-field:first-child input {
+    min-width:0!important;
+    font-size:13px!important;
+    letter-spacing:-.01em!important;
+  }
+}
