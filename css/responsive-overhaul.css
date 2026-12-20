@@ -905,3 +905,41 @@ html[data-theme="dark"] .hero .search-panel>#heroPrice{color-scheme:dark}
   outline:2px solid color-mix(in srgb,var(--accent-primary) 35%,transparent)!important;
   outline-offset:2px!important;
 }
+
+
+/* Light-mode hard reset: the hero search inputs must not draw their own inner edge. */
+html[data-theme="light"] body #heroSearch > label.search-field > input,
+html[data-theme="light"] body #heroSearch > label.search-field > input:hover,
+html[data-theme="light"] body #heroSearch > label.search-field > input:focus,
+html[data-theme="light"] body #heroSearch > label.search-field > input:focus-visible,
+html[data-theme="light"] body #heroSearch > label.search-field > input:active,
+body #heroSearch > label.search-field > input,
+body #heroSearch > label.search-field > input:hover,
+body #heroSearch > label.search-field > input:focus,
+body #heroSearch > label.search-field > input:focus-visible,
+body #heroSearch > label.search-field > input:active {
+  border: 0 !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  -webkit-box-shadow: none !important;
+  filter: none !important;
+}
+html[data-theme="light"] body #heroSearch > label.search-field,
+body #heroSearch > label.search-field {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body #heroSearch > label.search-field::before,
+html[data-theme="light"] body #heroSearch > label.search-field::after,
+body #heroSearch > label.search-field::before,
+body #heroSearch > label.search-field::after {
+  content: none !important;
+  display: none !important;
+}
