@@ -127,5 +127,5 @@ checkMarketplaceService();
 process.stdout.write(
   "Adili checks passed: " + jsFiles.length + " JavaScript files, " +
   cssFiles.length + " stylesheets, " + htmlFiles.length +
-  " HTML pages, local references, duplicate IDs, and marketplace storage flows.\\n"
+  " HTML pages, local references, duplicate IDs, and marketplace storage flows.\n"
 );
